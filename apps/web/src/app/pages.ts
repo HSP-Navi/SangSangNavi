@@ -1,0 +1,35 @@
+/** 화면 이름과 주소. 왼쪽은 상태의 sub 값, 오른쪽은 주소다 */
+export const SLUG = {
+  navi: 'map',
+  plan: 'plan',
+  grad: 'graduation',
+  track: 'track',
+  bmap: 'nabi',
+  many: 'nabi-many',
+  folio: 'record',
+  port: 'portfolio',
+  info: 'me',
+  senior: 'senior',
+  board: 'board',
+  friend: 'friend',
+  start: 'start',
+  ifs: 'compare',
+};
+export const NAME = {
+  map: '진로 내비게이션',
+  plan: '학기 계획',
+  graduation: '졸업',
+  track: '트랙 게시판',
+  nabi: '나비',
+  'nabi-many': '사람마다 다른 나비',
+  record: '학기 계획',
+  portfolio: '포트폴리오',
+  me: '설정',
+  senior: '선배',
+  board: '꿀수다',
+  friend: '친구',
+  start: '시작하기',
+  login: '로그인',
+  compare: '다른 길 비교',
+};
+export const VIEW = Object.fromEntries(Object.entries(SLUG).map(([k, s]) => [s, k]));

@@ -1,0 +1,14 @@
+/* 카드 전체가 눌린다 */
+.sr-l>li,.kp .al,.nb-r li,.nb-l li,.ov-s,.it,.sr-r{cursor:pointer}.ss .sr-e h2 button:hover{filter:none}.kp .al,.nb-l li,.ov-s,.sr-l>li{transition:border-color .18s,background-color .18s,box-shadow .18s,transform .22s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){.sr-l>li:hover{box-shadow:var(--sh)}.kp .al:hover,.ov-s:hover{box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--rt) 45%,transparent)}}
+.gone9{position:static;min-height:0!important;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){
+.ss button:not(.map button):not(.cs),.ss a,.ss .ip{transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s,opacity .18s,scale .14s}.ss button:not(.map button):not(.cs):active{scale:.975}
+@keyframes sm-in{from{opacity:0}}@keyframes sm-up{from{opacity:0;transform:translateY(22px) scale(.985)}}@keyframes sm-r{from{transform:translateX(100%)}}@keyframes sm-pg{from{opacity:0;transform:translateY(12px)}}@keyframes sm-t{from{opacity:0;transform:translate(-50%,12px)}}
+.ss:not(.gone9) .dd,.ss:not(.gone9) .if-o,.ss:not(.gone9)>.dv,.ss:not(.gone9)>.kb,.ss:not(.gone9)>div[style*="position: fixed"][style*="inset: 0"]{animation:sm-in .24s ease-out}
+.ss:not(.gone9) .dd>*,.ss:not(.gone9) .if-o>*,.ss:not(.gone9)>.dv>*,.ss:not(.gone9)>div[style*="position: fixed"][style*="inset: 0"]:not(.kb)>*{animation:sm-up .34s cubic-bezier(.22,1,.36,1)}.ss:not(.gone9)>.kb>.kp{animation:sm-r .38s cubic-bezier(.22,1,.36,1)}.gone9 *{animation:none!important}
+section.pad,main.pad{animation:sm-pg .36s cubic-bezier(.22,1,.36,1)}.cd .two{animation:sm-pg .3s cubic-bezier(.22,1,.36,1)}.ss>div[role=status]{animation:sm-t .3s cubic-bezier(.22,1,.36,1)}
+.ov-m i i,.nb-g i,.ab-m i{transition:width .5s cubic-bezier(.22,1,.36,1)}.rc-h,.ch-m,.fr-p,.mn-p,.if-x[open]>*:not(summary){animation:sm-pg .26s ease-out}
+}
+/* 휴대폰의 아래에서 올라오는 창 */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference){@keyframes sm-b{from{transform:translateY(100%)}}.ss:not(.gone9)>.kb>.kp{animation-name:sm-b}}

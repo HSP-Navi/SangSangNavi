@@ -1,0 +1,33 @@
+/* Tailwind 4. 예전 CSS와 이름이 겹치지 않게 tw: 를 붙여 쓴다 (예: tw:flex tw:text-sub).
+   기본 모양을 지우는 preflight는 예전 화면이 달라져서 넣지 않았다 */
+@layer theme, utilities;
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tw);
+
+@import './site.css';
+@import './start.css';
+@import './board.css';
+@import './together.css';
+@import './route.css';
+@import './add.css';
+@import './ui.css';
+@import './navi.css';
+@import './mob.css';
+@import './desk.css';
+@import './rec.css';
+@import './smooth.css';
+@import './sem.css';
+@import './login.css';
+
+/* 학교 색과 화면 색을 Tailwind에서도 쓴다. 어두운 화면에서는 저절로 바뀐다 */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--sf);
+  --color-line: var(--ln);
+  --color-ink: var(--ink);
+  --color-sub: var(--sub);
+  --color-route: var(--rt);
+  --color-route-soft: var(--rti);
+  --color-warn: var(--wr);
+  --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
+}

@@ -69,7 +69,7 @@ flowchart LR
 
 ## 기술 스택
 
-React 19 · TypeScript · Vite · Tailwind CSS 4 · three.js · zustand · React Router · Vitest
+React 19 · TypeScript · Vite · Tailwind CSS 4 · zustand · React Router · Vitest
 
 ## 폴더 구조
 

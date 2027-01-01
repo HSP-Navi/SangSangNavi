@@ -1,0 +1,20 @@
+{
+  "name": "sangsangnavi",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/web",
+    "packages/ui"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @sangsang/web",
+    "build": "npm run build -w @sangsang/web",
+    "preview": "npm run preview -w @sangsang/web",
+    "test": "npm run test -w @sangsang/web",
+    "typecheck": "npm run typecheck -w @sangsang/web",
+    "format": "prettier --write \"apps/**/src/**/*.{ts,tsx}\" \"packages/**/src/**/*.{ts,tsx}\""
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
+  }
+}

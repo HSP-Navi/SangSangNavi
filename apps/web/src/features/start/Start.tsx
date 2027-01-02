@@ -242,6 +242,7 @@ export const Start = (() => {
             over: '',
             paste: '',
             paste2: '',
+            skq: false,
           }),
         );
       } catch (e) {
@@ -1181,6 +1182,42 @@ export const Start = (() => {
         </div>
       );
     }
+    // 검사 건너뛰기: 시간표·졸업 학점만 챙기고 싶은 사람도 쓸 수 있게. 건너뛰면 추천이 덜 정확하다고 먼저 알린다
+    skipBox() {
+      const s = this.state;
+      if (!s.skq)
+        return (
+          <button className="s-sk" onClick={() => this.setState({ skq: true })}>
+            검사 건너뛰기
+          </button>
+        );
+      return (
+        <div className="s-skw" role="alertdialog" aria-labelledby="s-skh" aria-describedby="s-skd">
+          <b id="s-skh">검사를 건너뛸까요?</b>
+          <p id="s-skd">
+            성향을 알 수 없어서 어울리는 직업과 트랙 추천, 나비 색이 정확하지 않을 수 있어요. 시간표와 졸업 학점
+            관리는 그대로 쓸 수 있어요. 검사는 나중에 설정의 ‘진로 설정 다시 하기’에서 언제든 할 수 있어요
+          </p>
+          <div>
+            <button className="s-b" autoFocus onClick={() => this.setState({ skq: false })}>
+              검사할게요
+            </button>
+            <button
+              className="s-n"
+              onClick={() => {
+                // 다시 하는 중이면 예전 결과는 그대로 두고 로드맵으로 돌아간다
+                this.setState(
+                  s.ret ? { skq: false } : { skq: false, pi: 0, ab: PAIR.map(() => null), nc: COMMON.map(() => null) },
+                );
+                this.go(s.ret ? 6 : 3);
+              }}
+            >
+              건너뛰기
+            </button>
+          </div>
+        </div>
+      );
+    }
     pair() {
       const s = this.state,
         P = 6,
@@ -1206,6 +1243,7 @@ export const Start = (() => {
               ? ''
               : '잘하는지, 돈을 많이 버는지는 생각하지 말고 얼마나 하고 싶은지만 골라 주세요. 정답은 없고 3분쯤 걸려요',
           )}
+          {this.skipBox()}
           <div
             className="s-pg"
             role="progressbar"
@@ -1400,8 +1438,9 @@ export const Start = (() => {
             >
               다시 하기
             </button>
-            <button className="s-n" onClick={() => this.go(s.ret ? 6 : 2)}>
-              {s.ret ? '로드맵 다시 보기' : '다음'}
+            {/* 건너뛰었던 직업공통능력 진단이 비어 있으면 그것도 이어서 한다 */}
+            <button className="s-n" onClick={() => this.go(s.ret && s.nc.some((v) => v !== null) ? 6 : 2)}>
+              {s.ret && s.nc.some((v) => v !== null) ? '로드맵 다시 보기' : '다음'}
             </button>
           </footer>
         </div>
@@ -1417,6 +1456,7 @@ export const Start = (() => {
             '직업공통능력 자가 진단',
             '지금의 나와 얼마나 비슷한지 골라 주세요. 낮은 것은 로드맵에서 키울 수 있게 넣어 줄게요',
           )}
+          {this.skipBox()}
           {this.scale(
             COMMON.map((c) => ({
               t: c.q,
@@ -1625,19 +1665,16 @@ export const Start = (() => {
               >{`${(n >> 1) + 1}학년 ${(n % 2) + 1}학기`}</button>
             ))}
           </div>
-          <p
-            className="sm"
-            style={{
-              margin: '6px 0 0',
-            }}
-          >
-            {(low > sems[0]
-              ? `불러온 ${sumCr(s.imp)}학점을 들으려면 ${(low >> 1) + 1}학년 ${(low % 2) + 1}학기는 돼야 해요. `
-              : '') +
-              (s.sem % 2
-                ? '2026년 2학기를 기준으로 계획을 짜요'
-                : '곧 시작하는 2027년 1학기를 기준으로 계획을 짜요')}
-          </p>
+          {low > sems[0] && (
+            <p
+              className="sm"
+              style={{
+                margin: '6px 0 0',
+              }}
+            >
+              {`불러온 ${sumCr(s.imp)}학점을 들으려면 ${(low >> 1) + 1}학년 ${(low % 2) + 1}학기는 돼야 해요`}
+            </p>
+          )}
           <div className="s-g2">
             <label className="s-in">
               <span className="s-lb">소속</span>
@@ -2246,6 +2283,14 @@ export const Start = (() => {
                 ))}
               </div>
             </section>
+          )}
+          {!p.done && (
+            <div className="s-skn">
+              <span>흥미 검사를 건너뛰어서 관심 분야와 목표 직업만으로 골랐어요. 검사를 하면 추천이 더 정확해져요</span>
+              <button className="s-b" onClick={() => this.fix(1)}>
+                검사하기
+              </button>
+            </div>
           )}
           <div className="pv-cs">
             {p.done && card('흥미 유형', `${GRP[k1]} (${code})`, `${GRP[k2]}에도 관심이 높아요`, 1, 1)}

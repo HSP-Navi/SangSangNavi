@@ -7517,8 +7517,9 @@ export class AppCore extends React.Component<any, any> {
         open,
         sh: sheet === k,
         rot: open ? 180 : 0,
-        rows: open ? '1fr' : '0fr',
-        inert: open ? undefined : true,
+        // 휴대폰의 ☰ 메뉴에서는 모든 묶음을 펼쳐 둔다
+        rows: open || mobOn() ? '1fr' : '0fr',
+        inert: open || mobOn() ? undefined : true,
         tb: (sheet ? sheet === k : cur) ? 'var(--rti)' : 'transparent',
         tf: (sheet ? sheet === k : cur) ? 'var(--rt)' : 'var(--ink)',
         bg: open || (solo && cur) ? 'var(--soft)' : 'transparent',
@@ -7843,11 +7844,30 @@ export class AppCore extends React.Component<any, any> {
         p,
         go,
       })),
+      // 휴대폰: 한 손가락으로 지도를 상하좌우로 옮기고, 두 손가락으로 벌리거나 모아 크기를 바꾼다
       pd: (e) => {
+        const tp = (this.tp = this.tp || new Map());
+        if (e.pointerType === 'touch') tp.set(e.pointerId, [e.clientX, e.clientY]);
+        if (tp.size === 2) {
+          const [a, b] = [...tp.values()];
+          this.pz = [Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, this.cam.k];
+          this.dn = null;
+          this.moved = true;
+          return;
+        }
         this.dn = [e.clientX, e.clientY, this.cam.px, this.cam.py];
         this.moved = false;
       },
       pm: (e) => {
+        const tp = this.tp;
+        if (tp && tp.has(e.pointerId)) tp.set(e.pointerId, [e.clientX, e.clientY]);
+        if (this.pz && tp && tp.size === 2) {
+          const [a, b] = [...tp.values()];
+          cancelAnimationFrame(this.raf);
+          this.cam.k = Math.max(0.34, Math.min(1.7, (this.pz[1] * Math.hypot(a[0] - b[0], a[1] - b[1])) / this.pz[0]));
+          this.forceUpdate();
+          return;
+        }
         if (!this.dn) return;
         const z = (this.map && this.map.getBoundingClientRect().width / this.map.clientWidth) || 1,
           a = (e.clientX - this.dn[0]) / z,
@@ -7856,10 +7876,16 @@ export class AppCore extends React.Component<any, any> {
         this.moved = true;
         cancelAnimationFrame(this.raf);
         this.cam.px = Math.max(-900, Math.min(900, this.dn[2] + a));
-        this.cam.py = Math.max(-260, Math.min(260, this.dn[3] + (e.pointerType === 'touch' ? 0 : b)));
+        this.cam.py = Math.max(-260, Math.min(260, this.dn[3] + (e.pointerType === 'touch' && !mobOn() ? 0 : b)));
         this.forceUpdate();
       },
       pu: (e) => {
+        if (this.tp) this.tp.delete(e.pointerId);
+        if (this.pz) {
+          if (!this.tp || this.tp.size < 2) this.pz = null;
+          this.dn = null;
+          return;
+        }
         const tap = this.dn && !this.moved && e.type === 'pointerup' && e.target === this.cv;
         this.dn = null;
         if (tap) this.tapZone(e);

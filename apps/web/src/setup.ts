@@ -1,4 +1,5 @@
 import './lib/admin';
+import './lib/adminOps';
 import { AppCore } from './app/AppCore';
 import { installBack } from './components/Back';
 import { installMap } from './features/map/MapHome';

@@ -197,6 +197,9 @@ export const Login = ({ app }: any) => {
               예시 학생으로 둘러보기
             </button>
           )}
+          <a className="lo-ad" href="#/admin">
+            학교 담당자로 들어가기
+          </a>
         </div>
       </main>
     </div>

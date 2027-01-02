@@ -1834,7 +1834,8 @@ export function View({ v }: any) {
                       color: 'var(--sub)',
                     }}
                   >
-                    예시 화면. 학생, 활동, 과목별 하는 일과 수업 시간은 지어낸 예시
+                    공모전 시험판. 과목과 수업 시간은 한성대 자료(2026년 12월 확인), 학생과 과목별 하는 일은
+                    지어낸 예시
                   </p>
                   <div
                     role="group"
@@ -7635,7 +7636,7 @@ export function View({ v }: any) {
                   <div
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: 'repeat(5, minmax(0, 1fr))',
+                      gridTemplateColumns: v.tv?.cols,
                       marginLeft: '34px',
                       paddingBottom: '6px',
                       textAlign: 'center',
@@ -7657,7 +7658,7 @@ export function View({ v }: any) {
                       <div
                         key={i0}
                         style={{
-                          height: '44px',
+                          height: v.tv?.hh,
                           borderTop: '1px solid var(--ln)',
                           fontSize: '13px',
                           lineHeight: '18px',
@@ -7686,13 +7687,13 @@ export function View({ v }: any) {
                             position: 'absolute',
                             left: `${b?.x}%`,
                             top: `${b?.y}px`,
-                            width: 'calc(20% - 4px)',
-                            height: '130px',
+                            width: b?.wd,
+                            height: b?.ht,
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'flex-start',
-                            gap: '2px',
-                            padding: '9px 9px',
+                            gap: '0',
+                            padding: '5px 7px',
                             border: `2px ${b?.ls} ${b?.bd}`,
                             borderRadius: '12px',
                             background: b?.bg,
@@ -7724,7 +7725,7 @@ export function View({ v }: any) {
                             <span className="tbi">
                               {`${b.i.p} · ${b.i.y}`}
                               <br />
-                              {`평점 ${b.i.r.toFixed(1)}`}
+                              {b.room || ''}
                             </span>
                           ) : null}
                           {b?.tag ? (

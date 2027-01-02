@@ -1,8 +1,8 @@
+import { NAVI } from '../../server';
 import * as React from 'react';
 import { isMaj, planOf, profOf, sumCr } from '../../lib/roadmap';
 import { collOf, t1Of } from '../../lib/terms';
-import { C, DP, DUAL, HASD, J, JT, RULES, TRACK, W, baseK, josa, putC, trOf } from '../../mock/data';
-import { nickOf } from '../../mock/people-data';
+import { C, DP, HASD, J, JT, RULES, TRACK, W, baseK, josa, putC } from '../../mock/data';
 import { TRW } from '../../mock/start-data';
 import { RQ } from '../graduation/Requirements';
 import { MoreDown } from '../plan/SemesterCard';
@@ -55,97 +55,97 @@ export const ifSame = (a, b) => a.g === b.g && a.t1 === b.t1 && a.t2 === b.t2,
   });
 // 졸업 요건에 들어가는 수업인지. 자유선택, 자율교양, 다른 트랙은 요건이 아니다
 const needC = (c) => !!c.c && /^(전공|교양필수|선택필수)/.test(c.cat);
-const cntIn = (c, m) =>
-  c.tr ? m.includes(c.tr) : DUAL.includes(c.n) ? HASD.some((t) => m.includes(t)) : m.includes(trOf(c));
+const cntIn = (c, m) => NAVI.counts(c, m);
 // 길 하나를 계산한다. 지난 학기는 그대로 두고, 담아 둔 계획은 되도록 지키고, 빈 학기는 추천으로 채운다
-export const ifCalc = (app, q) => {
-  const s = app.state,
-    R = RULES[s.ut],
-    n0 = R.tot === 4 ? 4 : 0,
-    ix = s.rows.map((_, i) => i).filter((i) => !s.lv.includes(i) && !s.lv.includes(i - 1));
-  let cu = Math.max(0, ix.filter((i) => i <= s.cu).length - 1);
-  if (cu % 2) cu--;
-  const o = (x) => ({
-      ...C[x.n],
-      n: x.n,
-    }),
-    past = ix.slice(0, cu + 1).map((i) => s.rows[i].map(o)),
-    did = new Set(s.rows.flatMap((r, i) => (i <= s.cu ? r.flatMap((x) => x.did) : []))),
-    keep =
-      q.keep ||
-      ix
-        .slice(cu + 1)
-        .flatMap((i) => s.rows[i].map((x) => x.n))
-        .filter((n) => !C[n].ph);
-  const d = {
-    ...ST0,
-    ...(s.prof || {}),
-    job: q.g,
-    jf: '',
-    ut: s.ut,
-    sem: n0 + cu / 2,
-    dept: s.dept,
-    t1: q.t1,
-    t2: q.t2,
-    inc: s.inc || ST0.inc,
-    imp: past.flat().some((c) => c.imp) ? [] : null,
-    act: null,
-    took: [],
-    a: 0,
-    b: 0,
-    x: 0,
-    p: 0,
-    past,
-    keep,
-    did,
-    busy: s.lv.flatMap((i) => [...s.rows[i], ...s.rows[i + 1]].map((x) => x.n)),
+export const ifCalc = (app, q) => NAVI.with(q.t1, q.t2, () => ifCalcIn(app, q)),
+  ifCalcIn = (app, q) => {
+    const s = app.state,
+      R = RULES[s.ut],
+      n0 = R.tot === 4 ? 4 : 0,
+      ix = s.rows.map((_, i) => i).filter((i) => !s.lv.includes(i) && !s.lv.includes(i - 1));
+    let cu = Math.max(0, ix.filter((i) => i <= s.cu).length - 1);
+    if (cu % 2) cu--;
+    const o = (x) => ({
+        ...C[x.n],
+        n: x.n,
+      }),
+      past = ix.slice(0, cu + 1).map((i) => s.rows[i].map(o)),
+      did = new Set(s.rows.flatMap((r, i) => (i <= s.cu ? r.flatMap((x) => x.did) : []))),
+      keep =
+        q.keep ||
+        ix
+          .slice(cu + 1)
+          .flatMap((i) => s.rows[i].map((x) => x.n))
+          .filter((n) => !C[n].ph);
+    const d = {
+      ...ST0,
+      ...(s.prof || {}),
+      job: q.g,
+      jf: '',
+      ut: s.ut,
+      sem: n0 + cu / 2,
+      dept: s.dept,
+      t1: q.t1,
+      t2: q.t2,
+      inc: s.inc || ST0.inc,
+      imp: past.flat().some((c) => c.imp) ? [] : null,
+      act: null,
+      took: [],
+      a: 0,
+      b: 0,
+      x: 0,
+      p: 0,
+      past,
+      keep,
+      did,
+      busy: s.lv.flatMap((i) => [...s.rows[i], ...s.rows[i + 1]].map((x) => x.n)),
+    };
+    const r = planOf(profOf(d), d, q.t1, q.t2),
+      fut = r.rows.map((l, i) => (i > cu ? l : [])),
+      mine = [q.t1, q.t2].filter(Boolean),
+      was = [s.tr1, s.tr2].filter(Boolean),
+      done = past.flat().filter((c) => c.c && NAVI.major(c)),
+      G = q.g ? J[q.g].split(' ') : [];
+    const off = done.filter((c) => cntIn(c, was) && !cntIn(c, mine)),
+      on = done.filter((c) => !cntIn(c, was) && cntIn(c, mine)),
+      stops = [],
+      delay = Math.ceil(sumCr(r.lost) / 18),
+      e = baseK(s.cu, RULES[s.ut].tot === 4 ? 4 : 0) + ((s.rows.length - 1) >> 1) - (s.cu >> 1) + delay;
+    r.via.forEach((v) => {
+      if (!v.c) return;
+      const p = stops.find((x) => x.c.n === v.c.n);
+      if (p) p.t.push(v.t);
+      else
+        stops.push({
+          c: v.c,
+          i: v.i,
+          t: [v.t],
+        });
+    });
+    stops.sort((a, b) => a.i - b.i);
+    const load = r.st.map((v, i) => (i > cu && !v.vac ? sumCr(r.rows[i]) : 0));
+    return {
+      q,
+      r,
+      cu,
+      ix,
+      fut,
+      off,
+      on,
+      stops,
+      delay,
+      load,
+      G,
+      did: G.filter((t) => did.has(t)),
+      end: e % 2 ? (e >> 1) + 1 + '년 2월' : (e >> 1) + '년 8월',
+      left: sumCr(fut.flat()) + sumCr(r.lost),
+      hard: load.filter((n) => n > 17).length,
+      need: r.via.length,
+      far: q.g && mine.length && !mine.some((t) => JT[q.g].split(',').includes(t)) ? 2 : 0,
+      link: q.g ? mine.filter((t) => JT[q.g].split(',').includes(t)) : [],
+      cls: mine.length ? G.filter((t) => !did.has(t) && mine.some((x) => TRW[x].includes(t))) : [],
+    };
   };
-  const r = planOf(profOf(d), d, q.t1, q.t2),
-    fut = r.rows.map((l, i) => (i > cu ? l : [])),
-    mine = [q.t1, q.t2].filter(Boolean),
-    was = [s.tr1, s.tr2].filter(Boolean),
-    done = past.flat().filter((c) => c.c && isMaj(c)),
-    G = q.g ? J[q.g].split(' ') : [];
-  const off = done.filter((c) => cntIn(c, was) && !cntIn(c, mine)),
-    on = done.filter((c) => !cntIn(c, was) && cntIn(c, mine)),
-    stops = [],
-    delay = Math.ceil(sumCr(r.lost) / 18),
-    e = baseK(s.cu, RULES[s.ut].tot === 4 ? 4 : 0) + ((s.rows.length - 1) >> 1) - (s.cu >> 1) + delay;
-  r.via.forEach((v) => {
-    if (!v.c) return;
-    const p = stops.find((x) => x.c.n === v.c.n);
-    if (p) p.t.push(v.t);
-    else
-      stops.push({
-        c: v.c,
-        i: v.i,
-        t: [v.t],
-      });
-  });
-  stops.sort((a, b) => a.i - b.i);
-  const load = r.st.map((v, i) => (i > cu && !v.vac ? sumCr(r.rows[i]) : 0));
-  return {
-    q,
-    r,
-    cu,
-    ix,
-    fut,
-    off,
-    on,
-    stops,
-    delay,
-    load,
-    G,
-    did: G.filter((t) => did.has(t)),
-    end: e % 2 ? (e >> 1) + 1 + '년 2월' : (e >> 1) + '년 8월',
-    left: sumCr(fut.flat()) + sumCr(r.lost),
-    hard: load.filter((n) => n > 17).length,
-    need: r.via.length,
-    far: q.g && mine.length && !mine.some((t) => JT[q.g].split(',').includes(t)) ? 2 : 0,
-    link: q.g ? mine.filter((t) => JT[q.g].split(',').includes(t)) : [],
-    cls: mine.length ? G.filter((t) => !did.has(t) && mine.some((x) => TRW[x].includes(t))) : [],
-  };
-};
 // 지금 길과 견준 말. 어떤 변화든 같은 기준을 쓴다
 export const ifSay = (x, b) => {
   const a = x.off.length - x.on.length,
@@ -1060,13 +1060,7 @@ const ifCard = async (app, o, by) => {
       const t = `${q.c.n}, ${q.t.map((w) => W0(w)).join(', ')}`;
       tx(t, 114, y, fit(t, W - 180, 600, 29), '#1B2138');
     });
-    tx(
-      '한성대학교 진로 내비게이션. 졸업 시기와 추천은 예시로 셈한 값이에요',
-      64,
-      1318,
-      F(500, 22),
-      '#5B6178',
-    );
+    tx('한성대학교 진로 내비게이션. 졸업 시기와 추천은 참고용이에요', 64, 1318, F(500, 22), '#5B6178');
     return cv;
   },
   W0 = (t) => W[t][1];
@@ -1078,11 +1072,7 @@ const trkJob = (t) => {
   return a.slice(0, 5).join(', ') || '아직 자료가 없어요';
 };
 const TrkDiff = ({ app, a, b }: any) => {
-  const of = (t, k) =>
-      Object.values(C)
-        .filter((c) => c.cat === k && trOf(c) === t)
-        .map((c) => c.n)
-        .join(', '),
+  const of = (t, k) => NAVI.of(t, k),
     R9 = [
       ['배우는 일', (t) => (TRW[t] || []).map(W0).join(', ')],
       ['이어지는 직업', trkJob],
@@ -1489,48 +1479,14 @@ export const IfRoute = ({ v }: any) => {
     };
   const pk = 'p:' + pairKey(s.tr1, s.tr2),
     canR = Number(s.gr) > 1 && s.tr1 && s.tr2,
-    room = () => {
-      const a = (s.rmp || {})[pk] || {
-          anon: true,
-          nick: nickOf(s.nm + pk),
-        },
-        old = s.rmm || {};
-      app.setState({
-        rmp: {
-          ...(s.rmp || {}),
-          [pk]: a,
-        },
-        rm: 'p',
-        rmm: {
-          ...old,
-          [pk]: [
-            ...(old[pk] || []),
-            {
-              id: 'm' + Date.now(),
-              k: 'plan',
-              t: `${x.q.g || '목적지 미정'}, ${o.road} 길이에요. 어떻게 생각하세요?`,
-              d: '방금',
-              tag: [
-                `${s.gr}학년`,
-                `1트랙 ${sh0(s.tr1)} · 2트랙 ${sh0(s.tr2)}`,
-                a.anon ? a.nick + '(익명)' : s.nm,
-              ],
-              y: null,
-              sec: '',
-              pl: {
-                n: `${x.q.g || '목적지 미정'} 길`,
-                l: x.fut
-                  .flat()
-                  .filter((c) => !c.ph)
-                  .map((c) => c.n),
-              },
-            },
-          ],
-        },
+    room = () =>
+      NAVI.talk.share(pk, `${x.q.g || '목적지 미정'}, ${o.road} 길이에요. 어떻게 생각하세요?`, {
+        n: `${x.q.g || '목적지 미정'} 길`,
+        l: x.fut
+          .flat()
+          .filter((c) => !c.ph)
+          .map((c) => c.n),
       });
-      app.visit('board');
-      app.say('트랙방에 올렸어요');
-    };
   return (
     <section className="pad if" aria-label="다른 길 비교">
       <div className="if-h">
@@ -1844,7 +1800,7 @@ export const IfRoute = ({ v }: any) => {
           <p className="sm">친구가 가는 길을 지금 내 학기와 들은 수업에 맞춰 다시 계산해요</p>
         </form>
       </div>
-      <p className="ft2">예시 화면. 직업이 하는 일, 이어지는 트랙, 활동은 확인 전 예시예요</p>
+      <p className="ft2">과목은 한성대 편람 자료예요. 직업이 하는 일과 이어지는 트랙은 참고용이에요</p>
       {shr && (
         <div
           className="if-o"

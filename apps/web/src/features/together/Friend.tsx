@@ -1,30 +1,11 @@
+import { NAVI } from '../../server';
 import * as React from 'react';
 import { FRIEND } from '../../mock/data';
 import { BCK, SND, TEL, tgI } from './Together';
-import { FlyI, LIVE } from './live';
+import { FlyI } from './live';
 
-// ===== 친구와 1:1 대화. 상대의 답은 서버가 없어서 예시로 흘려보낸다 =====
-export const DM0 = {
-    모카: [
-      ['오늘 서지정보 과제 했어요?', 42],
-      ['저는 아직이에요. 내일 같이 할래요?', 41],
-    ],
-    구름: [['안녕하세요! 시간표 같이 봐요', 1500]],
-  },
-  DMR = [
-    '좋아요! 언제가 편해요?',
-    '저도 그렇게 생각했어요',
-    '오 그럼 수업 끝나고 상상파크에서 봐요',
-    '고마워요. 덕분에 정했어요',
-    '다음 학기에도 같이 들으면 좋겠어요',
-  ];
-export const dmOf = (s, n) => [
-    ...(DM0[n] || []).map(([t, m]) => ({
-      t,
-      ts: (LIVE as any).t0a - m * 60000,
-    })),
-    ...((s.dms || {})[n] || []),
-  ],
+// ===== 친구와 1:1 대화 =====
+export const dmOf = (s, n) => [...((s.dms || {})[n] || [])],
   clkOf = (t) => {
     const d = new Date(t),
       q = d.getHours();
@@ -38,13 +19,12 @@ export const dmOf = (s, n) => [
         ? '어제'
         : `${new Date(t).getMonth() + 1}월 ${new Date(t).getDate()}일`;
   };
-(LIVE as any).t0a = Date.now();
 // 꿀수다에서 프로필을 누르면 뜨는 작은 창
 export const ProfBox = ({ app, fix }: any) => {
   const s = app.state,
     p = s.prf,
-    fr = s.frs.includes(p.n),
-    wait = (s.frp || []).some((q) => q.n === p.n),
+    fr = NAVI.talk.nameOf(p.friend),
+    wait = p.asked,
     no = () =>
       app.setState({
         prf: null,
@@ -84,7 +64,7 @@ export const ProfBox = ({ app, fix }: any) => {
         <h2>{p.full}</h2>
         <p>{p.d}</p>
         {fr ? (
-          <button className="bp" onClick={() => app.dmOpen(p.n)}>
+          <button className="bp" onClick={() => app.dmOpen(fr)}>
             1:1 대화하기
           </button>
         ) : wait ? (
@@ -149,6 +129,10 @@ export const Friends = ({ v }: any) => {
       a.dmSee = '';
     };
   }, [cur, msgs.length, ty]);
+  React.useEffect(() => {
+    NAVI.talk.talkTo(cur);
+    return () => NAVI.talk.talkTo('');
+  }, [cur]);
   const send = (e) => {
     e.preventDefault();
     const t = tx.trim();
@@ -187,27 +171,27 @@ export const Friends = ({ v }: any) => {
       <div className="lg">
         {(!cur || wide) && (
           <nav className="lg-l" aria-label="친구 목록">
-            {(s.frq || (s.frp || []).length > 0) && (
+            {((s.frq || []).length > 0 || (s.frp || []).length > 0) && (
               <>
                 <h2>요청</h2>
-                {s.frq && (
-                  <div className="fr-q">
-                    <FlyI n="보리(익명)" z={40} />
+                {(s.frq || []).map((q) => (
+                  <div key={q.id} className="fr-q">
+                    <FlyI n={q.full} z={40} />
                     <span className="fr-n">
-                      <b>보리</b>
+                      <b>{q.n}</b>
                       <span>친구가 되고 싶어 해요</span>
                     </span>
                     <div>
-                      <button className="bp" onClick={v.yes}>
+                      <button className="bp" onClick={() => NAVI.talk.yes(q)}>
                         수락
                       </button>
                       <button
                         className="bt"
                         onClick={() =>
                           a.ask({
-                            t: '보리의 요청을 거절할까요?',
+                            t: `${q.n}의 요청을 거절할까요?`,
                             ok: '거절하기',
-                            go: v.no,
+                            go: () => NAVI.talk.no(q),
                           })
                         }
                       >
@@ -215,14 +199,19 @@ export const Friends = ({ v }: any) => {
                       </button>
                     </div>
                   </div>
-                )}
+                ))}
                 {(s.frp || []).map((q) => (
-                  <div key={q.n} className="fr-q">
+                  <div key={q.id} className="fr-q">
                     <FlyI n={q.full} z={40} />
                     <span className="fr-n">
                       <b>{q.full}</b>
                       <span>수락을 기다리는 중</span>
                     </span>
+                    <div>
+                      <button className="bt" onClick={() => NAVI.talk.no(q)}>
+                        취소
+                      </button>
+                    </div>
                   </div>
                 ))}
               </>
@@ -241,7 +230,7 @@ export const Friends = ({ v }: any) => {
               }}
             >
               <label htmlFor="fr-code">
-                코드로 추가<small>내 코드 NABI-1206</small>
+                코드로 추가<small>내 코드 {NAVI.talk.code}</small>
               </label>
               <div>
                 <input id="fr-code" className="ip" value={v.v} onChange={v.set} placeholder="NABI-0000" />
@@ -275,7 +264,7 @@ export const Friends = ({ v }: any) => {
                   <div>
                     <b>{`${cur}의 계획`}</b>
                     <ul>
-                      {f.c.split(',').map((q) => (
+                      {f.c.map((q) => (
                         <li key={q}>
                           {q}
                           {s.rows.some((r) => r.some((x) => x.n === q)) && <em>나도 들어요</em>}
@@ -290,11 +279,7 @@ export const Friends = ({ v }: any) => {
                   role="switch"
                   aria-checked={on}
                   className="fr-s"
-                  onClick={() =>
-                    a.setState({
-                      fsh: on ? s.fsh.filter((q) => q !== cur) : [...s.fsh, cur],
-                    })
-                  }
+                  onClick={() => NAVI.talk.show(cur, !on)}
                 >
                   <i />내 계획 보여주기
                 </button>
@@ -371,7 +356,10 @@ export const Friends = ({ v }: any) => {
                   aria-label="메시지 입력"
                   placeholder="메시지 입력"
                   value={tx}
-                  onChange={(e) => setTx(e.target.value)}
+                  onChange={(e) => {
+                    setTx(e.target.value);
+                    NAVI.talk.dmTyping(cur);
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) send(e);
                   }}
@@ -380,7 +368,9 @@ export const Friends = ({ v }: any) => {
                   {tgI(SND, 20)}
                 </button>
               </div>
-              <p className="lg-u">친구의 답은 예시이고, 내 글은 이 브라우저에만 남아요</p>
+              <p className="lg-u">
+                {NAVI.talk.example() ? '예시 나비의 답은 자동으로 와요' : '둘만 볼 수 있는 대화예요'}
+              </p>
             </form>
           </div>
         ) : (

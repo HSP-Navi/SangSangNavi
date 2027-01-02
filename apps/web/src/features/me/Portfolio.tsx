@@ -1,3 +1,4 @@
+import { NAVI } from '../../server';
 import * as React from 'react';
 import { collOf, t1Of } from '../../lib/terms';
 import { C, DEPT, F7, FME, JD, josa, putC } from '../../mock/data';
@@ -703,13 +704,13 @@ export const SetPage = ({ app, me, dk }: any) => {
               key={2}
               p="M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3"
               t="저장되는 곳"
-              d="이 브라우저에만 저장돼요. 성적표 파일은 밖으로 보내지 않아요"
+              d="기록은 서버에 저장돼요. 성적표 파일은 이 브라우저에서만 읽고 보내지 않아요. AI에는 이름과 학번을 빼고 보내요"
             />,
             <button key={4} className="se-x se-o" onClick={() => app.logOut()}>
               로그아웃
             </button>,
             <button key={3} className="se-x" onClick={me.reset}>
-              모두 지우고 처음 예시로 되돌리기
+              {NAVI.example() ? '모두 지우고 처음 예시로 되돌리기' : '내 기록 모두 지우기'}
             </button>,
           )}
         </div>

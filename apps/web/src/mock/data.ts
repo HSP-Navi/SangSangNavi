@@ -1,3 +1,4 @@
+import { NAVI } from '../server';
 import { KS, RA, RZ, T, hash } from '@sangsang/ui';
 
 // 업무 칩 18개
@@ -729,10 +730,7 @@ export const LC: Record<string, Course> = {};
     pt: 0,
     c: false,
   };
-  Object.defineProperty(C, n, {
-    value: LC[n],
-    enumerable: false,
-  });
+  Object.defineProperty(C, n, { value: LC[n], enumerable: false, configurable: true, writable: true });
 });
 // 학사제도. 정규 학기에만 담는다
 export const SC: Record<string, Course> = {};
@@ -752,10 +750,7 @@ export const SC: Record<string, Course> = {};
     c: false,
     sc: true,
   };
-  Object.defineProperty(C, n, {
-    value: SC[n],
-    enumerable: false,
-  });
+  Object.defineProperty(C, n, { value: SC[n], enumerable: false, configurable: true, writable: true });
 });
 // 입학 유형마다 다른 졸업 기준 (학교 확인 필요). base: 전적대에서 인정받아 들어온 학점
 export const RULES: Record<string, any> = {
@@ -870,16 +865,13 @@ export const PRE = {
 // 목록에 없는 활동을 직접 적으면 여기에 더한다. 추천 목록에는 나오지 않는다
 // 불러온 성적이 보기 자료와 다르면 성적을 따른다. 처음 자료는 BASE에 남겨 되돌린다
 export const BASE = {},
-  backC = () =>
+  backC = () => {
     Object.keys(BASE).forEach((n) => {
-      Object.defineProperty(C, n, {
-        value: BASE[n],
-        enumerable: true,
-        configurable: true,
-        writable: true,
-      });
+      Object.defineProperty(C, n, { value: BASE[n], enumerable: true, configurable: true, writable: true });
       delete BASE[n];
     });
+    NAVI.again();
+  };
 export const putC = (c) => {
   if (C[c.n] && !C[c.n].my && !BASE[c.n]) BASE[c.n] = C[c.n];
   const v = {
@@ -1021,7 +1013,7 @@ export const GRD = {
 // 학기 줄. lv는 휴학 칸의 자리. 휴학 한 학기는 [휴학, 방학] 두 칸이고, 뒤 학기는 그대로 밀린다. term은 달력의 학기라 수업이 열리는 때와 맞춰 본다
 const LINES = new Map();
 // 지금 학기의 달력. 오늘은 2026년 2학기 끝이라, 1학기에 있다고 하면 곧 시작할 2027년 1학기로 본다. 그래야 3학년 2학기가 2학기에 놓인다
-export const baseK = (cu, n0) => 4053 + Math.abs((4053 - (cu >> 1) - n0) % 2);
+export const baseK = (cu, n0) => NAVI.K0 + Math.abs((NAVI.K0 - (cu >> 1) - n0) % 2);
 const GAP = 46; // 학기와 학기 사이. 틀 없이도 나뉘어 보이게 넉넉히 둔다
 export const semOf = (lv, cu = 6, n0 = 0, tot = 8) => {
   const key = [cu, n0, tot, '|', ...lv].join();
@@ -1100,6 +1092,39 @@ export const putLv = (rows, lv, i, n) => {
     ),
   };
 };
+// 여기까지의 예시 값을 서버의 실제 자료로 바꾼다
+NAVI.fill('data', {
+  W,
+  EASY,
+  J,
+  JD,
+  JT,
+  CERT,
+  CJ,
+  TRACK,
+  DEPT,
+  RULES,
+  CODE,
+  SITE,
+  RULE,
+  KIND6,
+  PREP,
+  C,
+  LC,
+  SC,
+  DP,
+  HASD,
+  PRE,
+  FIELD,
+  DUAL,
+  Y4,
+  ROOM,
+  TALK,
+  FRIEND,
+  S0,
+  BASE,
+  ROAD,
+});
 const LVD = putLv(S0, [], 8, 1);
 LVD.rows[8] = [
   {
@@ -1532,7 +1557,7 @@ Object.values(C)
     const a = (i * 7 + 5) % 15;
     SEC[c.n] = [a, (a + 6) % 15, (a + 11) % 15];
   });
-export const whenOf = (t) => DAY[t % 5] + '요일 ' + HOUR[Math.floor(t / 5)][1];
+export const whenOf = (t) => NAVI.time.when(t, 1);
 // 개강 전 방학이면 지난 학기 기록은 끝난 것으로 본다
 export const doneNow = (r, cu = CUR) =>
   r.map((q, i) =>
@@ -1543,3 +1568,5 @@ export const doneNow = (r, cu = CUR) =>
         }))
       : q,
   );
+// 나머지 예시 값도 바꾼다
+NAVI.fill('data2', { F7, F7N, FME, PF0, SEC });

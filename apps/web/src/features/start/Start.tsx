@@ -1,3 +1,4 @@
+import { NAVI } from '../../server';
 import * as React from 'react';
 import {
   combosOf,
@@ -1235,8 +1236,8 @@ export const Start = (() => {
           </footer>
           {!pg && (
             <p className="s-src">
-              홀랜드(RIASEC) 이론을 바탕으로 유형마다 5문항씩, 5점 척도로 만든 탐색용 검사예요. 결과는 이
-              브라우저에만 저장돼요
+              홀랜드(RIASEC) 이론을 바탕으로 유형마다 5문항씩, 5점 척도로 만든 탐색용 검사예요. 결과는 내
+              기록과 함께 서버에 저장돼요
             </p>
           )}
         </div>
@@ -2143,13 +2144,15 @@ export const Start = (() => {
             </button>
           </footer>
           <p className="s-src">
-            한성대 안내의 졸업 기준에 맞춰 골랐어요. 열리는 학기와 하는 일은 예시라 수강신청 전에 학사 공지를
+            한성대 안내의 졸업 기준에 맞춰 골랐어요. 하는 일은 참고용이고, 수강신청 전에 학사 공지를
             확인하세요
           </p>
         </div>
       );
     }
     render() {
+      NAVI.starting(this.state);
+
       const s = this.state,
         at = s.step < 0 ? 0 : ATS[s.step],
         dk = this.props.dk,

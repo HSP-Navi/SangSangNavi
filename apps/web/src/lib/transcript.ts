@@ -1,3 +1,4 @@
+import { NAVI } from '../server';
 import { C, DEPT, DP, GRD, trOf } from '../mock/data';
 import { TRW } from '../mock/start-data';
 import { readImage } from './ocr';
@@ -10,9 +11,9 @@ export const normC = (s) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/[\s·ㆍ・,./\-_()[\]:&]/g, '');
-const AREA = ['인문학', '사회과학', '자연과학·공학', '예술·체육', '융합교양'];
+const AREA = NAVI.areas;
 export const HSP = 'https://hsportal.hansung.ac.kr',
-  NOWT = [2026, 2];
+  NOWT = NAVI.now;
 // 이수구분 고르기. [값, 이름]
 export const CATS = [
   ['mu', '교양필수'],
@@ -920,17 +921,17 @@ export const SAMPLE = `크리에이티브인문학부  지식정보문화트랙 
 이수구분\t교과목명\t학점\t성적\t이수영역
 2025학년도 1학기
 교양필수\t사고와 표현\t3\tA+
-교양필수\t영어 독해·작문\t2\tB+
+교양필수\t영어커뮤니케이션 독해/작문\t2\tB+
 교양필수\tAI와 SW 기초\t3\tA0
-선택필수교양\t역사 속 사람들\t3\tB+\t인문학
-선택필수교양\t통계로 보는 세상\t3\tA0\t자연과학
+선택필수교양\t인간관계의 심리학\t3\tB+\t사회과학
+선택필수교양\t수학의 이해\t3\tA0\t자연과학
 전공기초\t정보미디어와 리터러시\t3\tA+
 2025학년도 2학기
 교양필수\t한성 이마기난스\t3\tP
-교양필수\t영어 청취·회화\t2\tA0
-선택필수교양\t사진과 이야기\t3\tA+\t예술체육
-선택필수교양\t심리학 첫걸음\t3\tB0\t사회과학
-일반교양\t발표와 토론\t3\tA0
+교양필수\t영어커뮤니케이션 청취/회화\t2\tA0
+선택필수교양\tK-댄스\t3\tA+\t예술체육
+선택필수교양\t삶과 꿈\t3\tB0\t인문학
+일반교양\t과학기술과 인간사회\t3\tA0
 전공기초(2트랙)\t컴퓨터프로그래밍\t3\tB+
 2026학년도 1학기
 전공필수\t지식의 세계\t3\tA0
@@ -938,7 +939,7 @@ export const SAMPLE = `크리에이티브인문학부  지식정보문화트랙 
 전공선택\t지식정보서비스\t3\tA0
 전공선택(2트랙)\t자료구조\t3\tF
 전공선택(2트랙)\t객체지향언어1\t3\tB0
-선택필수교양\t데이터와 사회\t3\tA+\t융합교양
+선택필수교양\t생활속의 빅데이터\t3\tA+\t융합교양
 2026학년도 2학기
 전공선택\t공동체 아카이빙\t3\tA+
 전공필수\t서지정보의 이해\t3\tA0

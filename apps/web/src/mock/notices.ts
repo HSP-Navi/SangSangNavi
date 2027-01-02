@@ -1,3 +1,4 @@
+import { NAVI } from '../server';
 // 한성대 누리집에서 모은 실제 공지. 새로 모으면 이 파일만 바꾼다 (제목은 원문, 요약은 글을 읽고 짧게 적은 것)
 // [글 번호, 게시판, 갈래, 제목, 부서, 올린 날, 마감, 고르는 데 쓰는 것, 요약]
 export const NTC_AT = '2026-12-31',
@@ -475,3 +476,5 @@ export const NTC = [
   s: s || '',
   u: NTC_B[b as any].u(i),
 }));
+// 예시 값을 서버의 실제 자료로 바꾼다
+NAVI.fill('notices', { NTC, NTC_B, NTC_ALL });

@@ -1,3 +1,4 @@
+import { NAVI } from '../../server';
 import * as React from 'react';
 import { seqOf } from '../../lib/roadmap';
 import { catIn, shutAt } from '../../lib/terms';
@@ -216,7 +217,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
       });
   const item = (c) => {
     const on = c.ph ? false : own[c.n] === i,
-      goal = c.ts && c.ts.some((t) => G.includes(t));
+      goal = c.ts && !NAVI.general(c) && (c.ts.some((t) => G.includes(t)) || NAVI.core(c, s.goal) > 0);
     return (
       <li key={c.n} className={on ? 'on' : ''}>
         <div>

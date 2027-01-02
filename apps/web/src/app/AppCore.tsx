@@ -1,26 +1,16 @@
+import { NAVI } from '../server';
 import * as React from 'react';
 import { reqOf } from '../features/graduation/Requirements';
 import { mobCls, mobFold, mobOn } from '../features/mobile/Mobile';
 import { didDue } from '../features/plan/Did';
 import { TIERN } from '../features/plan/SemesterCard';
-import {
-  TU0,
-  TuneBtn,
-  TunePanel,
-  secFit,
-  secGain,
-  secInfo,
-  secOk,
-  tuneN,
-  tuneTx,
-} from '../features/plan/Tune';
+import { TU0, TuneBtn, TunePanel } from '../features/plan/Tune';
 import { recActs, recSem, ryOf } from '../features/plan/recommend';
-import { DMR } from '../features/together/Friend';
 import { roomN } from '../features/together/Together';
 import { boardsOf, noticeOf } from '../features/track/Board';
 import { seedD, seedOf, seqOf } from '../lib/roadmap';
+import { MUSTC } from '../mock/start-data';
 import { SEASON, catIn, keyOf, openTx, shutAt } from '../lib/terms';
-import { guessW } from '../lib/transcript';
 import {
   C,
   CERT,
@@ -30,7 +20,6 @@ import {
   CR1,
   CREW,
   CUR,
-  DAY,
   DEPT,
   DP,
   DUAL,
@@ -43,7 +32,6 @@ import {
   GRP,
   HASD,
   HOMEOF,
-  HOUR,
   HUE,
   J,
   JD,
@@ -65,7 +53,6 @@ import {
   S0,
   SC,
   SD0,
-  SEC,
   SH6,
   SITE,
   STEP,
@@ -86,7 +73,6 @@ import {
   whenOf,
 } from '../mock/data';
 import { NTC, NTC_B } from '../mock/notices';
-import { SNC } from '../mock/people-data';
 import { View } from './View';
 import {
   ANT,
@@ -129,7 +115,7 @@ export class AppCore extends React.Component<any, any> {
       pv: {},
       pe: '',
       pall: false,
-      prs: ['아카이브 자원활동', '지식정보서비스', '정보학의 이해'],
+      prs: [],
       prO: false,
       poff: [],
       asks: [],
@@ -154,8 +140,8 @@ export class AppCore extends React.Component<any, any> {
       b2: '',
       posts: [],
       fc: '',
-      frq: true,
-      frs: ['모카', '구름'],
+      frq: [],
+      frs: [],
       fsh: [],
       fop: '',
       ttOn: false,
@@ -680,7 +666,7 @@ export class AppCore extends React.Component<any, any> {
     return !DUAL.includes(c.n) || !m.length ? trOf(c) : m.length === 1 ? m[0] : s.asg[c.n] || trOf(c);
   }
   catT(c) {
-    return DUAL.includes(c.n) && this.trk(c) !== trOf(c) ? '전공선택' : c.cat;
+    return DUAL.includes(c.n) && this.trk(c) !== trOf(c) ? c.c2 || '전공선택' : c.cat;
   }
   // 학기 i보다 먼저 들으면 좋은데 앞에 없는 과목
   pre(n, i) {
@@ -834,65 +820,10 @@ export class AppCore extends React.Component<any, any> {
   }
   // ===== 친구 =====
   addFr(p) {
-    const s = this.state;
-    this.setState({
-      prf: null,
-      frp: [
-        ...(s.frp || []),
-        {
-          n: p.n,
-          full: p.full,
-          d: p.d,
-        },
-      ],
-    });
-    this.say(`${p.n} 나비에게 친구 요청을 보냈어요`);
-    this.frWait(p.n);
-  }
-  frWait(n) {
-    setTimeout(() => {
-      const s = this.state,
-        q = (s.frp || []).find((x) => x.n === n);
-      if (!q) return;
-      this.setState({
-        frp: s.frp.filter((x) => x.n !== n),
-        frs: [...s.frs, n],
-        fmt: {
-          ...(s.fmt || {}),
-          [n]: {
-            full: q.full,
-            d: q.d,
-          },
-        },
-        dms: {
-          ...(s.dms || {}),
-          [n]: [
-            {
-              t: '친구 추가 고마워요! 편하게 말 걸어 주세요',
-              ts: Date.now(),
-            },
-          ],
-        },
-        dmu: {
-          ...(s.dmu || {}),
-          [n]: 1,
-        },
-      });
-      this.say(`${n} 나비와 친구가 됐어요`);
-    }, 5000);
+    NAVI.talk.meet(p);
   }
   cutFr(n) {
-    const s = this.state,
-      d = {
-        ...(s.dms || {}),
-      };
-    delete d[n];
-    this.setState({
-      frs: s.frs.filter((x) => x !== n),
-      fsh: s.fsh.filter((x) => x !== n),
-      dms: d,
-      fcur: '',
-    });
+    NAVI.talk.cut(n);
   }
   dmOpen(n) {
     this.setState({
@@ -901,121 +832,12 @@ export class AppCore extends React.Component<any, any> {
     });
     this.visit('friend');
   }
-  dmPut(n, m) {
-    const d = this.state.dms || {};
-    this.setState({
-      dms: {
-        ...d,
-        [n]: [...(d[n] || []), m],
-      },
-    });
-  }
   dmSend(n, t) {
-    this.dmPut(n, {
-      me: 1,
-      t,
-      ts: Date.now(),
-    });
-    clearTimeout(this.dq);
-    this.dq = setTimeout(() => {
-      if (!this.state.frs.includes(n)) return;
-      this.setState({
-        dmt: n,
-      });
-      setTimeout(() => {
-        this.setState({
-          dmt: '',
-        });
-        if (!this.state.frs.includes(n)) return;
-        const k = ((this.state.dms || {})[n] || []).filter((x) => x.me).length;
-        this.dmPut(n, {
-          t: DMR[(k - 1) % DMR.length],
-          ts: Date.now(),
-        });
-        if (this.dmSee !== n)
-          this.setState({
-            dmu: {
-              ...(this.state.dmu || {}),
-              [n]: ((this.state.dmu || {})[n] || 0) + 1,
-            },
-          });
-      }, 2300);
-    }, 1500);
+    NAVI.talk.dm(n, t);
   }
   // 학기 i의 시간표. 담은 수업은 그대로 두고, 고른 기준에 맞는 수업을 겹치지 않게 채운다
   table(i, way, score) {
-    const s = this.state,
-      own = new Set(s.rows.flatMap((r) => r.map((x) => x.n))),
-      base = s.rows[i].map((x) => C[x.n]).filter((q) => q.c),
-      to = way ? s.to || TU0 : TU0,
-      sv = s.tsec || {},
-      any = tuneN(to) > 0,
-      gain = (n, t) => secGain(n, t, to) + (sv[n] === t ? (any ? 0.5 : 50) : 0),
-      top = (c) => Math.max(...SEC[c.n].map((t) => secGain(c.n, t, to))),
-      open = (q) =>
-        q.c &&
-        !q.ph &&
-        !own.has(q.n) &&
-        q.cat !== '다른 트랙' &&
-        !shutAt(q, this.ST[i]) &&
-        !this.pre(q.n, i).length;
-    let l = [...base],
-      cr = base.reduce((q, x) => q + x.cr, 0);
-    if (way) {
-      // 조건에 더 맞는 수업이 있으면 같은 이수구분, 같은 트랙 안에서만 바꾼다. 필수는 그대로 둔다
-      if (to.ty || to.pf)
-        base
-          .filter((c) => !/필수|기초/.test(c.cat))
-          .forEach((b) => {
-            const w = Object.values(C)
-              .filter(
-                (q) =>
-                  open(q) &&
-                  !l.includes(q) &&
-                  q.cat === b.cat &&
-                  q.cr === b.cr &&
-                  this.trk(q) === this.trk(b) &&
-                  top(q) > top(b) + 3,
-              )
-              .sort((x, y) => top(y) * 3 + score(y) - top(x) * 3 - score(x))[0];
-            if (w && secOk([...l.filter((q) => q !== b), w])) l = l.map((q) => (q === b ? w : q));
-          });
-      const rk = Object.fromEntries(
-          recSem(this, i).map((q, n) => [
-            q.c.n,
-            (q.tier === 1 ? 400 : q.tier === (way === 'grad' ? 2 : 3) ? 60 : 20) - n * 0.5,
-          ]),
-        ),
-        v = (q) =>
-          (rk[q.n] || 0) +
-          (way === 'grad'
-            ? q.cat === '전공필수'
-              ? 90
-              : /전공/.test(q.cat)
-                ? 40
-                : /필수/.test(q.cat)
-                  ? 30
-                  : 0
-            : 0) +
-          score(q) +
-          (to.ty || to.pf ? top(q) : 0);
-      Object.values(C)
-        .filter((q) => open(q) && !l.includes(q) && ryOf(q) <= this.ST[i].y)
-        .sort((x, y) => v(y) - v(x))
-        .forEach((q) => {
-          if (cr + q.cr <= 15 && secOk([...l, q])) {
-            l.push(q);
-            cr += q.cr;
-          }
-        });
-    }
-    return {
-      l,
-      at: secFit(l, gain) || {},
-      cr,
-      add: l.filter((q) => !base.includes(q)),
-      rem: base.filter((q) => !l.includes(q)),
-    };
+    return NAVI.time.table(this, i, way, score);
   }
   // 다른 길 비교를 연다. q는 미리 바꿔 둘 목적지나 트랙
   ifOpen(q?) {
@@ -1044,6 +866,7 @@ export class AppCore extends React.Component<any, any> {
     );
   }
   visit(k) {
+    NAVI.seen(k);
     if (this.state.bk)
       this.setState({
         bk: null,
@@ -3225,9 +3048,7 @@ export class AppCore extends React.Component<any, any> {
           ? '과목 이름이 아직 없는 트랙은 전공기초, 필수, 선택 자리로 계산해요. 실제 과목은 학과 교육과정표에서 확인하세요'
           : '',
         req: ((q) =>
-          q.length
-            ? q
-            : ['사고와 표현', '영어 독해·작문', '영어 청취·회화', 'AI와 SW 기초', '한성 이마기난스'])(
+          q.length ? q : cr((c) => c.cat === '교양필수') + inc.must < RU.must ? MUSTC : MUSTC.filter(has))(
           raw.filter((y) => y.c.imp && y.c.cat === '교양필수').length
             ? raw.filter((y) => y.c.cat === '교양필수').map((y) => y.n)
             : [],
@@ -3390,29 +3211,9 @@ export class AppCore extends React.Component<any, any> {
                 : this.ST[y.i].s + ' 계획';
         };
       // 자료에 없는 선배 과목은 그 트랙의 과목으로 만들어 담는다
-      const take = (l) => {
-        l.forEach((n) => {
-          if (!C[n]) {
-            const t = SNC[n] || '',
-              my = t && [s.tr1, s.tr2].includes(t);
-            putC({
-              n,
-              cr: 3,
-              cat: my ? '전공선택' : '다른 트랙',
-              c: true,
-              ts: guessW(n, t),
-              ...(my
-                ? {
-                    tr: t,
-                  }
-                : {}),
-            });
-          }
-        });
-        this.takePath(l);
-      };
+      const take = (l) => this.takePath(l.filter((n) => C[n]));
       const real = (n) => !/ (전공기초|전공필수|전공선택)( \d+)?$|^자유선택/.test(n),
-        cls = raw.filter((y) => y.c.c && real(y.n));
+        cls = raw.filter((y) => y.c.c && y.c.id && !y.c.ref && real(y.n));
       Object.assign(o.se, {
         app: this,
         dk,
@@ -3496,20 +3297,6 @@ export class AppCore extends React.Component<any, any> {
           n: this.ST[nextC].f + ' 계획',
           l: raw.filter((y) => y.i === nextC).map((y) => y.n),
         },
-        sharePlan: {
-          n: '3학년 1학기 계획',
-          l: Object.values(C)
-            .filter(
-              (c) =>
-                /^전공/.test(c.cat) &&
-                [s.tr1, s.tr2].includes(this.trk(c)) &&
-                c.term !== 2 &&
-                !Y4.includes(c.n),
-            )
-            .slice(-4)
-            .map((c) => c.n)
-            .concat('데이터 분석 공모전'),
-        },
       });
     }
     if (o.fr.on)
@@ -3521,26 +3308,9 @@ export class AppCore extends React.Component<any, any> {
             fc: e.target.value,
           }),
         ask: () => {
-          if (!/^NABI-\d{4}$/i.test(s.fc.trim())) return this.say('NABI-0000 모양으로 적어 주세요');
-          this.setState({
-            fc: '',
-          });
-          this.say(s.fc.trim().toUpperCase() + '에게 요청을 보냈어요');
-        },
-        req: s.frq,
-        none: !s.frq,
-        yes: () => {
-          this.setState({
-            frq: false,
-            frs: [...s.frs, '보리'],
-          });
-          this.say('보리와 친구가 됐어요');
-        },
-        no: () => {
-          this.setState({
-            frq: false,
-          });
-          this.say('요청을 거절했어요');
+          const k = s.fc.trim().toUpperCase();
+          if (!k) return this.say('친구의 코드를 적어 주세요');
+          NAVI.talk.byCode(k);
         },
       });
     if (o.fo.on) {
@@ -3798,13 +3568,29 @@ export class AppCore extends React.Component<any, any> {
         nx: nxt.join(', ') || '아직 없음',
       };
       const cr = RU.base + sum(pastL, (y) => y.c.cr),
-        sugQ = [
-          lack && `'${W[lack][1]}' 일을 해 볼 만한 활동이 있을까요?`,
-          must.length && `꼭 들어야 할 수업 ${must.length}개를 언제 들으면 좋을까요?`,
-          allPt < RU.pt && '비교과 점수는 무엇으로 채우면 좋을까요?',
-          goal && `${goal}가 되려면 지금 무엇을 준비해야 할까요?`,
-        ]
-          .filter((q) => q && !s.asks.includes(q))
+        sugQ = NAVI.ai
+          .questions(
+            this,
+            s.pm === 'ask' && {
+              목적지: goal || '아직 찾는 중',
+              트랙: [s.tr1, s.tr2].filter(Boolean),
+              지금: this.ST[this.nowI].f,
+              졸업까지: `${cr} / ${RU.need}학점, 비교과 ${gotPt} / ${RU.pt}점`,
+              '해 본 일': names([...did]),
+              '목적지에 필요하지만 아직 안 해 본 일': names(G.filter((t) => !did.has(t))),
+              '최근에 한 것': rec.slice(-8).map((y) => y.n),
+              '다음 학기 계획': nxt,
+              '아직 계획에 없는 전공필수': must.slice(0, 6).map((c) => c.n),
+              '휴학 계획': lvs,
+            },
+            [
+              lack && `'${W[lack][1]}' 일을 해 볼 만한 활동이 있을까요?`,
+              must.length && `꼭 들어야 할 수업 ${must.length}개를 언제 들으면 좋을까요?`,
+              allPt < RU.pt && '비교과 점수는 무엇으로 채우면 좋을까요?',
+              goal && `${goal}가 되려면 지금 무엇을 준비해야 할까요?`,
+            ].filter(Boolean),
+          )
+          .filter((q) => !s.asks.includes(q))
           .slice(0, 3);
       const ask = {
         isQ: true,
@@ -4064,8 +3850,10 @@ export class AppCore extends React.Component<any, any> {
           }),
         reset: () =>
           this.ask({
-            t: '처음 예시로 되돌릴까요?',
-            d: '지금까지 넣은 계획, 성적, 기록, 대화가 모두 지워져요',
+            t: NAVI.example() ? '처음 예시로 되돌릴까요?' : '내 기록을 모두 지울까요?',
+            d:
+              '지금까지 넣은 계획, 성적, 기록, 대화가 서버에서 모두 지워져요' +
+              (NAVI.example() ? '' : '. 꿀수다에 쓴 말은 별명만 남아요'),
             ok: '모두 지우기',
             go: () => this.resetDemo(),
           }),
@@ -4229,9 +4017,21 @@ export class AppCore extends React.Component<any, any> {
       score = (c) =>
         -away1(c) +
         (goal
-          ? c.ts.filter((t) => G.includes(t)).length * 3 +
-            c.ts.filter((t) => G.includes(t) && !did.has(t)).length * 2 +
-            (c.cat === '전공필수' ? 2 : 0)
+          ? (NAVI.general(c)
+              ? 0
+              : NAVI.core(c, goal) * 12 +
+                NAVI.fit(
+                  c,
+                  c.ts.filter((t) => G.includes(t)),
+                  goal,
+                ) *
+                  3 +
+                NAVI.fit(
+                  c,
+                  c.ts.filter((t) => G.includes(t) && !did.has(t)),
+                  goal,
+                ) *
+                  2) + (c.cat === '전공필수' ? 2 : 0)
           : c.ts.reduce((q, t) => q + (tk(t) === least[0] ? 5 : tk(t) === least[1] ? 3 : 0), 0) +
             (/체험|워크숍|공모전/.test(c.n) ? 1 : 0));
     const recs = [];
@@ -4631,14 +4431,12 @@ export class AppCore extends React.Component<any, any> {
       if (i > 0 && !past0(i)) atOf[i] = this.table(i, '', score).at;
     });
     const timeOf = (x) =>
-      x.c.c && !x.rec && atOf[x.i] && atOf[x.i][x.n] !== undefined
-        ? whenOf(atOf[x.i][x.n]).replace('요일', '')
-        : '';
+      x.c.c && !x.rec && atOf[x.i] && atOf[x.i][x.n] !== undefined ? NAVI.time.when(atOf[x.i][x.n]) : '';
     const roomOf = (n) => {
       const nb = roomN(n),
         on = false;
       return {
-        t: `수업방 ${nb}명`,
+        t: nb ? `수업방 ${nb}명` : '수업방',
         a: n + (on || nb ? ' 수업방 보기' : ' 수업방 열기'),
         bg: on ? 'var(--rti)' : 'var(--sf)',
         fg: on ? 'var(--rt)' : 'var(--ink)',
@@ -4656,7 +4454,7 @@ export class AppCore extends React.Component<any, any> {
           m: [timeOf(x), inNow(x.i) && x.c.c ? x.c.cat : meta(x.c), past0(x.i) && this.state.grd[x.n]]
             .filter(Boolean)
             .join(' · '),
-          room: inNow(x.i) && x.c.c ? roomOf(x.n) : null,
+          room: inNow(x.i) && x.c.c && x.c.id && !x.c.ref ? roomOf(x.n) : null,
           tag: nw
             ? '방금 담음'
             : inNow(x.i)
@@ -5673,13 +5471,8 @@ export class AppCore extends React.Component<any, any> {
         b: mb,
       };
       const nf = this.state.nf,
-        nset = (o) =>
-          this.setState({
-            nf: {
-              ...this.state.nf,
-              ...o,
-            },
-          });
+        nset = (o) => this.setState({ nf: { ...this.state.nf, ...o } });
+      NAVI.ai.chips(this);
       dl = {
         ab: nf
           ? null
@@ -5782,7 +5575,7 @@ export class AppCore extends React.Component<any, any> {
         s: v.lv
           ? '휴학 때 할 수 있는 활동만 보여요'
           : v.vac
-            ? `${SEASON[keyOf(v)]}에 열리는 것만 보여요`
+            ? `${SEASON[keyOf(v)]}에 열리는 것만 보여요. 계절학기 과목은 방학마다 달라서 공지를 꼭 확인하세요`
             : `${v.term}학기에 열리는 것만 보여요`,
         q: qq,
         empty: !list.length && !nf,
@@ -6693,6 +6486,7 @@ export class AppCore extends React.Component<any, any> {
             fg: k === v ? 'var(--ink)' : 'var(--sub)',
             go: () => set(k),
           }));
+      const g9 = NAVI.time.draw(tb); // 요일, 시각, 실제 시각만큼의 칸
       Object.assign(tv, {
         t: this.ST[sel].f + (recM ? ' 추천 시간표' : ' 시간표'),
         s:
@@ -6734,12 +6528,10 @@ export class AppCore extends React.Component<any, any> {
                 : []),
               ...(this.state.toO
                 ? []
-                : tuneTx(tb, this.state.to || TU0).map((v, i) => ({
-                    k: i ? '' : '조정',
-                    v,
-                  }))),
+                : NAVI.time.said(tb, this.state.to || TU0).map((v, i) => ({ k: i ? '' : '조정', v }))),
+              ...NAVI.time.notes(tb),
             ]
-          : [],
+          : NAVI.time.notes(tb),
         main:
           recM && (tb.add.length || tb.l.some((c) => (this.state.tsec || {})[c.n] !== tb.at[c.n]))
             ? tb.add.length
@@ -6781,22 +6573,17 @@ export class AppCore extends React.Component<any, any> {
             this.say('시간표를 정했어요');
           }
         },
-        days: [...DAY].map((d) => ({
-          d,
-        })),
-        hs: [9, 10, 11, 12, 13, 14, 15, 16, 17, 18].map((h) => ({
-          h,
-        })),
-        bl: tb.l.map((q) => {
-          const t = tb.at[q.n],
-            nw = tb.add.includes(q);
+        days: g9.days,
+        hs: g9.hs,
+        hh: g9.hh,
+        cols: g9.cols,
+        bl: g9.slots.map(({ q, t, ...z }) => {
+          const nw = tb.add.includes(q);
           return {
             n: q.n,
-            w: HOUR[Math.floor(t / 5)][1],
-            i: secInfo(q.n, t),
+            i: NAVI.time.info(t),
             tag: nw ? '추천' : '',
-            x: (t % 5) * 20,
-            y: [0, 4, 7][Math.floor(t / 5)] * 44,
+            ...z,
             ...TC(q, nw),
             aria: q.n + ', ' + whenOf(t) + (nw ? ', 추천' : ''),
             go: () => {
@@ -7143,7 +6930,7 @@ export class AppCore extends React.Component<any, any> {
       },
     };
     const lw = {
-      on: !!this.state.lvO && sub === 'navi',
+      on: !!this.state.lvO && /^(navi|info)$/.test(sub),
       no: () => this.lvShut(),
       key: (e) => {
         if (e.key === 'Escape') this.lvShut();
@@ -7163,7 +6950,7 @@ export class AppCore extends React.Component<any, any> {
         s0 = this.state,
         f = putLv(rows, s0.lv, li, ln),
         nw = semOf(f.lv, this.CU, this.RU.tot === 4 ? 4 : 0, this.RU.tot),
-        full = s0.lv.length + ln > 4,
+        full = s0.lv.length + ln > 6,
         n2 = f.rows.flatMap((r, i) =>
           r.filter(
             (x) => C[x.n].c && i > this.nowI && C[x.n].term && nw.st[i].term && C[x.n].term !== nw.st[i].term,
@@ -7213,7 +7000,7 @@ export class AppCore extends React.Component<any, any> {
           },
         ],
         warn: full
-          ? '일반 휴학은 4학기까지 넣을 수 있어요. 군 휴학은 여기서 다루지 않아요'
+          ? '일반 휴학은 6학기까지 넣을 수 있어요. 군 휴학은 여기서 다루지 않아요'
           : n2
             ? `한 학기에만 열리는 수업 ${n2}개는 시기가 안 맞게 돼요. 넣은 뒤 ‘경로 이탈’에서 한 번에 옮길 수 있어요`
             : '',
@@ -7420,7 +7207,7 @@ export class AppCore extends React.Component<any, any> {
       },
       nowL: this.ST[this.nowI].f,
       meN: this.state.nm,
-      meS: this.state.nm === '김지우' ? '예시 학생' : this.RU.nm,
+      meS: NAVI.example() ? '예시 학생' : this.RU.nm,
       phs: [
         ['pre', '개강 전 방학'],
         ['in', '학기 중'],

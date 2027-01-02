@@ -1,10 +1,11 @@
+import { NAVI } from '../server';
 import { AskBox } from '../components/Ask';
 import { Login, isOut, setOut } from '../features/login/Login';
 import { TU0 } from '../features/plan/Tune';
 import { START, Start } from '../features/start/Start';
 import { folioFile } from '../lib/save';
-import { C, backC, putC } from '../mock/data';
-import { KEEP, load, save } from '../store/storage';
+import { putC } from '../mock/data';
+import { KEEP } from '../store/storage';
 import { useAppStore } from '../store/useAppStore';
 import { AppCore } from './AppCore';
 import { NAME, SLUG, VIEW } from './pages';
@@ -66,7 +67,8 @@ export class App extends AppCore {
       rqO: '',
     });
     this.first = Object.fromEntries(KEEP.map((k) => [k, this.state[k]]));
-    const old = load();
+    NAVI.app = this;
+    const old = NAVI.load();
     Object.assign(this.state, old || {});
     this.fresh = !old;
     const v = VIEW[p.slug];
@@ -120,7 +122,8 @@ export class App extends AppCore {
       this.openOver();
       setTimeout(() => this.glide(this.ovE, 1), 500);
     }
-    (this.state.frp || []).forEach((q) => this.frWait(q.n));
+    NAVI.talk.begin();
+
     this.look();
   }
   // 주소가 바뀌었을 때. 뒤로 가기도 여기로 온다
@@ -159,9 +162,7 @@ export class App extends AppCore {
   }
   // 시작하기를 마치면 로드맵을 학기 계획에 옮겨 담는다
   stFinish(d, r, c) {
-    const s = this.state,
-      was = Object.fromEntries(KEEP.map((k) => [k, s[k]])),
-      nm = d.nm.trim() || '나',
+    const nm = d.nm.trim() || '나',
       shut = {
         item: '',
         view: '',
@@ -232,6 +233,7 @@ export class App extends AppCore {
     } catch (e) {
       /* 넘어간다 */
     }
+    NAVI.begin();
     this.visit('navi');
     setTimeout(() => {
       scrollTo(0, 0);
@@ -239,29 +241,19 @@ export class App extends AppCore {
       this.forceUpdate();
       this.ease(r.cu);
     }, 80);
-    if (innerWidth > 760 || this.state.obM)
-      this.say('로드맵을 학기 계획에 담았어요', () => {
-        if (!(was.prof && was.prof.imp)) backC();
-        this.pos = was.sel;
-        this.setState({
-          ...was,
-          ...shut,
-          sub: 'navi',
-          toast: '',
-          prev: null,
-        });
-      });
+    if (innerWidth > 760 || this.state.obM) this.say('로드맵을 학기 계획에 담았어요');
   }
   // 로그아웃해도 기록은 지우지 않는다. 다시 들어오면 이어서 본다
   logOut() {
     this.ask({
       t: '로그아웃할까요?',
-      d: '계획과 기록은 이 브라우저에 그대로 남아 있어요',
+      d: '계획과 기록은 서버에 저장돼 있어요. 이 기기에서는 바로 이어서 볼 수 있어요',
       ok: '로그아웃',
       calm: 1,
       go: () => {
         clearTimeout(this.sv);
         this.store();
+        NAVI.flush();
         setOut(true);
         this.goLogin();
       },
@@ -306,12 +298,9 @@ export class App extends AppCore {
       });
       return this.at2('start');
     }
+    if (k === 'demo') return NAVI.demo();
     setOut(false);
     this.lg9 = false;
-    if (k === 'demo') {
-      this.fresh = false;
-      this.store();
-    }
     this.setState({
       lgn: false,
     });
@@ -328,14 +317,12 @@ export class App extends AppCore {
       setOut(true);
       return this.goLogin();
     }
-    if (this.fresh) {
-      this.fresh = false;
-      this.store();
-      this.visit('navi');
-      setTimeout(() => scrollTo(0, 0), 60);
-    } else this.visit(this.state.prof ? 'info' : 'navi');
+    if (this.fresh) NAVI.demo();
+    else this.visit(this.state.prof ? 'info' : 'navi');
   }
   render() {
+    NAVI.mine(this.state);
+
     const on = this.state.sub === 'start',
       dk = !!this.state.dark;
     return (
@@ -360,7 +347,7 @@ export class App extends AppCore {
             has={!this.fresh}
             prof={this.lg9 ? null : this.state.prof}
             done={(d, r, c) =>
-              this.fresh
+              this.fresh || NAVI.example()
                 ? this.stFinish(d, r, c)
                 : this.ask({
                     t: '새 로드맵으로 바꿀까요?',
@@ -395,26 +382,10 @@ export class App extends AppCore {
     document.title = (NAME[this.slug] || '') + ' | 상상나비게이션';
   }
   store() {
-    save(this.state);
+    NAVI.save();
   }
   resetDemo() {
-    const keep = Object.fromEntries(KEEP.map((k) => [k, this.state[k]])),
-      put = (s) => {
-        this.pos = s.sel;
-        this.setState({
-          ...s,
-          dark: this.state.dark,
-          item: '',
-          view: '',
-          light: '',
-          card: false,
-          toast: '',
-          prev: null,
-        });
-      };
-    backC();
-    put(this.first);
-    this.say('처음 예시로 되돌렸어요', () => put(keep));
+    NAVI.reset();
   }
   async saveFolio(kind) {
     if (this.saving) return;

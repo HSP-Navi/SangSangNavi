@@ -1,14 +1,12 @@
+import { NAVI } from '../../server';
 import { still9 } from '../../lib/smooth';
 import { openOf, openTx } from '../../lib/terms';
 import { JJS } from '../../lib/transcript';
-import { C, PRE, SEC } from '../../mock/data';
-import { CRM } from '../../mock/people-data';
+import { C, PRE } from '../../mock/data';
 import { svg9 } from '../map/MapHome';
 import { MentorNote } from '../together/Mentor';
 import { roomN, tgI } from '../together/Together';
-import { secInfo } from './Tune';
 import { CourseHelp, linkOf, recActs, recPut, recSem, ryOf } from './recommend';
-import { hash } from '@sangsang/ui';
 
 // ===== 학기 카드: 들은 수업과 들을 수업을 타일로 한눈에 =====
 export const TIERN = ['', '졸업 필수', '학점 채우기', '목적지에 도움', '함께 듣기 좋아요', '추천'];
@@ -57,7 +55,7 @@ export const SemCard = ({ app, c, i }: any) => {
     bad = (t) => t && !/^(적음|적기|목적지)$/.test(t);
   const tile = (x) => {
     const k = C[x.n],
-      tm = (/([월화수목금] \d+–\d+시)/.exec(x.m) || [])[1],
+      tm = (/([월화수목금토] \d\d?:\d\d(?:, [월화수목금토] \d\d?:\d\d)*)/.exec(x.m) || [])[1],
       sub = [tm || (k.c ? k.cr + '학점' : k.pt ? k.pt + '점' : ''), past && s.grd[x.n]]
         .filter(Boolean)
         .join(' · ');
@@ -186,19 +184,6 @@ export const SemCard = ({ app, c, i }: any) => {
   );
 };
 // ===== 수업 하나: 강의평처럼 짧은 정보표 =====
-const cInfo = (n, t) => {
-  const q = secInfo(n, t),
-    r = (k, l) => l[Math.floor(hash(n + k) * l.length) % l.length];
-  return {
-    ...q,
-    l: [
-      ['시험', q.y === '필기시험' ? '두 번' : r('e', ['한 번', '두 번'])],
-      ['과제', q.y === '과제' ? '많음' : r('a', ['보통', '적음'])],
-      ['팀플', q.y === '팀플' ? '있음' : r('t', ['없음', '없음', '적음'])],
-      ['출석', r('c', ['전자출결', '전자출결', '직접 부름'])],
-    ],
-  };
-};
 export const CourseInfo = ({ app, pn, i }: any) => {
   const s = app.state,
     n = pn.t,
@@ -207,14 +192,8 @@ export const CourseInfo = ({ app, pn, i }: any) => {
   const x = pn.x9 || {},
     past = i < app.nowI || (i === app.CU && s.ph === 'end'),
     cur = i === app.nowI && !past,
-    t = pn.ts0 !== undefined && pn.ts0 !== null ? pn.ts0 : SEC[n] ? SEC[n][0] : 0,
-    f = c.c && SEC[n] && !/^자유선택/.test(n) ? cInfo(n, t) : null,
-    rv = CRM[n]
-      ? CRM[n].info
-          .slice()
-          .sort((a, b) => b[5] - a[5])
-          .slice(0, 2)
-      : [],
+    f = c.c && pn.ts0 !== undefined && pn.ts0 !== null ? NAVI.time.info(pn.ts0) : null,
+    rv = [],
     pre = (PRE[n] || []).filter((p) => C[p]),
     op = openOf(c),
     has = new Set(s.rows.flat().map((y) => y.n)),
@@ -231,26 +210,11 @@ export const CourseInfo = ({ app, pn, i }: any) => {
           .map((q) => q.q.c)
       : [];
   const row = (k, v, w?) => (
-      <div key={k} className={w ? 'w' : ''}>
-        <dt>{k}</dt>
-        <dd>{v}</dd>
-      </div>
-    ),
-    star = (r) => (
-      <span className="cst" role="img" aria-label={`평점 5점 만점에 ${r.toFixed(1)}`}>
-        <span aria-hidden>
-          ★★★★★
-          <i
-            style={{
-              width: (r / 5) * 100 + '%',
-            }}
-          >
-            ★★★★★
-          </i>
-        </span>
-        <b>{r.toFixed(1)}</b>
-      </span>
-    );
+    <div key={k} className={w ? 'w' : ''}>
+      <dt>{k}</dt>
+      <dd>{v}</dd>
+    </div>
+  );
   return (
     <div className="ci9">
       <div className="ci-h">
@@ -262,26 +226,17 @@ export const CourseInfo = ({ app, pn, i }: any) => {
               .join(' · ')}
           </p>
         </div>
-        {f && star(f.r)}
       </div>
       {pn.mn && <MentorNote app={app} n={pn.mn} />}
       <dl>
         {f && row('교수님', f.p)}
         {pn.tm && row('시간', pn.tm)}
+        {f && row('분반', `${f.sec} · ${f.y}`)}
+        {f && f.room && row('강의실', f.room)}
         {c.c && row('학년', `${ryOf(c)}학년`)}
         {(c.c || op.length < 3) && row(c.c ? '열리는 학기' : '하는 때', openTx(c))}
         {pre.length > 0 && row('먼저 들을 수업', pre.join(', '), late)}
       </dl>
-      {f && (
-        <ul className="ci-f">
-          {f.l.map(([k, v]) => (
-            <li key={k}>
-              <span>{k}</span>
-              <b>{v}</b>
-            </li>
-          ))}
-        </ul>
-      )}
       {rv.length > 0 && (
         <div className="ci-r">
           {rv.map((q, k) => (
@@ -372,7 +327,7 @@ export const CourseInfo = ({ app, pn, i }: any) => {
         </div>
       )}
       {pn.edit && pn.x9 && <CourseHelp app={app} x={pn.x9} del={pn.del} alt={pn.miss && pn.missGo} />}
-      {f && <p className="ci-n">교수님과 강의 정보는 예시예요. 계획서는 종정시에 로그인하면 볼 수 있어요</p>}
+      {f && <p className="ci-n">학교가 올린 시간표예요. 수강신청 전에 종정시에서 다시 확인하세요</p>}
     </div>
   );
 };

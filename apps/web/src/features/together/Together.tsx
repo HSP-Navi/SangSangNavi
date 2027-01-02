@@ -1,17 +1,18 @@
+import { NAVI } from '../../server';
 import * as React from 'react';
 import { profOf } from '../../lib/roadmap';
 import { NOWT, normC } from '../../lib/transcript';
-import { C, GRP, HASD, J, kOf6 } from '../../mock/data';
-import { CRM, FRM, ICAT, MRM, RKIND, SNC, SNR, TRM, nickOf } from '../../mock/people-data';
+import { C, GRP, J, kOf6 } from '../../mock/data';
+import { ICAT, RKIND, SNC, SNR, nickOf } from '../../mock/people-data';
 import { svg9 } from '../map/MapHome';
 import { mobOn } from '../mobile/Mobile';
 import { FlyPic, SeniorCard } from '../nabi/Look';
 import { MentorChat, mnBank, mnLg } from './Mentor';
-import { FlyI, LIVE, LPROF, liveMine, liveTick } from './live';
-import { BODY, DT, KS, T, hash } from '@sangsang/ui';
+import { FlyI } from './live';
+import { BODY, DT, KS, T } from '@sangsang/ui';
 
 // 함께: 선배(닮은 정도, 계획 가져오기, 멘토링)와 꿀수다(트랙방, 수업방)
-export const roomN = (n) => (CRM[n] ? CRM[n].n : 6 + Math.floor(hash(n) * 24)),
+export const roomN = (n) => NAVI.talk.people('c:' + n),
   shortT = (t) => String(t || '').replace(/트랙$/, ''),
   pairKey = (a, b) => [a, b].filter(Boolean).sort().join('+'),
   TEL = /01[016-9][-.\s]?\d{3,4}[-.\s]?\d{4}|@[a-z0-9-]+\.[a-z]{2,}|open\.kakao/i;
@@ -273,33 +274,12 @@ export const Senior = ({ v }: any) => {
       if (t.length < 5) return a.say('궁금한 것을 조금 더 적어 주세요');
       if (TEL.test(t)) return a.say('연락처는 적을 수 없어요. 대화는 여기서만 해요');
       const hit = bank.find((x) => x.q === t);
-      a.setState({
-        men: [
-          ...men,
-          {
-            s: r.id,
-            t: F.t,
-            pl: F.pl,
-            q: t,
-            st: 'wait',
-            lg: [
-              {
-                me: 1,
-                t,
-                ts: Date.now(),
-                ...(hit
-                  ? {
-                      q: hit.id,
-                    }
-                  : {}),
-              },
-            ],
-          },
-        ],
-        mnO: true,
+      NAVI.talk.ask(r, { t, topic: F.t, pl: F.pl, q: hit && hit.id }).then((ok) => {
+        if (!ok) return;
+        a.setState({ mnO: true });
+        setFm(null);
+        scrollTo(0, 0);
       });
-      setFm(null);
-      if (typeof scrollTo === 'function') scrollTo(0, 0);
     };
     return (
       <section className="pad pg" aria-label="선배 계획">
@@ -499,10 +479,7 @@ export const Senior = ({ v }: any) => {
                       t: `${r.nm} 선배와 나눈 대화를 지울까요?`,
                       d: '내 기록에 남긴 이야기는 그대로 있어요',
                       ok: '지우기',
-                      go: () =>
-                        a.setState({
-                          men: men.filter((x) => x !== m),
-                        }),
+                      go: () => NAVI.talk.forget(m),
                     })
                   }
                 >
@@ -677,25 +654,12 @@ export const Senior = ({ v }: any) => {
 };
 
 // 꿀수다. 방 열쇠: p 트랙방, x 드문 조합, f 트랙 고민, m 편입생, c:과목 수업방
-// 내가 신청한 분반. 학교 자료와 이어지기 전에는 방의 예시 글에 나온 분반을 쓴다
-const secOf = (n) => {
-  const l = CRM[n] ? [...CRM[n].l.map((x) => [x[2], x[3]]), ...CRM[n].info.map((x) => [x[2], x[3]])] : [];
-  if (l.length) return l[0];
-  const z = hash(n) > 0.5 ? 'A' : 'B';
-  return [z, LPROF[z]];
-};
 export const Lounge = ({ v }: any) => {
   const a = v.app,
     s = a.state,
     trs = [s.tr1, s.tr2].filter(Boolean),
     pk = (pairKey as any)(...trs),
-    few = trs.length === 2 && !SNR.some((r) => !r.c && (pairKey as any)(...r.tr) === pk),
-    mem =
-      trs.length === 2 && HASD.every((t) => trs.includes(t))
-        ? 14
-        : few
-          ? 2 + Math.floor(hash(pk) * 5)
-          : 8 + Math.floor(hash(pk) * 9),
+    mem = NAVI.talk.people('p:' + pk),
     y1 = Number(s.gr) === 1;
   const [kd, setKd] = React.useState('talk'),
     [tx, setTx] = React.useState(''),
@@ -707,16 +671,19 @@ export const Lounge = ({ v }: any) => {
     [gt, setGt] = React.useState(''),
     [fq, setFq] = React.useState(''),
     end = React.useRef(null),
-    [tk9, setTk] = React.useState(0),
     [nInfo, setInfo] = React.useState(false),
     [far, setFar] = React.useState(0),
     stay = React.useRef(true);
-  const mm = s.rmm || {},
-    pr = s.rmp || {},
-    hid = s.rmh || [],
-    vt = s.rmv || [];
+  const pr = NAVI.talk.mine();
   const cs = v.courses,
-    extra = (s.rmj || [])
+    extra = [
+      ...new Set([
+        ...(s.rmj || []),
+        ...Object.keys(pr)
+          .filter((k) => k.startsWith('c:'))
+          .map((k) => k.slice(2)),
+      ]),
+    ]
       .filter((n) => !cs.some((c) => c.n === n))
       .map((n) => ({
         n,
@@ -729,7 +696,7 @@ export const Lounge = ({ v }: any) => {
       trs.length === 2 && {
         k: 'p',
         n: trs.map(shortT).join(' + '),
-        d: `${mem}명, 트랙 조합이 같은 사람만`,
+        d: `${mem ? mem + '명, ' : ''}트랙 조합이 같은 사람만`,
       },
     !y1 &&
       trs.length === 1 && {
@@ -785,270 +752,43 @@ export const Lounge = ({ v }: any) => {
       setAsk(!!k && !inR(k === 'p' ? 'p:' + pk : k));
     },
     key = rm === 'p' ? 'p:' + pk : rm;
-  // 분반과 교수님은 수강신청 자료에서 채운다(지금은 예시 자료). 학생은 익명과 이름만 고른다
-  const reg = isC && co && /now|past/.test(co.g) ? secOf(cname) : ['', ''],
-    me = {
-      sec: reg[0],
-      prof: reg[1],
-      anon: !inR(key) || pr[key].anon,
-      nick: (inR(key) && pr[key].nick) || nickOf(s.nm + key),
-    },
+  // 분반과 교수님은 내 시간표에서 서버가 채운다. 학생은 익명과 이름만 고른다
+  const rd = NAVI.talk.room(key, s.nm),
     joined = inR(key),
-    join = (anon) => {
-      a.setState({
-        rmp: {
-          ...pr,
-          [key]: {
-            anon,
-            nick: nickOf(s.nm + key),
-            ts: Date.now(),
-          },
-        },
-      });
-      setAsk(false);
-      stay.current = true;
-      setTimeout(down, 60);
-      setTimeout(() => {
-        const q = document.getElementById('lg-t');
-        if (q)
-          q.focus({
-            preventScroll: true,
-          });
-      }, 80);
-    },
-    leave = () => {
+    me = { anon: !joined || pr[key].anon, nick: (joined && pr[key].nick) || rd.nick || nickOf(s.nm + key) },
+    mine = isC ? [cname, ...rd.tags] : rd.tags,
+    leave = () =>
       a.ask({
         t: `${room.n} 방에서 나갈까요?`,
         d: '다시 들어올 때 익명과 이름을 새로 고를 수 있어요',
         ok: '나가기',
         go: () => {
-          const n = {
-            ...pr,
-          };
-          delete n[key];
-          a.setState({
-            rmp: n,
-          });
+          NAVI.talk.leave(key);
           setAsk(false);
         },
-      });
-    },
-    who = (n, an) => (an ? n + '(익명)' : n),
-    trLab = trs.length ? trs.map((t, i) => `${i + 1}트랙 ${shortT(t)}`).join(' · ') : s.dept,
-    mine = isC
-      ? [cname, me.sec && me.sec + '분반', me.prof && me.prof + ' 교수님'].filter(Boolean)
-      : [`${s.gr}학년`, trLab];
-  // 예시 글과 내 글을 한 줄로 모은다
-  const cdat = CRM[cname] || {
-      n: roomN(cname),
-      info: [],
-      l: [],
-    },
-    sample = isC
-      ? cdat.l.map(([w, an, sec, prof, y, k, t, d, r], i) => ({
-          id: `${cname}${i}`,
-          tag: [cname, sec + '분반', prof + ' 교수님', who(w, an)],
-          y,
-          sec,
-          k,
-          t,
-          d,
-          r: r.map(([w2, a2, s2, p2, y2, t2, d2], j) => ({
-            id: `${cname}${i}.${j}`,
-            tag: [cname, s2 + '분반', p2 + ' 교수님', who(w2, a2)],
-            y: y2,
-            t: t2,
-            d: d2,
-          })),
-        }))
-      : (rm === 'p' ? TRM : rm === 'f' ? FRM : MRM).map(([w, an, g, k, t, d, r], i) => {
-          const sw = i % 2 && trs.length === 2,
-            tt = sw ? [trs[1], trs[0]] : trs,
-            gl = (q, sx?) =>
-              rm === 'p' && trs.length === 2
-                ? [q, `1트랙 ${shortT(tt[sx ? 1 : 0])} · 2트랙 ${shortT(tt[sx ? 0 : 1])}`]
-                : [q];
-          return {
-            id: key + i,
-            tag: [...gl(g), who(w, an)],
-            y: null,
-            k,
-            t: (t as any).replace('{a}', shortT(trs[0])).replace('{b}', shortT(trs[1] || trs[0])),
-            d,
-            pl: k === 'plan' ? v.sharePlan : null,
-            r: (r as any).map(([w2, a2, g2, t2, d2], j) => ({
-              id: key + i + '.' + j,
-              tag: [...gl(g2, 1), who(w2, a2)],
-              y: null,
-              t: t2,
-              d: d2,
-            })),
-          };
-        });
-  const my = mm[key] || [],
-    old =
-      rm === 'p'
-        ? (s.posts || []).map((p, i) => ({
-            id: 'old' + i,
-            tag: ['나'],
-            y: null,
-            k: 'talk',
-            t: p.t + (p.d ? '\n' + p.d : ''),
-            d: '전에 쓴 글',
-            me: 1,
-            r: [],
-            fix: 1,
-          }))
-        : [],
-    live = LIVE.m[key] || [],
-    tsOf = (m) => m.ts || +String(m.id).replace(/\D/g, '') || 0,
-    top = [
-      ...my
-        .filter((m) => !m.re && m.k !== 'info')
-        .map((m) => ({
-          ...m,
-          me: 1,
-          r: [],
-        })),
-      ...live.filter((m) => !m.re),
-    ].sort((p, q) => tsOf(p) - tsOf(q));
+      }),
+    join = async (anon) => {
+      if (!(await NAVI.talk.join(key, anon))) return;
+      setAsk(false);
+      stay.current = true;
+      setTimeout(down, 60);
+      setTimeout(() => {
+        const q = document.getElementById('lg-t');
+        if (q) q.focus({ preventScroll: true });
+      }, 80);
+    };
   // 카톡처럼 답글도 따로 한 줄로 놓고, 무엇에 답했는지는 말풍선 안에 보여 준다
   const nameOf9 = (m) => m.tag[m.tag.length - 1],
-    today = new Date().toDateString(),
-    dayOfTs = (t) => {
-      const d = new Date(t);
-      return d.toDateString() === today
-        ? '오늘'
-        : new Date(Date.now() - 864e5).toDateString() === d.toDateString()
-          ? '어제'
-          : `${d.getMonth() + 1}월 ${d.getDate()}일`;
-    },
-    rankD = (d) => (d === '오늘' ? 9 : d === '어제' ? 8 : d === '전에 쓴 글' ? 0 : /월 /.test(d) ? 5 : 1),
-    clk = (t) => {
-      const d = new Date(t),
-        q = d.getHours();
-      return `${q < 12 ? '오전' : '오후'} ${q % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
-    },
-    quo = (m) => ({
-      n: m.me ? '나' : nameOf9(m),
-      t: m.t,
-    });
-  const st0 = [
-      ...old,
-      ...(isC ? sample : sample.slice().reverse()).flatMap((m) => [
-        m,
-        ...m.r.map((x) => ({
-          ...x,
-          q: quo(m),
-        })),
-      ]),
-    ]
-      .map((m, i) => ({
-        m,
-        i,
-      }))
-      .sort((p, q) => rankD(p.m.d) - rankD(q.m.d) || p.i - q.i)
-      .map((x) => x.m),
-    t0 = (LIVE as any).t0 || ((LIVE as any).t0 = Date.now()),
-    nT = st0.filter((m) => m.d === '오늘').length;
-  let c9 = 0,
-    cT = 0;
-  const past9 = st0.map((m) => {
-    const td = m.d === '오늘';
-    if (td) cT += 1;
-    else c9 += 1;
-    return {
-      ...m,
-      day: m.d,
-      at: td
-        ? clk(t0 - (nT - cT + 1) * 4 * 60000)
-        : m.d === '전에 쓴 글'
-          ? ''
-          : `오후 ${2 + Math.floor(hash(key + m.d) * 6)}:${String(10 + c9 * 3).padStart(2, '0')}`,
-    };
-  });
-  const dyn = [
-      ...my
-        .filter((m) => m.k !== 'info')
-        .map((m) => ({
-          ...m,
-          me: 1,
-        })),
-      ...live,
-      ...(joined && pr[key].ts
-        ? [
-            {
-              id: 'sys',
-              sys: 1,
-              ts: pr[key].ts,
-              tag: [''],
-              t: `${me.anon ? me.nick + '(익명)' : s.nm} 이름으로 참여했어요`,
-            },
-          ]
-        : []),
-    ].sort((p, q) => tsOf(p) - tsOf(q)),
-    pool9 = [...past9, ...dyn],
-    flat = [
-      ...past9,
-      ...dyn.map((m) => {
-        const o = m.re && pool9.find((x) => x.id === m.re);
-        return {
-          ...m,
-          day: dayOfTs(tsOf(m)),
-          at: clk(tsOf(m)),
-          q: o ? quo(o) : null,
-        };
-      }),
-    ]
-      .map((m, i) => ({
-        m,
-        i,
-      }))
-      .sort((p, q) => rankD(p.m.day) - rankD(q.m.day) || p.i - q.i)
-      .map((x) => x.m)
-      .filter((m) => !hid.includes(m.id));
-  const info = isC
-    ? [
-        ...cdat.info.map(([c, t, sec, prof, y, n], i) => ({
-          id: `${cname}i${i}`,
-          c,
-          t,
-          sec,
-          prof,
-          y,
-          n,
-        })),
-        ...my
-          .filter((m) => m.k === 'info')
-          .map((m) => ({
-            id: m.id,
-            c: m.c,
-            t: m.t,
-            sec: me.sec,
-            prof: me.prof,
-            y: m.y,
-            n: 0,
-            me: 1,
-          })),
-      ].filter((m) => !hid.includes(m.id))
-    : [];
-  const took = isC && co && /now|past/.test(co.g),
-    term = isC && co ? (co.g === 'now' ? '' : co.y) : null;
-  const keys = [
-      ...base.map((b) => (b.k === 'p' ? 'p:' + pk : b.k)),
-      ...all.filter((c) => c.g !== 'next').map((c) => 'c:' + c.n),
-    ],
-    ty = LIVE.ty[key],
-    on = LIVE.on[key] || (LIVE.on[key] = Math.min(isC ? cdat.n : mem, 4 + Math.floor(hash(key + 'on') * 5))),
-    nLive = live.length + my.length,
-    args = React.useRef(null);
-  args.current = [rm ? key : '', keys, trs];
+    flat = rd.flat,
+    info = rd.info,
+    took = rd.took;
+  const ty = rd.typing && { w: rd.typing },
+    nLive = flat.length,
+    busy = React.useRef(false);
   React.useEffect(() => {
-    const t = setInterval(() => {
-      if ((liveTick as any)(...args.current)) setTk((x) => x + 1);
-    }, 1000);
-    return () => clearInterval(t);
-  }, []);
+    NAVI.talk.watch(key);
+    return () => NAVI.talk.watch('');
+  }, [key]);
   const down = () => {
     const e = end.current;
     if (e) e.scrollTop = e.scrollHeight;
@@ -1056,7 +796,6 @@ export const Lounge = ({ v }: any) => {
     setFar(0);
   };
   React.useEffect(() => {
-    LIVE.un[key] = 0;
     setInfo(false);
     setTimeout(down, 30);
   }, [rm]);
@@ -1067,44 +806,25 @@ export const Lounge = ({ v }: any) => {
   React.useEffect(() => {
     if (stay.current && ty) setTimeout(down, 30);
   }, [!!ty]);
-  const post = (e) => {
+  const post = async (e) => {
     e.preventDefault();
     const t = tx.trim();
-    if (!t) return;
+    if (!t || busy.current) return;
     if (TEL.test(t)) return a.say('전화번호나 링크로 연락처를 올릴 수 없어요');
     const k = re ? 'talk' : kd,
-      m = {
-        id: 'm' + Date.now(),
-        k,
-        t,
-        d: '방금',
-        tag: [...mine, me.anon ? me.nick + '(익명)' : s.nm],
-        y: term,
-        sec: me.sec,
-        ...(re
-          ? {
-              re,
-            }
-          : {}),
-        ...(k === 'info'
-          ? {
-              c: ic,
-            }
-          : {}),
-        ...(k === 'plan'
-          ? {
-              pl: v.myPlan,
-            }
-          : {}),
-      };
-    a.setState({
-      rmm: {
-        ...mm,
-        [key]: [...my, m],
-      },
-    });
-    liveMine(key, m);
+      plan = k === 'plan' ? NAVI.talk.plan(v.myPlan) : null;
+    if (plan && !plan.items.length) return a.say('다음 학기 계획에 수업이나 활동을 먼저 담아 주세요');
+    busy.current = true;
     stay.current = true;
+    const ok = await NAVI.talk.say(key, {
+      body: t,
+      kind: k,
+      ...(re ? { replyTo: re } : {}),
+      ...(k === 'info' ? { category: ic } : {}),
+      ...(plan ? { plan } : {}),
+    });
+    busy.current = false;
+    if (!ok) return;
     setTx('');
     setRe('');
     setKd('talk');
@@ -1119,23 +839,14 @@ export const Lounge = ({ v }: any) => {
         t: '이 메시지를 지울까요?',
         d: '다른 사람에게도 안 보이게 돼요',
         ok: '지우기',
-        go: () =>
-          a.setState({
-            rmm: {
-              ...mm,
-              [key]: my.filter((x) => x.id !== m.id),
-            },
-          }),
+        go: () => NAVI.talk.drop(key, m),
       }),
     rep = (m) =>
       a.ask({
         t: '이 메시지를 신고할까요?',
         d: '신고하면 나에게는 더 이상 보이지 않아요',
         ok: '신고하기',
-        go: () =>
-          a.setState({
-            rmh: [...hid, m.id],
-          }),
+        go: () => NAVI.talk.report(key, m),
       });
   // 프로필을 누르면 친구 추가 창이 뜬다
   const prof = (m) => {
@@ -1143,6 +854,9 @@ export const Lounge = ({ v }: any) => {
       n = full.replace('(익명)', '');
     a.setState({
       prf: {
+        id: m.id,
+        friend: m.friend,
+        asked: m.asked,
         n,
         full,
         d: [isC ? cname : room.n, subOf(m)].filter(Boolean).join(' · '),
@@ -1151,20 +865,14 @@ export const Lounge = ({ v }: any) => {
     });
   };
   const subOf = (m) =>
-      m.tag.length < 2
-        ? ''
-        : isC
-          ? m.tag.slice(1, -1).join(' ')
-          : m.tag
-              .slice(0, -1)
-              .join(' · ')
-              .replace(/ · 2트랙.*$/, ''),
-    like = (m) =>
-      a.setState({
-        rmv: vt.includes(m.id) ? vt.filter((x) => x !== m.id) : [...vt, m.id],
-      }),
-    nLike = (m) =>
-      (m.live || m.me ? 0 : Math.floor(hash(m.id) * 6)) + (LIVE.lk[m.id] || 0) + (vt.includes(m.id) ? 1 : 0),
+      isC
+        ? m.tag.slice(0, -1).join(' ')
+        : m.tag
+            .slice(0, -1)
+            .join(' · ')
+            .replace(/ · 2트랙.*$/, ''),
+    like = (m) => NAVI.talk.like(key, m),
+    nLike = (m) => m.n || 0,
     drop9 = (
       <svg width={13} height={15} viewBox="0 0 14 16" aria-hidden>
         <path
@@ -1179,13 +887,13 @@ export const Lounge = ({ v }: any) => {
         if (q) q.focus();
       }, 30);
   const lastOf = (k) => {
-      const l = [...(LIVE.m[k] || []), ...(mm[k] || [])].sort((p, q) => tsOf(q) - tsOf(p))[0];
-      return l && `${String(l.tag[l.tag.length - 1]).replace('(익명)', '')}: ${l.t}`;
+      const l = (pr[k] || {}).last;
+      return l && `${String(l.author).replace('(익명)', '')}: ${l.body}`;
     },
     li = (c) => {
       const k = c.k === 'p' ? 'p:' + pk : c.k,
         my = inR(k),
-        un = my ? LIVE.un[k] || 0 : 0,
+        un = my ? pr[k].unread || 0 : 0,
         l = my && lastOf(k),
         cl = c.k.startsWith('c:');
       return (
@@ -1236,15 +944,7 @@ export const Lounge = ({ v }: any) => {
     hits = fq.trim()
       ? v.catalog.filter((n) => normC(n).includes(normC(fq)) && !all.some((c) => c.n === n)).slice(0, 5)
       : [];
-  const hot = keys
-    .filter((k) => k !== key || !rm)
-    .flatMap((k) =>
-      (LIVE.m[k] || []).slice(-1).map((m) => ({
-        k: k.startsWith('p:') ? 'p' : k,
-        m,
-      })),
-    )
-    .sort((p, q) => q.m.ts - p.m.ts)[0];
+  const hot = NAVI.talk.hot(rm ? key : '');
   const PH = {
     talk: '편하게 이야기해요',
     ask: isC ? '들었던 사람에게도 보여요. 무엇이 궁금한가요?' : '무엇이 궁금한가요?',
@@ -1339,7 +1039,10 @@ export const Lounge = ({ v }: any) => {
                           {l.map((c) =>
                             li({
                               ...c,
-                              d: `${c.m}명${c.g === 'next' ? ' · 미리 물어보기' : ''}`,
+                              d:
+                                [c.m ? c.m + '명' : '', c.g === 'next' ? '미리 물어보기' : '']
+                                  .filter(Boolean)
+                                  .join(' · ') || '첫 이야기를 남겨 보세요',
                               m: 0,
                             }),
                           )}
@@ -1365,13 +1068,13 @@ export const Lounge = ({ v }: any) => {
                 <h2>{room.n}</h2>
                 <p className="lg-on">
                   <span className="lg-st">
-                    {['솔', '모카', '구름', '그래프'].map((n) => (
+                    {[...new Set(flat.filter((m) => !m.sys && !m.me).map(nameOf9))].slice(-4).map((n) => (
                       <FlyI key={n} n={n} z={24} />
                     ))}
                   </span>
                   <i />
-                  <b>{`${Math.min(on, isC ? cdat.n : mem)}명이 지금 이야기 중`}</b>
-                  <span>{isC ? `모두 ${cdat.n}명` : rm === 'p' ? `모두 ${mem}명` : ''}</span>
+                  <b>{rd.here ? `${rd.here}명이 지금 보고 있어요` : '지금은 조용해요'}</b>
+                  <span>{rd.people ? `모두 ${rd.people}명` : ''}</span>
                 </p>
               </div>
               {joined && (
@@ -1398,29 +1101,22 @@ export const Lounge = ({ v }: any) => {
                   {nInfo && (
                     <ul>
                       {ICAT.flatMap((c) => info.filter((m) => m.c === c)).map((m) => {
-                        const on = vt.includes(m.id),
-                          dif = me.prof && m.prof && !m.prof.includes(me.prof[0]);
+                        const on = m.on;
                         return (
                           <li key={m.id}>
                             <b>{m.c}</b>
                             <div>
                               <p>{m.t}</p>
-                              <small>
-                                {`${m.y || '이번 학기'} · ${m.sec ? m.sec + '분반' : '분반 모름'} · ${m.prof ? m.prof + ' 교수님' : '교수님 모름'}`}
-                                {dif && <em>나와 다른 교수님</em>}
-                              </small>
+                              <small>{[m.y || '이번 학기', ...m.tags].join(' · ')}</small>
                             </div>
                             {m.me ? (
                               <button onClick={() => del(m)}>지우기</button>
                             ) : (
                               <button
                                 aria-pressed={on}
-                                onClick={() =>
-                                  a.setState({
-                                    rmv: on ? vt.filter((x) => x !== m.id) : [...vt, m.id],
-                                  })
-                                }
-                              >{`맞아요 ${m.n + (on ? 1 : 0)}`}</button>
+                                disabled={!joined}
+                                onClick={() => like(m)}
+                              >{`맞아요 ${m.n}`}</button>
                             )}
                           </li>
                         );
@@ -1451,7 +1147,7 @@ export const Lounge = ({ v }: any) => {
                 const cont = !nd && !p.sys && who9(p) === who9(m) && !m.q,
                   last = !nx || nx.sys || nx.day !== m.day || who9(nx) !== who9(m) || nx.at !== m.at || nx.q,
                   n = nLike(m),
-                  on = vt.includes(m.id),
+                  on = m.on,
                   op = act1 === m.id;
                 return (
                   <React.Fragment key={m.id}>
@@ -1615,7 +1311,7 @@ export const Lounge = ({ v }: any) => {
                     참여하기
                   </button>
                 )}
-                <p className="lg-u">{`${isC && mine.length > 1 ? mine.slice(1).join(', ') + '은' : isC ? '수업 정보는' : '학년과 트랙은'} 수강신청 자료로 자동으로 보여요. 지금은 예시예요`}</p>
+                <p className="lg-u">{`${isC && mine.length > 1 ? mine.slice(1).join(', ') + '은' : isC ? '수업 정보는' : '학년과 트랙은'} 내 기록에서 자동으로 보여요`}</p>
               </div>
             ) : (
               <form className="lg-w" onSubmit={post}>
@@ -1682,7 +1378,10 @@ export const Lounge = ({ v }: any) => {
                     aria-label="메시지 입력"
                     value={tx}
                     placeholder={tgt ? '답장을 적어요' : kd === 'talk' ? '메시지 입력' : PH[kd]}
-                    onChange={(e) => setTx(e.target.value)}
+                    onChange={(e) => {
+                      setTx(e.target.value);
+                      NAVI.talk.typing(key);
+                    }}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) post(e);
                     }}
@@ -1691,7 +1390,7 @@ export const Lounge = ({ v }: any) => {
                     {tgI(SND, 20)}
                   </button>
                 </div>
-                <p className="lg-u">{`${isC ? '시험 문제와 답은 올리지 않아요. ' : ''}다른 나비의 이야기는 예시이고, 내 글은 이 브라우저에만 남아요`}</p>
+                <p className="lg-u">{`${isC ? '시험 문제와 답은 올리지 않아요. ' : ''}${NAVI.talk.example() ? '예시 나비의 답은 자동으로 와요. ' : ''}신고가 모이면 글이 가려져요`}</p>
               </form>
             )}
           </div>

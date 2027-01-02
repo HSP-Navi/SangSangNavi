@@ -1,3 +1,4 @@
+import { NAVI } from '../server';
 import { CERT, CJ, DEPT, J, JD, JT, PREP, TRACK } from './data';
 
 // 시작하기에 쓰는 자료: 직업 보기, 성향 문항, 직업공통능력, 관심 분야
@@ -33,6 +34,7 @@ UX/UI 디자이너|s1 m2 w1 d1|쓰기 편한 화면을 설계하고 확인|UX/UI
   .split('\n')
   .forEach((l) => {
     const [n, w, d, t, a, b, c, q] = l.split('|');
+    if (J[n]) return;
     J[n] = w;
     JD[n] = d;
     JT[n] = t;
@@ -368,3 +370,5 @@ export const COMMON = [
   w: w.split(' '),
 }));
 export const MUSTC = ['사고와 표현', '영어 독해·작문', 'AI와 SW 기초', '한성 이마기난스', '영어 청취·회화'];
+// 예시 값을 서버의 실제 자료로 바꾼다
+NAVI.fill('start', { MUSTC });

@@ -34,3 +34,5 @@ vi.stubGlobal('Path2D', Path);
 vi.stubGlobal('scrollTo', () => {});
 vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener() {}, removeEventListener() {} }));
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+
+import './server';

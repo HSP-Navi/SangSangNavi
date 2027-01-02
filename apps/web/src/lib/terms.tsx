@@ -1,3 +1,4 @@
+import { NAVI } from '../server';
 import * as React from 'react';
 import { DEPT, DP, Y4, josa } from '../mock/data';
 
@@ -45,7 +46,7 @@ export const SEASON = {
     '포스터 디자인 공모전': '2여',
     '블로그에 글 연재하기': '12여겨',
   };
-export const openOf = (c) => OPENS[c.n] || (c.c ? (c.term ? String(c.term) : '12') : '12여겨'),
+export const openOf = (c) => c.op || OPENS[c.n] || (c.c ? (c.term ? String(c.term) : '12') : '12여겨'),
   keyOf = (v) =>
     v.vac && !v.lv
       ? v.s === '여름'
@@ -183,3 +184,5 @@ export const DoneBar = ({ v }: any) => {
     </div>
   );
 };
+// 예시 값을 서버의 실제 자료로 바꾼다
+NAVI.fill('terms', { OPENS });

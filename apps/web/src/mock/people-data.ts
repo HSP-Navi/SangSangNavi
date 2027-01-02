@@ -1,3 +1,4 @@
+import { NAVI } from '../server';
 import { hash } from '@sangsang/ui';
 
 // 선배와 꿀수다의 예시 자료. 이름, 회사, 이야기는 모두 지어낸 것이고 실제 졸업생과 관계없다
@@ -588,3 +589,5 @@ export const MRM = [
 export const NKA = ['파란', '느린', '조용한', '반짝이는', '졸린', '씩씩한', '노란', '따뜻한', '빠른', '둥근'],
   NKB = ['연필', '고양이', '버스', '우산', '구름', '도토리', '자전거', '라디오', '계단', '나침반'],
   nickOf = (s) => NKA[Math.floor(hash(s) * 10) % 10] + NKB[Math.floor(hash(s + 'b') * 10) % 10];
+// 예시 값을 서버의 실제 자료로 바꾼다
+NAVI.fill('people', { SNR, CRM, SNC, TRM, FRM, MRM });

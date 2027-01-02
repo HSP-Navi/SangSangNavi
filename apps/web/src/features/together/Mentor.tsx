@@ -1,3 +1,4 @@
+import { NAVI } from '../../server';
 import * as React from 'react';
 import { C, CERT, CJ, J, W, josa, putC } from '../../mock/data';
 import { MWAY, MWHEN, SNC, SNR } from '../../mock/people-data';
@@ -386,7 +387,7 @@ export const MentorChat = ({ v }: any) => {
       }));
   // 마지막이 내 말이면 선배가 답한다
   React.useEffect(() => {
-    if (!last.me) {
+    if (!last.me || !m.example) {
       setTy(false);
       return;
     }
@@ -395,17 +396,7 @@ export const MentorChat = ({ v }: any) => {
       t2 = setTimeout(() => {
         setTy(false);
         const now = (a.state.men || []).find((x) => x.s === id);
-        if (now) {
-          const add = mnReply(a, r, now).map((x) => ({
-            ...x,
-            ts: Date.now(),
-          }));
-          put(id, (x) => ({
-            ...x,
-            st: 'ok',
-            lg: [...mnLg(x), ...add],
-          }));
-        }
+        if (now) NAVI.talk.answer(r, mnReply(a, r, now));
       }, 2100);
     return () => {
       clearTimeout(t1);
@@ -420,34 +411,13 @@ export const MentorChat = ({ v }: any) => {
     const t = o.t.trim();
     if (!t || last.me) return;
     if (TEL.test(t)) return a.say('전화번호나 링크로 연락처를 올릴 수 없어요');
-    put(m.s, (x) => ({
-      ...x,
-      lg: [
-        ...mnLg(x),
-        {
-          me: 1,
-          ts: Date.now(),
-          ...o,
-          t,
-        },
-      ],
-      ...(o.w
-        ? {
-            ap: {
-              way: o.way,
-              w: o.w,
-            },
-          }
-        : {}),
-      ...(o.plan
-        ? {
-            pl: true,
-          }
-        : {}),
-    }));
-    setTx('');
-    setPlus('');
-    setPg(0);
+    NAVI.talk.ask(r, { ...o, t, ...(o.plan ? { pl: true } : {}) }).then((ok) => {
+      if (ok) {
+        setTx('');
+        setPlus('');
+        setPg(0);
+      }
+    });
   };
   const asked = new Set(lg.map((x) => x.q).filter(Boolean)),
     bank = mnBank(a, r),
@@ -457,11 +427,7 @@ export const MentorChat = ({ v }: any) => {
     view = sug.length > 3 ? [0, 1, 2].map((k) => sug[(pg * 3 + k) % sug.length]) : sug,
     own = new Set(s.rows.flat().map((x) => x.n)),
     kp = m.kp || [],
-    keep = (i) =>
-      put(m.s, (x) => ({
-        ...x,
-        kp: kp.includes(i) ? kp.filter((q) => q !== i) : [...kp, i],
-      })),
+    keep = (i) => NAVI.talk.keep(m, kp.includes(i) ? kp.filter((q) => q !== i) : [...kp, i]),
     ans = lg
       .map((x, i) => ({
         ...x,
@@ -764,7 +730,11 @@ export const MentorChat = ({ v }: any) => {
                     {tgI(SND, 20)}
                   </button>
                 </form>
-                <p className="lg-u">선배의 답은 예시예요. 실제로는 사흘 안에 답이 와요</p>
+                <p className="lg-u">
+                  {m.example
+                    ? '지어낸 선배라 답도 예시예요. 실제로는 사흘 안에 답이 와요'
+                    : '답은 센터를 거쳐 사흘 안에 와요'}
+                </p>
               </div>
             </>
           )}
@@ -792,10 +762,7 @@ const MentorSum = ({ a, r, m, ans, add, no, put }: any) => {
         cat: '교외활동',
         ts: ['w1'],
       });
-    put(m.s, (x) => ({
-      ...x,
-      kp: on,
-    }));
+    NAVI.talk.keep(m, on);
     a.setState((q) => ({
       mnt: {
         ...(q.mnt || {}),

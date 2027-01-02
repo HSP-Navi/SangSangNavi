@@ -5,8 +5,10 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { NAME } from '../app/pages';
 import { routes } from '../router';
 import '../setup';
-import { KEEP, STORE, load } from '../store/storage';
+import { NAVI } from '../server';
+import { C, J } from '../mock/data';
 import { useAppStore } from '../store/useAppStore';
+import { sent } from './server';
 
 let root: Root, box: HTMLDivElement;
 const open = async (path: string) => {
@@ -15,8 +17,6 @@ const open = async (path: string) => {
   await act(async () => root.render(<RouterProvider router={router} />));
   return router;
 };
-const press = (text: string) =>
-  act(async () => [...box.querySelectorAll('button')].find((b) => b.textContent!.includes(text))!.click());
 
 beforeEach(() => {
   localStorage.clear();
@@ -50,23 +50,24 @@ describe('주소', () => {
 });
 
 describe('저장소', () => {
-  it('둘러보기를 누르면 저장하고, 다시 읽으면 같은 값이다', async () => {
-    const router = await open('/');
-    await press('예시 학생으로 둘러보기');
-    expect(router.state.location.pathname).toBe('/map');
-    const saved = load()!;
-    KEEP.forEach((k) => expect(JSON.stringify(saved[k]), k).toBe(JSON.stringify(useAppStore.getState()[k])));
-  });
-
-  it('망가진 저장 값은 무시한다', async () => {
-    await open('/map');
-    localStorage.setItem(STORE, '{"s":');
-    expect(load()).toBeNull();
-  });
-
   it('저장소를 바꾸면 화면도 바뀐다', async () => {
     await open('/map');
     await act(async () => useAppStore.setState({ dark: true }));
     expect(document.documentElement.classList.contains('night')).toBe(true);
+  });
+});
+
+describe('서버 자료', () => {
+  it('예시 값 대신 서버의 과목과 직업을 쓴다', () => {
+    expect(Object.keys(J).length).toBe(Object.keys(NAVI.S.J).length);
+    expect(Object.values(C).filter((c) => c.c && c.id).length).toBeGreaterThan(900);
+    expect(C['사고와 표현']?.my).toBeUndefined();
+  });
+
+  it('로그인하기 전에는 아무것도 저장하지 않는다', async () => {
+    await open('/map');
+    await act(async () => useAppStore.setState({ dark: false }));
+    await NAVI.flush();
+    expect(sent.filter((q) => q.method === 'PUT')).toHaveLength(0);
   });
 });

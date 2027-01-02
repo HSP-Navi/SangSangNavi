@@ -5,6 +5,7 @@ import { C, DP, DUAL, HASD, J, JT, RULES, TRACK, W, baseK, josa, putC, trOf } fr
 import { nickOf } from '../../mock/people-data';
 import { TRW } from '../../mock/start-data';
 import { RQ } from '../graduation/Requirements';
+import { TrackPick } from './TrackPick';
 import { MoreDown } from '../plan/SemesterCard';
 import { ST0 } from '../start/Start';
 import { BCK, pairKey, tgI } from '../together/Together';
@@ -1343,15 +1344,8 @@ export const IfRoute = ({ v }: any) => {
         };
       }),
   );
-  const sel0 = (k, l, i, dis?) => (
-    <label className="if-s">
-      <span>{l}</span>
-      <select
-        id={'if-' + k}
-        value={d[k]}
-        disabled={dis}
-        onChange={(e) => {
-          const q = e.target.value;
+  // 트랙을 고른다. 다른 칸에 있던 트랙을 고르면 두 칸을 서로 바꾼다
+  const pickT = (k, q) => {
           change(
             k === 't1' && q && q === d.t2
               ? {
@@ -1369,46 +1363,40 @@ export const IfRoute = ({ v }: any) => {
                     [k]: q,
                   },
           );
-        }}
+  };
+  const [tpk, setTpk] = React.useState<'' | 't1' | 't2'>('');
+  const sel0 = (k, l, i, dis?) => (
+    <label className="if-s">
+      <span>{l}</span>
+      <select
+        id={'if-' + k}
+        value={d[k]}
+        disabled={dis}
+        onChange={(e) => pickT(k, e.target.value)}
       >
         {i}
       </select>
     </label>
   );
-  const js = d.g ? JT[d.g].split(',') : [],
-    opts = (l) => [
-      <option key="" value="">
-        아직 안 정함
-      </option>,
-      ...(js.length
-        ? [
-            js.some((t) => l.includes(t)) && (
-              <optgroup key={1} label={`${d.g}${josa(d.g, '과', '와')} 이어지는 트랙`}>
-                {(js.some((t) => l.includes(t)) ? js : [])
-                  .filter((t) => l.includes(t))
-                  .map((t) => (
-                    <option key={t} value={t}>
-                      {t}
-                    </option>
-                  ))}
-              </optgroup>
-            ),
-          ]
-        : []),
-      <optgroup
-        key={2}
-        label={l === T1 && collOf(s.dept) && s.dept !== '상상력인재학부' ? collOf(s.dept) : '모든 트랙'}
-      >
-        {l
-          .filter((t) => !js.includes(t))
-          .map((t) => (
-            <option key={t} value={t}>
-              {t}
-            </option>
-          ))}
-      </optgroup>,
-    ];
   const T1 = t1Of(s.dept),
+    lim1 = !!collOf(s.dept) && s.dept !== '상상력인재학부',
+    T2x = s.dept === '예술학부' ? TRK0 : TR2,
+    gw0 = d.g ? J[d.g].split(' ') : [],
+    trCard = (k: 't1' | 't2') => {
+      const t = d[k],
+        n = t ? ((TRACK.find((r) => r[0] === t) || [])[2] || '').split(' ').filter((w) => gw0.includes(w)).length : 0;
+      return (
+        <button className="if-tk" aria-haspopup="dialog" onClick={() => setTpk(k)} aria-label={`${k === 't1' ? '1트랙' : '2트랙'} ${t || '아직 안 정함'}, 바꾸기`}>
+          <small>
+            {k === 't1' ? '1트랙' : '2트랙'}
+            <i>{k === 't1' ? (lim1 ? '내 단과대학에서' : '모든 트랙에서') : '모든 트랙에서'}</i>
+          </small>
+          <b>{t || '아직 안 정함'}</b>
+          {d.g && t ? <span>{n ? `목적지와 맞는 일 ${n}개` : '목적지와 겹치는 일이 적어요'}</span> : null}
+          <u>바꾸기</u>
+        </button>
+      );
+    },
     near = cur.g
       ? JOB0.filter((j) => j !== cur.g)
           .map((j) => ({
@@ -1551,8 +1539,8 @@ export const IfRoute = ({ v }: any) => {
             </option>
           )),
         ])}
-        {sel0('t1', '1트랙', opts(T1.includes(d.t1) || !d.t1 ? T1 : [d.t1, ...T1]))}
-        {two && sel0('t2', '2트랙', opts(s.dept === '예술학부' ? TRK0 : TR2))}
+        {trCard('t1')}
+        {two && trCard('t2')}
         <button
           className="bt"
           disabled={!gC && !tC}
@@ -1564,13 +1552,22 @@ export const IfRoute = ({ v }: any) => {
           되돌리기
         </button>
       </div>
-      {collOf(s.dept) && s.dept !== '상상력인재학부' && (
-        <p
-          className="sm"
-          style={{
-            margin: '-6px 0 0',
-          }}
-        >{`1트랙은 내 단과대인 ${collOf(s.dept)} 안에서만 바꿀 수 있어요`}</p>
+      {lim1 && (
+        <p className="if-rule">
+          {`1트랙은 내 단과대학(${collOf(s.dept)}) 트랙 중에서${two ? ', 2트랙은 모든 트랙 중에서' : ''} 골라요. 다른 단과대학 트랙이 궁금하면 ${two ? '2트랙으로 골라 보세요' : '학과에 물어보세요'}`}
+        </p>
+      )}
+      {tpk && (
+        <TrackPick
+          k={tpk}
+          d={d}
+          T1={T1.includes(d.t1) || !d.t1 ? T1 : [d.t1, ...T1]}
+          T2={T2x}
+          coll={lim1 ? collOf(s.dept) : ''}
+          two={two}
+          pick={pickT}
+          close={() => setTpk('')}
+        />
       )}
       {!gC && !tC && (
         <div className="if-i">

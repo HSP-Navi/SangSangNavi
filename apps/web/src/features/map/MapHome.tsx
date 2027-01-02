@@ -1124,7 +1124,7 @@ export function installMap(Component: any) {
           '방학',
           `${this.ST[vc].f}이 비어 있어요`,
           '특강이나 자격증을 하나 넣기 좋은 때예요',
-          '활동 담기',
+          '활동 추가',
           () => this.openAdd(vc),
         ]);
       if (goal && CJ[goal] && this.ST[N].y >= 2 && !raw.some((x) => /자격증/.test(x.n + x.c.cat)))

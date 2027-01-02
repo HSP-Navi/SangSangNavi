@@ -102,10 +102,10 @@ export const Over = ({ app, dk, elRef }: any) => {
     ['들은 학점', got, app.RU.need, `계획까지 ${tot}`, () => app.visit('grad')],
     ['비교과', gp, app.RU.pt, `계획까지 ${pp}`, () => app.visit('grad')],
     mu.length && [
-      '트랙 필수 담기',
+      '트랙 필수 추가',
       md,
       mu.length,
-      md < mu.length ? `${mu.length - md}과목 남음` : '모두 담음',
+      md < mu.length ? `${mu.length - md}과목 남음` : '모두 추가함',
       () => (md < mu.length && nx > 0 ? app.openAdd(nx, '전공') : app.visit('grad')),
     ],
     rn > 0 && ['트랙 졸업요건', rd, rn, rd < rn ? `${rn - rd}개 남음` : '모두 마침', () => app.visit('grad')],

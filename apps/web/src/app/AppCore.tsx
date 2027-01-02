@@ -2042,7 +2042,7 @@ export class AppCore extends React.Component<any, any> {
       setTimeout(() => this.pop(at[to] || []), 420);
       setTimeout(() => {
         const e = [...document.querySelectorAll('.cf:not([inert]) .sm9')].find((q) =>
-          q.textContent.includes('방금 담음'),
+          q.textContent.includes('방금 추가함'),
         );
         let q = e && e.parentElement;
         while (
@@ -2794,7 +2794,7 @@ export class AppCore extends React.Component<any, any> {
                 )
                 .slice(0, 2)
                 .join(', '),
-              '요건 보고 담기',
+              '요건 보고 추가',
               () => {
                 this.visit('grad');
                 setTimeout(
@@ -2827,7 +2827,7 @@ export class AppCore extends React.Component<any, any> {
         '전공필수',
         `제때 못 들은 전공필수가 ${mLate.length}개 있어요`,
         lst(mLate),
-        '학기 계획에 담기',
+        '학기 계획에 추가',
         () => this.openAdd(Math.max(nextC, this.slot(mLate[0].n)), '전공'),
       ],
       overC > 0 && [
@@ -2845,7 +2845,7 @@ export class AppCore extends React.Component<any, any> {
         '비교과',
         `남은 학기로는 비교과 ${overP}점이 모자라요`,
         '한 학기에 200점까지 인정돼요',
-        '활동 담기',
+        '활동 추가',
         () => this.openAdd(PH === 'in' ? this.CU : Math.min(this.L, this.nowI + 1), '비교과'),
       ],
       ...(last9 ? rqs : []),
@@ -2900,7 +2900,7 @@ export class AppCore extends React.Component<any, any> {
         '시작',
         '지금까지 들은 수업을 담아 보세요',
         '담을수록 남은 학점이 정확해져요',
-        '수업 담기',
+        '수업 추가',
         () => this.openAdd(0),
       ],
       needC > 0 &&
@@ -2908,30 +2908,30 @@ export class AppCore extends React.Component<any, any> {
         lowT > 0 && [
           'lowS',
           0,
-          '미리 담기',
+          '미리 추가',
           `졸업까지 ${needC}학점을 더 담으면 돼요`,
           `${this.ST[lowT].f}부터 채워 볼까요?`,
-          '수업 담기',
+          '수업 추가',
           () => this.openAdd(lowT),
         ],
       mNext.length &&
         raw.length && [
           'mustS',
           0,
-          '미리 담기',
+          '미리 추가',
           `앞으로 들을 전공필수가 ${mNext.length}개 있어요`,
           lst(mNext),
-          '학기 계획에 담기',
+          '학기 계획에 추가',
           () => this.openAdd(Math.max(nextC, this.slot(mNext[0].n)), '전공'),
         ],
       needP > 0 &&
         !overP && [
           'ptS',
           0,
-          '미리 담기',
+          '미리 추가',
           `비교과를 ${needP}점 더 모으면 돼요`,
           '계획에 담은 활동까지 더한 점수예요',
-          '활동 담기',
+          '활동 추가',
           () => this.openAdd(PH === 'in' ? this.CU : Math.min(this.L, this.nowI + 1), '비교과'),
         ],
       ...(last9 ? [] : rqs),
@@ -2965,7 +2965,7 @@ export class AppCore extends React.Component<any, any> {
         '순서',
         `${lateP}${josa(lateP, '을', '를')} 먼저 들으면 좋아요`,
         `${this.ST[late.i].s}에 담은 ${late.n}${josa(late.n, '이', '가')} 어렵게 느껴질 수 있어요`,
-        lateI >= 0 ? `${this.ST[lateI].s}에 먼저 담기` : '계획에서 보기',
+        lateI >= 0 ? `${this.ST[lateI].s}에 먼저 추가` : '계획에서 보기',
         lateI >= 0
           ? () => {
               this.edit(
@@ -2999,7 +2999,7 @@ export class AppCore extends React.Component<any, any> {
       alertN = show.length;
     const shutKit = (go) => () => this.leaveFor(go);
     const toA = ([k, hot, kd, t, d, a, go]) => ({
-      lv: (hot ? '지금 확인해요' : kd === '미리 담기' ? '급하지 않아요' : '이번 학기 안에') + ' · ' + kd,
+      lv: (hot ? '지금 확인해요' : kd === '미리 추가' ? '급하지 않아요' : '이번 학기 안에') + ' · ' + kd,
       t,
       d,
       a,
@@ -3157,7 +3157,7 @@ export class AppCore extends React.Component<any, any> {
               m: q.c.c
                 ? q.c.cat + ' · ' + q.c.cr + '학점'
                 : '학점은 없어요' + (q.c.pt ? ' · 비교과 ' + q.c.pt + '점' : ''),
-              a: this.ST[q.i].f + '에 담기',
+              a: this.ST[q.i].f + '에 추가',
               go: () => this.addTo(q.i, q.c.n),
             },
           a = w(find(false), '방법 1 · 활동'),
@@ -3348,7 +3348,7 @@ export class AppCore extends React.Component<any, any> {
         fill:
           tot < RU.need
             ? {
-                t: '모자란 수업 담기',
+                t: '모자란 수업 추가',
                 go: () => this.openAdd(nextC, '전공'),
               }
             : null,
@@ -3389,7 +3389,7 @@ export class AppCore extends React.Component<any, any> {
             b: `/ ${RU.pt}점`,
             m: pt >= RU.pt ? '채움' : RU.pt - pt + '점 모자람',
             go: () => this.openAdd(PH === 'in' ? this.CU : Math.min(this.L, this.nowI + 1), '비교과'),
-            h: '활동 담기',
+            h: '활동 추가',
           },
           {
             k: '평점',
@@ -4880,7 +4880,7 @@ export class AppCore extends React.Component<any, any> {
             .join(' · '),
           room: inNow(x.i) && x.c.c ? roomOf(x.n) : null,
           tag: nw
-            ? '방금 담음'
+            ? '방금 추가함'
             : inNow(x.i)
               ? ''
               : this.offT(x)
@@ -4938,7 +4938,7 @@ export class AppCore extends React.Component<any, any> {
               (c.c || c.pt ? meta(c).split(' · ').slice(0, 2).join(' · ') : c.cat),
             k: T[tk(c.ts.find((t) => G.includes(t)) || c.ts[0])][dk ? 4 : 2],
             p: T[tk(c.ts.find((t) => G.includes(t)) || c.ts[0])][7],
-            aria: this.ST[i].f + '에 ' + c.n + ' 담기',
+            aria: this.ST[i].f + '에 ' + c.n + ' 추가',
             see: () => this.pickItem(i, c.n),
             go: () =>
               this.gate(i, () =>
@@ -5019,7 +5019,7 @@ export class AppCore extends React.Component<any, any> {
               : i === nextC && PHN === 'pre'
                 ? '곧 개강'
                 : '',
-        main: false ? (v.vac ? '방학 계획 담기' : '수업, 활동 담기') : '',
+        main: false ? (v.vac ? '방학 계획 추가' : '수업, 활동 추가') : '',
         mainGo: () => this.openAdd(i),
         tt: here && !open && (inNow(i) || i === nextC) ? (inNow(i) ? '시간표' : '추천 시간표') : '',
         fin: here && !open && inNow(i) ? '이번 학기 마치기' : '',
@@ -5661,7 +5661,7 @@ export class AppCore extends React.Component<any, any> {
           ...(x.rec
             ? { whyT: '', why: '' }
             : ((w) => ({
-                whyT: w.src === 'auto' ? '왜 여기 있나요 · 자동으로 넣음' : '왜 여기 있나요 · 내가 담음',
+                whyT: w.src === 'auto' ? '왜 여기 있나요 · 자동으로 넣음' : '왜 여기 있나요 · 내가 추가함',
                 why: [w.t, ...w.more].join('. '),
               }))(whyOf(this, this.state.rows[x.i].find((y) => y.n === x.n) || x, x.i))),
           facts,
@@ -5669,7 +5669,7 @@ export class AppCore extends React.Component<any, any> {
           chips: c.ts.map((t) => chip(t, true, false, () => {})),
           actT: now || !x.rec ? (c.c ? '이 수업과 같이 하면 좋은 활동' : '이 활동과 이어지는 수업') : '',
           acts: now || !x.rec ? like(c.ts, !c.c, now ? 3 : 2, x.n) : [],
-          main: x.rec ? this.ST[x.i].f + '에 담기' : '',
+          main: x.rec ? this.ST[x.i].f + '에 추가' : '',
           mainGo: () => this.put(x.n, x.i),
         };
       pn.dual = this.isDual(x.n) && !x.rec ? this.dual(x.n) : [];
@@ -6003,14 +6003,14 @@ export class AppCore extends React.Component<any, any> {
                 }),
               pk: nf.ts.map((t) => W[t][1]).join(', '),
               off: !nf.n.trim() || !nf.ts.length,
-              ok: v.f + '에 담기',
+              ok: v.f + '에 추가',
               no: () =>
                 this.setState({
                   nf: null,
                 }),
               put: () => this.nfPut(),
             },
-        t: v.f + '에 담기',
+        t: v.f + '에 추가',
         s: v.lv
           ? '휴학 때 할 수 있는 활동만 보여요'
           : v.vac
@@ -6087,7 +6087,7 @@ export class AppCore extends React.Component<any, any> {
                 pick: on ? '' : c.n,
               }),
             put: () => this.addIn(c.n),
-            aria: c.n + ' 바로 담기',
+            aria: c.n + ' 바로 추가',
           };
         }),
         g: !!g,
@@ -6096,14 +6096,14 @@ export class AppCore extends React.Component<any, any> {
         gm: g ? meta(g) : '',
         chips: g ? g.ts.map((t) => chip(t, true, false)) : [],
         fx: g ? fxOf(g) : [],
-        idT: nf ? '직접 적는 중' : last ? last + ' 담음' : '무엇을 지을까요?',
+        idT: nf ? '직접 적는 중' : last ? last + ' 추가함' : '무엇을 지을까요?',
         idS: nf
           ? '이름과 하는 일을 고르면 이 땅에 세울 수 있어요. 나비에도 같은 색이 물들어요'
           : last
             ? '건물이 섰어요. 이어서 담거나 다 담았으면 닫아요'
-            : '왼쪽에서 고르면 이 땅에 먼저 세워 보여줘요. 담기 전에는 계획이 바뀌지 않아요',
+            : '왼쪽에서 고르면 이 땅에 먼저 세워 보여줘요. 추가하기 전에는 계획이 바뀌지 않아요',
         bad,
-        ok: g && !bad ? `${v.f}에 담기` : '',
+        ok: g && !bad ? `${v.f}에 추가` : '',
         put: () => g && this.addIn(g.n),
         cr: lvD ? '휴학 중' : `${cr0}${g && g.c ? ` → ${cr0 + g.cr}` : ''} / ${cap}학점`,
         crA: Math.min(100, (cr0 / cap) * 100),
@@ -6507,7 +6507,7 @@ export class AppCore extends React.Component<any, any> {
                 : '',
           addT:
             fq && fq.a === 'no' && fq.k
-              ? `${GRP[fq.k]} 경험 담기`
+              ? `${GRP[fq.k]} 경험 추가`
               : fq && fq.a === 'yes'
                 ? '다음 할 일 고르기'
                 : '',
@@ -6527,7 +6527,7 @@ export class AppCore extends React.Component<any, any> {
         },
       })),
       hasI: bi.length > 0,
-      main: bc ? GRP[bc] + ' 경험 더 담기' : '',
+      main: bc ? GRP[bc] + ' 경험 더 추가' : '',
       mainGo: () => {
         if (bc) {
           this.setState({
@@ -6645,7 +6645,7 @@ export class AppCore extends React.Component<any, any> {
         trs: bj ? JT[bj].split(',').join(', ') : '',
         jn: bj || '',
         small: ovl.hasOld ? '118px' : '150px',
-        add: !cur1 && ovl.pk.length ? `추천 ${ovl.pk.length}개도 담기` : '',
+        add: !cur1 && ovl.pk.length ? `추천 ${ovl.pk.length}개도 추가` : '',
         addGo: () => this.toGoal(bj, ovl.pk),
         jb: bfy.jb,
         my: bfy.my,
@@ -6748,8 +6748,8 @@ export class AppCore extends React.Component<any, any> {
         : {
             n: c.n,
             m: meta(c),
-            to: shortS(i) + '에 담기',
-            aria: this.ST[i].f + '에 ' + c.n + ' 담기',
+            to: shortS(i) + '에 추가',
+            aria: this.ST[i].f + '에 ' + c.n + ' 추가',
             r: c.c ? '8px' : '50%',
             go: () => this.kitAdd(c.n, i),
           };
@@ -6876,7 +6876,7 @@ export class AppCore extends React.Component<any, any> {
         return {
           n,
           d,
-          on: y ? this.ST[y.i].f + '에 담음' : '',
+          on: y ? this.ST[y.i].f + '에 추가함' : '',
           a: a ? a.to : '',
           go: a ? a.go : () => {},
           al: a ? a.aria : n,
@@ -7045,7 +7045,7 @@ export class AppCore extends React.Component<any, any> {
         main:
           recM && (tb.add.length || tb.l.some((c) => (this.state.tsec || {})[c.n] !== tb.at[c.n]))
             ? tb.add.length
-              ? '이 시간표로 담기'
+              ? '이 시간표로 추가'
               : '이 시간표로 정하기'
             : '',
         mainGo: () => {

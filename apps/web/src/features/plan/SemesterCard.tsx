@@ -80,7 +80,7 @@ export const SemCard = ({ app, c, i }: any) => {
         <i aria-hidden>{ico9(x.p, 16)}</i>
         <span className="m">
           {bad(x.tag) ? (
-            <em className={x.tag === '방금 담음' ? 'new9' : ''}>{x.tag}</em>
+            <em className={x.tag === '방금 추가함' ? 'new9' : ''}>{x.tag}</em>
           ) : (
             [kd(x), sub].filter(Boolean).join(' · ')
           )}
@@ -98,8 +98,8 @@ export const SemCard = ({ app, c, i }: any) => {
           </span>
           <b>{k.n}</b>
           <small>{k.c ? k.cr + '학점' : k.pt ? k.pt + '점' : k.cat}</small>
-          <button onClick={() => recPut(app, i, k)} aria-label={`${k.n} 담기`}>
-            담기
+          <button onClick={() => recPut(app, i, k)} aria-label={`${k.n} 추가`}>
+            추가
           </button>
         </li>
       );
@@ -125,7 +125,7 @@ export const SemCard = ({ app, c, i }: any) => {
         <h4>{t}</h4>
         {l.length > 0 && add && (
           <button className="add9" onClick={() => app.openAdd(i, add[1])} aria-label={add[0]}>
-            {ico9('M12 5v14M5 12h14', 17)}담기
+            {ico9('M12 5v14M5 12h14', 17)}추가
           </button>
         )}
         {r}
@@ -161,7 +161,7 @@ export const SemCard = ({ app, c, i }: any) => {
                 <b>{q.n}</b>
                 <small>{q.m.split(', ')[0]}</small>
                 <button onClick={q.go} aria-label={q.aria}>
-                  담기
+                  추가
                 </button>
               </li>
             ))}
@@ -185,7 +185,7 @@ export const SemCard = ({ app, c, i }: any) => {
           </span>,
           cls.map(tile),
           0,
-          room && ['수업 담기', v.vac ? '교양' : '전공'],
+          room && ['수업 추가', v.vac ? '교양' : '전공'],
         )}
       {sec(
         v.lv ? '휴학 때 할 일' : T9[1],
@@ -197,7 +197,7 @@ export const SemCard = ({ app, c, i }: any) => {
         ),
         act.map(tile),
         1,
-        ['활동 담기', '비교과'],
+        ['활동 추가', '비교과'],
       )}
       {here && !past && items.length > 0 && (
         <button
@@ -361,7 +361,7 @@ export const CourseInfo = ({ app, pn, i }: any) => {
         <div className="ci-w">
           <span>함께 듣기 좋아요</span>
           {mates.map((q) => (
-            <button key={q.n} className="pl" onClick={() => recPut(app, i, q)} aria-label={`${q.n} 담기`}>
+            <button key={q.n} className="pl" onClick={() => recPut(app, i, q)} aria-label={`${q.n} 추가`}>
               {tgI('M12 5v14M5 12h14', 15)}
               {q.n}
             </button>

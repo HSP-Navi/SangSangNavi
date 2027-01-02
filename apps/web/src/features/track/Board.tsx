@@ -210,7 +210,7 @@ export const Board = ({ v }: any) => {
                       <small>{`${NTC_B[n.b].n} · ${mdOf(n.d)}`}</small>
                       {can(n) && (
                         <button className="bt b2" onClick={() => v.plan(n)}>
-                          계획에 담기
+                          계획에 추가
                         </button>
                       )}
                       {star(n)}

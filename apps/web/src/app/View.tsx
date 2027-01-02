@@ -1059,7 +1059,7 @@ export function View({ v }: any) {
                                       fontWeight: '700',
                                     }}
                                   >
-                                    담기
+                                    추가
                                   </button>
                                 </div>
                               ))}
@@ -1247,7 +1247,7 @@ export function View({ v }: any) {
                                       fontWeight: '700',
                                     }}
                                   >
-                                    담기
+                                    추가
                                   </button>
                                 </div>
                               ))}
@@ -3511,7 +3511,7 @@ export function View({ v }: any) {
                           {v.pg?.gr?.mjN}학점
                         </span>
                         <button onClick={v.pg?.gr?.add} className="gh">
-                          전공 담기
+                          전공 추가
                         </button>
                       </div>
                     </div>
@@ -5228,7 +5228,7 @@ export function View({ v }: any) {
                               onClick={i?.put}
                               disabled={i?.no}
                               aria-label={i?.aria}
-                              title="바로 담기"
+                              title="바로 추가"
                               style={{
                                 flex: 'none',
                                 display: 'grid',

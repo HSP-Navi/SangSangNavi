@@ -497,11 +497,11 @@ export const MentorChat = ({ v }: any) => {
             <small>{own.has(n) ? '내 계획에 있어요' : i >= 0 ? a.ST[i].f : C[n].cat}</small>
           </div>
           {own.has(n) ? (
-            <span>담음</span>
+            <span>추가함</span>
           ) : (
             i >= 0 && (
-              <button onClick={() => recPut(a, i, C[n])} aria-label={`${n} 담기`}>
-                담기
+              <button onClick={() => recPut(a, i, C[n])} aria-label={`${n} 추가`}>
+                추가
               </button>
             )
           )}

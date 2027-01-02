@@ -205,7 +205,7 @@ export const CourseBox = ({ app, fix }: any) => {
             </b>
             <span style={{ ...sm, display: 'block' }}>
               {TAG[w.k][0]}
-              {w.src === 'auto' ? ' · 자동으로 넣음' : w.src === 'mine' ? ' · 내가 담음' : ''}
+              {w.src === 'auto' ? ' · 자동으로 넣음' : w.src === 'mine' ? ' · 내가 추가함' : ''}
               {!ed ? ' · 수강 중' : ''}
             </span>
           </span>
@@ -362,7 +362,7 @@ export const CourseBox = ({ app, fix }: any) => {
                       app.openAdd(i, '전공');
                     }}
                   >
-                    + 수업 담기
+                    + 수업 추가
                   </button>
                 )}
                 <button
@@ -372,7 +372,7 @@ export const CourseBox = ({ app, fix }: any) => {
                     app.openAdd(i, '비교과');
                   }}
                 >
-                  + 활동 담기
+                  + 활동 추가
                 </button>
               </div>
             </section>

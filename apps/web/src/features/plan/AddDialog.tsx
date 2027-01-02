@@ -223,7 +223,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
           <b>{c.n}</b>
           <small>
             {c.ph
-              ? `3학점 · 과목 이름은 아직 없어요${c.here ? ` · 여기에 ${c.here}개 담음` : ''}`
+              ? `3학점 · 과목 이름은 아직 없어요${c.here ? ` · 여기에 ${c.here}개 추가함` : ''}`
               : [
                   c.c ? c.cr + '학점' : c.pt ? c.pt + '점' : c.cat,
                   !qq && why9[c.n],
@@ -245,8 +245,8 @@ export const AddBox = ({ app, score, G, did }: any) => {
               </button>
             )}
             {c.next && (
-              <button className="ab-a" onClick={() => add(c.next)} aria-label={c.n + ' 담기'}>
-                담기
+              <button className="ab-a" onClick={() => add(c.next)} aria-label={c.n + ' 추가'}>
+                추가
               </button>
             )}
           </span>
@@ -255,9 +255,9 @@ export const AddBox = ({ app, score, G, did }: any) => {
             className={on ? 'ab-o' : 'ab-a'}
             aria-pressed={on}
             onClick={() => (on ? drop(c.n) : add(c))}
-            aria-label={`${c.n} ${on ? '빼기' : '담기'}`}
+            aria-label={`${c.n} ${on ? '빼기' : '추가'}`}
           >
-            {on ? '담음 ✓' : '담기'}
+            {on ? '추가됨 ✓' : '추가'}
           </button>
         )}
       </li>
@@ -298,7 +298,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
     <div className="ab">
       <div className="ab-l">
         <header>
-          <h2>{`${v.f}에 담기`}</h2>
+          <h2>{`${v.f}에 추가`}</h2>
           <p>
             {v.lv
               ? '휴학 때 할 수 있는 활동이에요'

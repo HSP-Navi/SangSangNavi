@@ -95,7 +95,7 @@ export const FirstBox = ({ app, fix }: any) => {
               </span>
               {q.add && (
                 <button className="dd-c" onClick={q.add}>
-                  {`${app.ST[q.k].f}에 담기`}
+                  {`${app.ST[q.k].f}에 추가`}
                 </button>
               )}
             </div>
@@ -184,7 +184,7 @@ export const FirstBox = ({ app, fix }: any) => {
                             ? picks
                                 .filter((x) => areaOf(C[x.n]) === k)
                                 .map((x) => x.n)
-                                .join(', ') + ' 담음'
+                                .join(', ') + ' 추가함'
                             : ex.length
                               ? `예: ${ex.slice(0, 2).join(', ')}`
                               : `${k} 과목`}

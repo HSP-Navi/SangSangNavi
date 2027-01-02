@@ -23,6 +23,16 @@ export type Ops = {
   ans: Record<string, string>;
   ups: Up[];
 };
+/** 담당자가 아직 일정을 넣지 않았을 때 쓰는 예시 학사 일정 */
+export const SCHED0: Sched[] = [
+  { id: 'e1', title: '2026-2학기 중간고사', from: '2026-10-19', to: '2026-10-25', ex: true },
+  { id: 'e2', title: '2027-1학기 수강 꾸러미 담기', from: '2026-11-16', to: '2026-11-20', ex: true },
+  { id: 'e3', title: '2026-2학기 기말고사', from: '2026-12-14', to: '2026-12-20', ex: true },
+  { id: 'e4', title: '겨울방학 트랙 변경 신청', from: '2027-01-11', to: '2027-01-15', ex: true },
+  { id: 'e5', title: '2027-1학기 수강신청', from: '2027-02-08', to: '2027-02-12', ex: true },
+  { id: 'e6', title: '2027-1학기 개강', from: '2027-03-02', to: '2027-03-02', ex: true },
+  { id: 'e7', title: '여름방학 트랙 변경 신청', from: '2027-07-05', to: '2027-07-09', ex: true },
+];
 export const emptyOps = (): Ops => ({ badge: {}, off: [], sched: null, hide: [], ok: [], words: [], ans: {}, ups: [] });
 
 const arr = (x: unknown) => (Array.isArray(x) ? x.map(String) : []);

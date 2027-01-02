@@ -1,0 +1,60 @@
+{
+ "_note": "비교과 가이드북(guide_programs.json)을 화면용으로 나누는 규칙. chips는 이름을 보고 붙인 초안이라 팀 검토가 필요하다.",
+ "skipDepts": ["글로벌인재대학", "미래플러스대학", "국제학생입학지원센터", "R.O.T.C", "한성인권센터"],
+ "skip": "만족도조사|설문조사|실태조사|현황조사|외국인 유학생|유학생|예방교육|생명존중|방청|참관|고시반|오리엔테이션|새로 배움터|현충원|안보현장|민주주의|장애인식|박람회|설명회|예비대학|진단검사|ROTC",
+ "everyone": "상상멘토링|나답게 선택하기",
+ "same": {
+  "hsu-writing-contest": "한성인 글쓰기 대회", "hsu-ppt-contest": "한성인 프레젠테이션 대회", "hsu-geulbang": "글방",
+  "hsu-writing-consult": "내외국인 표현능력 상담", "hsu-toeic": "한성토익강좌 입문반(500점)", "hsu-english-camp": "한성영어캠프",
+  "hsu-culture-video": "Global Culture Competition", "hsu-group-speak": "Group Speak", "hsu-3d": "창의적 디지털 3D 콘텐츠",
+  "hsu-genai": "AI리터러시와 미래역량(생성 AI, 일상 활용법)", "hsu-deeplearning": "AI리터러시와 미래역량(AI를 이용한 실생활 사례)",
+  "hsu-film": "한성대 영상제", "p-hsp": "HSP(High Success Project)", "hsp-14238": "HS-TED", "hsp-14067": "독서클럽",
+  "hsp-14073": "글로벌 Conversation Partner 프로그램", "hsp-14100": "공대생을 위한 LBT(Learning By Teaching) 지식나눔 프로젝트",
+  "hsp-14097": "현직자(졸업생) 직무 토크 콘서트", "hsp-14290": "AI리터러시와 미래역량(AI Vibe Coding)", "hsp-14305": "D-School"
+ },
+ "replace": {
+  "p-mentoring": "전공(트랙)연계 협업형 진로멘토링", "p-triangle": "트라이앵글 전공트랙팀상담", "p-tutor": "한성튜터링",
+  "p-ux-hack": "AI 창업 해커톤", "p-pr": "학생홍보대사 '하랑'", "p-volunteer": "지역사회봉사활동", "p-budget": "간부봉사 (학생회)",
+  "p-exchange": "글로벌 동행프로젝트", "p-buddy": "글로벌버디 5기 프로그램"
+ },
+ "drop": ["p-safety", "p-privacy"],
+ "chips": [
+  ["튜터링|상상멘토링|LBT|티칭마스터|TED|Buddy|버디|짝선", "teach coordinate"],
+  ["글쓰기|도전이야기|상상일기|에세이|후기", "content document"],
+  ["프레젠테이션|스피치", "pitch plan"],
+  ["영상|홍보|앰버서더", "content interview"],
+  ["토익|영어|English|Open Activity|어학|Conversation|플레이랩|동행프로젝트|글로벌-업|한글", "interview research"],
+  ["코딩|바이브|Vibe|에이전트|루틴|생성 AI|AI를 이용한|앱 제작|SW중심대학 우수작품|캡스톤", "make proto"],
+  ["3D|D-School|Dream", "make design"],
+  ["통계|수학|기업 분석|리서치", "data research"],
+  ["해커톤|경진대회", "proto pitch"],
+  ["창업|예비창업가|지식재산", "plan lead"],
+  ["아이디어|공모전|공모", "plan pitch"],
+  ["현장실습|일학습|일경험|IPP|K-Move|산학공동연구", "field coordinate"],
+  ["탐방|견학|답사|기행|모빌리티 동행", "research field"],
+  ["독서|저자|살롱", "research coordinate"],
+  ["도서관|정보리터러시", "curate research"],
+  ["학생회|간부|동아리|HSP|리더십|홍보단|참여단", "lead coordinate"],
+  ["봉사|순찰|도우미|H.U.V", "coordinate schedule"],
+  ["모니터링단|평가단", "research document"],
+  ["학습컨설팅|학습법|Step up|점프업|Mover|OcO", "plan schedule"]
+ ],
+ "otherChips": "research",
+ "tracks": [
+  ["지식정보문화|문헌정보|지역도서관", "kic dh"], ["디지털인문정보", "dh"], ["문학문화콘텐츠", "lit"], ["한국어교육|한교인", "korean-edu"],
+  ["영어영문|영미문학문화", "eng-lang eng-culture"], ["영미언어정보", "eng-lang"], ["영미문화콘텐츠", "eng-culture"],
+  ["역사문화큐레이션", "hist-cur"], ["역사콘텐츠", "hist-con"], ["역사전공|역사트랙", "hist-cur hist-con"],
+  ["동양화|회화과", "art-east"], ["서양화|회화과", "art-west"], ["한국무용", "dance-kr"], ["발레", "ballet"], ["무용전공|무용학과", "dance-kr dance-mod ballet"],
+  ["인문예술대학", "eng-culture eng-lang hist-cur hist-con kic dh korean-edu art-east art-west dance-kr dance-mod ballet"],
+  ["기계시스템디자인", "mech-des"], ["AI로봇융합", "robot"], ["전자트랙|전자/", "elec"], ["시스템반도체", "semi"], ["컴퓨터공학부|SAP", "mobile bigdata vr web"],
+  ["산업시스템공학부", "ie ide"], ["한성공학경진대회|이런 수학", "mobile bigdata vr web elec semi mech-des robot ie ide"],
+  ["인테리어", "interior"], ["VMD", "vmd"], ["뷰티", "beauty"], ["영상애니메이션", "anim"], ["게임그래픽", "game-gfx"], ["글로벌패션산업학부", "f-mkt f-des f-cd"],
+  ["ICT디자인학부", "media visual anim ux interior vmd game-gfx"],
+  ["디자인대학", "media visual anim ux interior vmd game-gfx f-mkt f-des f-cd beauty"],
+  ["공공행정", "policy"], ["법&정책", "law"], ["공공기관 직무분석", "policy law"], ["국제무역", "trade"], ["글로벌비즈니스트랙", "gbiz"],
+  ["기업경제분석|경제학과|기업·금융|한국은행", "econ-an"], ["경제금융투자|경제학과|기업·금융|한국은행", "fin"],
+  ["부동산", "estate"], ["스마트도시", "city"], ["기업경영트랙", "biz"], ["회계·재무|재무회계", "acc"], ["비즈니스애널리틱스|BA트랙", "ba"],
+  ["사회과학대학 연합", "policy law trade gbiz econ-an fin estate city biz acc ba"],
+  ["AI응용학과|인공지능 진로탐색", "ai"], ["융합보안", "sec"], ["미래모빌리티", "mobility"], ["IT융합공학부", "mech-des robot"]
+ ]
+}

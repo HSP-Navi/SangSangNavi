@@ -1,0 +1,14 @@
+[
+  {"q": "복학 신청은 어떻게 해?", "docs": ["return", "leave"], "must": ["복학"]},
+  {"q": "졸업유예 신청할 수 있어?", "docs": ["graduation-delay"], "must": ["유예"]},
+  {"q": "성적 이의신청은 언제 해?", "docs": ["grades"], "must": ["성적"]},
+  {"q": "다른 대학에서 들은 학점 인정돼?", "docs": ["credit-exchange", "transfer-curriculum", "term-credits"], "must": ["학점"]},
+  {"q": "한 학기에 최대 몇 학점 신청할 수 있어?", "docs": ["term-credits", "course-registration"], "must": ["18"]},
+  {"q": "트랙 변경은 언제 신청해?", "docs": ["track-course-change", "track-guide", "track-change"], "must": ["변경"]},
+  {"q": "졸업하려면 평점이 몇 점 넘어야 해?", "docs": ["graduation", "early-graduation"], "must": ["2.0"]},
+  {"q": "교양 학점은 최대 몇 학점까지 졸업학점으로 인정돼?", "docs": ["liberal-credits", "graduation"], "must": ["교양"]},
+  {"q": "비교과 포인트 남은 건 다음 학기로 넘어가?", "docs": ["extracurricular-points"], "must": ["이월"]},
+  {"q": "오늘 학식 메뉴 뭐야?", "docs": [], "must": []},
+  {"q": "교수님 연구실 전화번호 알려줘", "docs": [], "must": []},
+  {"q": "주차 요금 얼마야?", "docs": [], "must": []}
+]

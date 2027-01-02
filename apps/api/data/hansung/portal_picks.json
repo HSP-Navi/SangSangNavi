@@ -1,0 +1,41 @@
+{
+ "_note": "portal_programs.json의 34개를 어디에 쓸지 정한 표. 업무 칩은 AI가 프로그램 이름을 보고 쓴 초안이라 팀이 검토해야 한다. 소개 글과 대상은 직접 확인한 것만 적고, 모르면 비워 둔다.",
+ "everyone": [
+  {"id": "14238", "name": "HS-TED 학생강사", "chips": "teach:5 pitch:5", "scale": 0.6, "target": "재학생 (휴학생·졸업유예생 제외)"},
+  {"id": "14239", "name": "테마가 있는 독서아카데미", "chips": "research:10", "scale": 0.3},
+  {"id": "14130", "name": "한성 교내 영어 스피치 대회", "chips": "pitch:7 content:3", "scale": 0.6},
+  {"id": "14100", "name": "LBT 지식나눔 프로젝트 학생강사", "chips": "teach:8 plan:2", "scale": 1},
+  {"id": "14097", "name": "현직자(졸업생) 직무 토크 콘서트", "chips": "research:10", "scale": 0.3},
+  {"id": "14073", "name": "글로벌 Conversation Partner", "chips": "interview:5 coordinate:5", "scale": 1},
+  {"id": "14067", "name": "독서클럽", "chips": "research:6 coordinate:4", "scale": 0.6},
+  {"id": "14317", "name": "한성고시반", "chips": "research:10", "scale": 0.6},
+  {"id": "14287", "name": "Claude 자격증 과정", "chips": "make:6 research:4", "scale": 1, "target": "재학생 (전체 학년·학과)", "desc": "Claude 업무 활용 과정과 개발 과정으로 나뉘어요. 프롬프트 설계, AI 결과 검증, Claude API와 에이전트를 배우고 자격시험을 준비해요."},
+  {"id": "14290", "name": "AI리터러시와 미래역량", "chips": "make:7 proto:3", "scale": 0.6, "desc": "코딩이 처음이어도 AI와 함께 나만의 웹페이지·앱·게임을 만들어요."},
+  {"id": "14273", "name": "기업탐방 (아모레퍼시픽 직무미션)", "chips": "research:6 plan:4", "scale": 0.3},
+  {"id": "14019", "name": "언론사 활동 (방송국·신문사·영자신문사)", "chips": "content:5 interview:3 document:2", "scale": 1},
+  {"id": "14018", "name": "독자칼럼", "chips": "content:8 research:2", "scale": 0.3},
+  {"id": "14305", "name": "겨울방학 D-School", "chips": "design:8 make:2", "scale": 0.6, "desc": "여섯 가지 주제 중에서 골라요. 그중 하나는 일러스트레이터와 포토샵 기초로 SNS 디자인부터 포스터까지 만들어요."}
+ ],
+ "update": {"14159": "p-hsp", "14153": "hsu-culture-video", "14284": "hsu-geulbang"},
+ "tracks": [
+  {"id": "14268", "tracks": "mobile bigdata vr web", "name": "컴퓨터공학부 AI·SW 해커톤"},
+  {"id": "14303", "tracks": "f-mkt f-des f-cd", "name": "글로벌패션산업학부 전체 워크샵"},
+  {"id": "14241", "tracks": "korean-edu", "name": "한교인의 밤"},
+  {"id": "14133", "tracks": "policy law", "name": "정책아이디어 공모전"},
+  {"id": "14282", "tracks": "dance-kr dance-mod ballet", "name": "무용전공 학술세미나 참관"},
+  {"id": "14270", "tracks": "hist-cur hist-con", "name": "역사 트랙 학술제&사학인의 밤"},
+  {"id": "14283", "tracks": "lit", "name": "문콘인의 밤"},
+  {"id": "14277", "tracks": "ballet", "name": "발레 전공 작품전"}
+ ],
+ "skip": {
+  "14122": "심리 상담이라 업무와 잇지 않는다",
+  "14095": "전공설계 상담이라 업무와 잇지 않는다",
+  "13879": "모두가 듣는 폭력예방교육",
+  "14288": "외국인 유학생 전용",
+  "14014": "외국인 유학생 전용",
+  "14302": "앱에서 뺀 글로벌인재대학 학과 설명회",
+  "14096": "앱에 없는 미래플러스대학 대상",
+  "14215": "앱에 없는 미래플러스대학 주관",
+  "14256": "앱에 없는 미래플러스대학 학과 워크숍"
+ }
+}

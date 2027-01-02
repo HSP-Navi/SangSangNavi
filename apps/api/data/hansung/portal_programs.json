@@ -1,0 +1,619 @@
+{
+ "source": "https://hsportal.hansung.ac.kr/ (첫 화면, 로그인 없이 받음)",
+ "fetched": "2026-12-23",
+ "note": "robots.txt가 첫 화면만 허용해 목록과 상세는 자동으로 모으지 않았다. 소개 글, 대상, 학년, 학과는 없다.",
+ "programs": [
+  {
+   "id": "14238",
+   "name": "2026학년도 HS-TED",
+   "host": "행정부서 교육혁신처",
+   "points": 50,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-11-10",
+    "2026-12-27"
+   ],
+   "run": [
+    "2026-12-30",
+    "2027-01-22"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14238"
+  },
+  {
+   "id": "14239",
+   "name": "2026 테마가 있는 독서아카데미",
+   "host": "학술정보관 학술정보팀",
+   "points": 10,
+   "unit": "개인",
+   "capacity": 180,
+   "apply": [
+    "2026-11-16",
+    "2026-11-24"
+   ],
+   "run": [
+    "2026-11-25",
+    "2026-11-25"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14239"
+  },
+  {
+   "id": "14130",
+   "name": "2026-2 제 19회 한성 교내 영어 스피치 대회",
+   "host": "한성프레스센터",
+   "points": 30,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-09-21",
+    "2026-10-31"
+   ],
+   "run": [
+    "2026-11-10",
+    "2026-11-10"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14130"
+  },
+  {
+   "id": "14122",
+   "name": "2026-2학기 집단상담 프로그램",
+   "host": "행정부서 학생진로취업처",
+   "points": 65,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-10-12",
+    "2026-10-25"
+   ],
+   "run": [
+    "2026-11-04",
+    "2026-11-25"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14122"
+  },
+  {
+   "id": "14100",
+   "name": "2026학년도 2학기 LBT(Learning By Teaching) 지식나눔 프로젝트 : 학생강사",
+   "host": "행정부서 교육혁신처",
+   "points": 70,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-09-16",
+    "2026-10-25"
+   ],
+   "run": [
+    "2026-10-26",
+    "2026-11-30"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14100"
+  },
+  {
+   "id": "14096",
+   "name": "2026-2학기 한성 AX 융합 튜터링(미래플러스대학)",
+   "host": "행정부서 교육혁신처",
+   "points": 30,
+   "unit": "팀",
+   "capacity": null,
+   "apply": [
+    "2026-09-10",
+    "2026-10-18"
+   ],
+   "run": [
+    "2026-10-26",
+    "2026-12-04"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14096"
+  },
+  {
+   "id": "14097",
+   "name": "[대플] 2026년 2학기 현직자(졸업생) 직무 토크 콘서트_글로벌 B2B 마케팅",
+   "host": "행정부서 학생진로취업처",
+   "points": 5,
+   "unit": "개인",
+   "capacity": 50,
+   "apply": [
+    "2026-09-16",
+    "2026-10-14"
+   ],
+   "run": [
+    "2026-10-14",
+    "2026-10-14"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14097"
+  },
+  {
+   "id": "14153",
+   "name": "제 12회 Global Culture Competition",
+   "host": "상상력 교양대학",
+   "points": 20,
+   "unit": "팀",
+   "capacity": null,
+   "apply": [
+    "2026-10-06",
+    "2026-12-07"
+   ],
+   "run": [
+    "2026-10-06",
+    "2026-12-18"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14153"
+  },
+  {
+   "id": "14159",
+   "name": "[인재인증] 2026학년도 2학기 HSP(High Success Project)",
+   "host": "행정부서 교육혁신처",
+   "points": 100,
+   "unit": "팀",
+   "capacity": null,
+   "apply": [
+    "2026-10-06",
+    "2026-11-20"
+   ],
+   "run": [
+    "2026-10-06",
+    "2026-12-31"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14159"
+  },
+  {
+   "id": "14073",
+   "name": "2026-2학기 글로벌 Conversation Partner 프로그램",
+   "host": "행정부서 글로컬협력처",
+   "points": 75,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-09-08",
+    "2026-09-13"
+   ],
+   "run": [
+    "2026-09-28",
+    "2026-12-11"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14073"
+  },
+  {
+   "id": "14067",
+   "name": "[인재인증] 2026-2 독서클럽",
+   "host": "학술정보관 학술정보팀",
+   "points": 50,
+   "unit": "팀",
+   "capacity": null,
+   "apply": [
+    "2026-09-14",
+    "2026-09-19"
+   ],
+   "run": [
+    "2026-09-28",
+    "2026-12-07"
+   ],
+   "certified": true,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14067"
+  },
+  {
+   "id": "14317",
+   "name": "2026-2학기 고시반",
+   "host": "행정부서 학생진로취업처",
+   "points": null,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-09-01",
+    "2026-12-27"
+   ],
+   "run": [
+    "2026-09-01",
+    "2026-12-27"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14317"
+  },
+  {
+   "id": "14287",
+   "name": "2026학년도 Claude 자격증 과정",
+   "host": "대학본부 부총장실",
+   "points": 80,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-21",
+    "2026-12-27"
+   ],
+   "run": [
+    "2027-01-09",
+    "2027-01-30"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14287"
+  },
+  {
+   "id": "14290",
+   "name": "2026-겨울 AI리터러시와 미래역량 2차",
+   "host": "상상력 교양대학",
+   "points": 45,
+   "unit": "개인",
+   "capacity": 40,
+   "apply": [
+    "2026-12-02",
+    "2026-12-28"
+   ],
+   "run": [
+    "2026-12-29",
+    "2026-12-31"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14290"
+  },
+  {
+   "id": "14273",
+   "name": "[대플]2026년 기업탐방 [아모레퍼시픽X직무미션]",
+   "host": "행정부서 학생진로취업처",
+   "points": 10,
+   "unit": "개인",
+   "capacity": 20,
+   "apply": [
+    "2026-12-15",
+    "2026-12-28"
+   ],
+   "run": [
+    "2027-01-04",
+    "2027-01-05"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14273"
+  },
+  {
+   "id": "14019",
+   "name": "2026-2학기 언론사 활동(방송국,신문사,영자신문사)",
+   "host": "한성프레스센터",
+   "points": 100,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-08-31",
+    "2026-12-31"
+   ],
+   "run": [
+    "2026-08-31",
+    "2026-12-31"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14019"
+  },
+  {
+   "id": "14018",
+   "name": "2026-2학기 독자칼럼",
+   "host": "한성프레스센터",
+   "points": 10,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-08-31",
+    "2026-12-31"
+   ],
+   "run": [
+    "2026-08-31",
+    "2026-12-31"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14018"
+  },
+  {
+   "id": "14305",
+   "name": "2026학년도 겨울방학 D-School",
+   "host": "콘텐츠디자인칼리지",
+   "points": 30,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-01",
+    "2026-12-31"
+   ],
+   "run": [
+    "2027-01-05",
+    "2027-01-26"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14305"
+  },
+  {
+   "id": "14095",
+   "name": "2026학년도 2학기 전공설계지도(AA) 상담",
+   "host": "행정부서 교육혁신처",
+   "points": 5,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-09-01",
+    "2026-12-31"
+   ],
+   "run": [
+    "2026-09-01",
+    "2026-12-31"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14095"
+  },
+  {
+   "id": "14288",
+   "name": "2026-2 외국인 유학생 한국법령 이해교육",
+   "host": "행정부서 글로컬협력처",
+   "points": 10,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-01",
+    "2026-12-31"
+   ],
+   "run": [
+    "2026-12-01",
+    "2026-12-31"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14288"
+  },
+  {
+   "id": "13879",
+   "name": "2026년 학부생 온라인 폭력예방교육",
+   "host": "대학본부 총장실",
+   "points": 5,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-05-18",
+    "2026-12-31"
+   ],
+   "run": [
+    "2026-05-18",
+    "2026-12-31"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/13879"
+  },
+  {
+   "id": "14284",
+   "name": "2026학년도 겨울방학 글방",
+   "host": "상상력 교양대학",
+   "points": 30,
+   "unit": "개인",
+   "capacity": 30,
+   "apply": [
+    "2026-12-01",
+    "2026-12-31"
+   ],
+   "run": [
+    "2027-01-12",
+    "2027-01-13"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14284"
+  },
+  {
+   "id": "14268",
+   "name": "2027 한성대학교 컴퓨터공학부 AI·SW 해커톤",
+   "host": "IT공과대학 컴퓨터공학부",
+   "points": 50,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-01",
+    "2027-01-15"
+   ],
+   "run": [
+    "2027-01-18",
+    "2027-01-21"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14268"
+  },
+  {
+   "id": "14014",
+   "name": "2026-2 외국인 유학생 상담",
+   "host": "글로벌인재대학",
+   "points": 10,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-08-31",
+    "2027-01-31"
+   ],
+   "run": [
+    "2026-08-31",
+    "2027-01-31"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14014"
+  },
+  {
+   "id": "14303",
+   "name": "2026 글로벌패션산업학부 전체 워크샵",
+   "host": "디자인대학 글로벌패션산업학부",
+   "points": 10,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-07",
+    "2026-12-08"
+   ],
+   "run": [
+    "2026-12-18",
+    "2026-12-18"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14303"
+  },
+  {
+   "id": "14241",
+   "name": "2026년도 2학기 한교인의 밤",
+   "host": "크리에이티브인문예술대학 크리에이티브인문학부",
+   "points": 10,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-08",
+    "2026-12-16"
+   ],
+   "run": [
+    "2026-12-17",
+    "2026-12-17"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14241"
+  },
+  {
+   "id": "14302",
+   "name": "2026-2 한국언어문화교육학과 전공교육과정 설명회",
+   "host": "글로벌인재대학",
+   "points": 10,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-14",
+    "2026-12-14"
+   ],
+   "run": [
+    "2026-12-14",
+    "2026-12-14"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14302"
+  },
+  {
+   "id": "14215",
+   "name": "2026-2학기 AI와 법제도 특강 시리즈",
+   "host": "미래플러스대학",
+   "points": 10,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-11-04",
+    "2026-12-11"
+   ],
+   "run": [
+    "2026-12-12",
+    "2026-12-12"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14215"
+  },
+  {
+   "id": "14133",
+   "name": "공공행정,법&정책트랙 정책아이디어 공모전",
+   "host": "미래융합사회과학대학 사회과학부",
+   "points": 30,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-10-19",
+    "2026-12-01"
+   ],
+   "run": [
+    "2026-12-11",
+    "2026-12-11"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14133"
+  },
+  {
+   "id": "14282",
+   "name": "2026-2 예술학부 무용전공 학술세미나 참관",
+   "host": "크리에이티브인문예술대학 예술학부",
+   "points": 20,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-12-01",
+    "2026-12-04"
+   ],
+   "run": [
+    "2026-12-06",
+    "2026-12-06"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14282"
+  },
+  {
+   "id": "14270",
+   "name": "2026 역사 트랙 학술제&사학인의 밤",
+   "host": "크리에이티브인문예술대학 크리에이티브인문학부",
+   "points": 30,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-11-28",
+    "2026-12-04"
+   ],
+   "run": [
+    "2026-12-04",
+    "2026-12-04"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14270"
+  },
+  {
+   "id": "14283",
+   "name": "2026학년도 문학문화콘텐츠학과 및 트랙 '문콘인의 밤'",
+   "host": "창의융합대학 문학문화콘텐츠학과",
+   "points": 15,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-11-26",
+    "2026-11-27"
+   ],
+   "run": [
+    "2026-12-03",
+    "2026-12-03"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14283"
+  },
+  {
+   "id": "14277",
+   "name": "2026-2 예술학부 발레 전공관련 작품전 (나의 어린왕자 이야기)",
+   "host": "크리에이티브인문예술대학 예술학부",
+   "points": 40,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-11-30",
+    "2026-12-02"
+   ],
+   "run": [
+    "2026-12-03",
+    "2026-12-03"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14277"
+  },
+  {
+   "id": "14256",
+   "name": "2026학년도 2학기 스마트제조혁신컨설팅학과 재학생 워크숍",
+   "host": "미래플러스대학",
+   "points": 20,
+   "unit": "개인",
+   "capacity": null,
+   "apply": [
+    "2026-11-27",
+    "2026-11-28"
+   ],
+   "run": [
+    "2026-11-27",
+    "2026-11-28"
+   ],
+   "certified": false,
+   "url": "https://hsportal.hansung.ac.kr/ko/program/all/view/14256"
+  }
+ ]
+}

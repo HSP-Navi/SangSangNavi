@@ -1,0 +1,651 @@
+{
+ "_note": "홈페이지에 표가 아니라 그림이나 글로만 있어서 사람이 옮겨 적은 자료. 2026-12-23 한성대 홈페이지 기준",
+ "imageTracks": {
+  "estate": {
+   "note": "과목·학기는 로드맵 그림, 전공필수 7과목은 트랙소개 페이지(SclScn/5313)에서 옮겼어요",
+   "courses": [
+    [
+     "부동산학의 이해",
+     "전공기초",
+     "1-1 1-2"
+    ],
+    [
+     "부동산경제론",
+     "전공필수",
+     "2-1"
+    ],
+    [
+     "부동산회계론",
+     "전공선택",
+     "2-1"
+    ],
+    [
+     "부동산사법",
+     "전공필수",
+     "2-1"
+    ],
+    [
+     "부동산과 컴퓨터",
+     "전공필수",
+     "2-2"
+    ],
+    [
+     "부동산공법론",
+     "전공필수",
+     "2-2"
+    ],
+    [
+     "부동산시장분석론",
+     "전공필수",
+     "3-1"
+    ],
+    [
+     "지적학 및 지적측량",
+     "전공선택",
+     "3-1"
+    ],
+    [
+     "부동산조세론",
+     "전공선택",
+     "3-1"
+    ],
+    [
+     "부동산투자금융론",
+     "전공필수",
+     "3-2"
+    ],
+    [
+     "감정평가론",
+     "전공선택",
+     "3-2"
+    ],
+    [
+     "부동산권리분석 및 경매",
+     "전공선택",
+     "3-2"
+    ],
+    [
+     "부동산시설관리론",
+     "전공선택",
+     "4-1"
+    ],
+    [
+     "부동산개발캡스톤디자인",
+     "전공필수",
+     "4-2"
+    ]
+   ]
+  },
+  "interior": {
+   "note": "과목·학기는 로드맵 그림, 전공필수 7과목은 트랙소개 페이지(Design/5159)에서 옮겼어요",
+   "courses": [
+    [
+     "인테리어디자인과 코디네이션",
+     "전공기초",
+     "1-1 1-2"
+    ],
+    [
+     "기초공간디자인",
+     "전공필수",
+     "1-2 2-1"
+    ],
+    [
+     "드로잉과 CAD",
+     "전공선택",
+     "2-1"
+    ],
+    [
+     "홈 인테리어디자인",
+     "전공필수",
+     "2-2"
+    ],
+    [
+     "3D MAX",
+     "전공선택",
+     "2-2"
+    ],
+    [
+     "실내디자인 종합설계",
+     "전공필수",
+     "3-1"
+    ],
+    [
+     "한국전통디자인",
+     "전공선택",
+     "3-1"
+    ],
+    [
+     "레스토랑디자인",
+     "전공필수",
+     "3-2"
+    ],
+    [
+     "실내디자인 스튜디오",
+     "전공필수",
+     "4-1"
+    ],
+    [
+     "취업과 포트폴리오",
+     "전공필수",
+     "4-1"
+    ],
+    [
+     "실내디자인과 창업",
+     "전공필수",
+     "4-2"
+    ]
+   ]
+  },
+  "mech-des": {
+   "note": "로드맵 그림에서 옮겨 적었어요. 재료역학·열역학·유체역학·CAD기초·CAD응용은 5과목 중 4과목만 들으면 돼요 (Engineering/4929)",
+   "courses": [
+    [
+     "창의적기계설계",
+     "전공기초",
+     "1-1 1-2"
+    ],
+    [
+     "재료역학",
+     "전공필수",
+     "2-1"
+    ],
+    [
+     "공업수학",
+     "전공선택",
+     "2-1"
+    ],
+    [
+     "열역학",
+     "전공필수",
+     "2-2"
+    ],
+    [
+     "CAD기초",
+     "전공필수",
+     "2-2"
+    ],
+    [
+     "유체역학",
+     "전공필수",
+     "3-1"
+    ],
+    [
+     "기계설계",
+     "전공선택",
+     "3-1"
+    ],
+    [
+     "CAD응용",
+     "전공필수",
+     "3-1"
+    ],
+    [
+     "기계제작법",
+     "전공선택",
+     "3-2"
+    ],
+    [
+     "응용기계설계",
+     "전공선택",
+     "3-2"
+    ],
+    [
+     "CAE설계해석",
+     "전공선택",
+     "3-2"
+    ],
+    [
+     "기계실험및측정",
+     "전공선택",
+     "4-1"
+    ],
+    [
+     "기계시스템디자인캡스톤디자인",
+     "전공필수",
+     "4-1"
+    ],
+    [
+     "기계재료학",
+     "전공선택",
+     "4-2"
+    ],
+    [
+     "엔지니어링디자인",
+     "전공선택",
+     "4-2"
+    ]
+   ]
+  },
+  "robot": {
+   "note": "로드맵 그림에서 옮겨 적었어요. 동역학·프로그래밍기초·AI로봇 프로그래밍응용·계측제어·로봇메카트로닉스는 5과목 중 4과목만 들으면 돼요 (Engineering/4936)",
+   "courses": [
+    [
+     "로봇공학기초",
+     "전공기초",
+     "1-1 1-2"
+    ],
+    [
+     "동역학",
+     "전공필수",
+     "2-1"
+    ],
+    [
+     "프로그래밍기초",
+     "전공필수",
+     "2-1"
+    ],
+    [
+     "로봇선형대수",
+     "전공선택",
+     "2-2"
+    ],
+    [
+     "AI로봇 프로그래밍응용",
+     "전공필수",
+     "2-2"
+    ],
+    [
+     "기구학",
+     "전공선택",
+     "3-1"
+    ],
+    [
+     "자동제어",
+     "전공선택",
+     "3-1"
+    ],
+    [
+     "계측제어",
+     "전공필수",
+     "3-1"
+    ],
+    [
+     "진동학",
+     "전공선택",
+     "3-2"
+    ],
+    [
+     "AI수치해석응용",
+     "전공선택",
+     "3-2"
+    ],
+    [
+     "로봇메카트로닉스",
+     "전공필수",
+     "3-2"
+    ],
+    [
+     "AI로봇비전시스템",
+     "전공선택",
+     "4-1"
+    ],
+    [
+     "AI로봇융합캡스톤디자인",
+     "전공필수",
+     "4-1"
+    ],
+    [
+     "재난 및 안전과 로봇",
+     "전공선택",
+     "4-2"
+    ],
+    [
+     "AI로봇응용실습",
+     "전공선택",
+     "4-2"
+    ]
+   ]
+  }
+ },
+ "certification": {
+  "kic": [
+   "졸업시험 3과목 70점 이상 (자격증·공인 점수로 대체 가능)"
+  ],
+  "dh": [
+   "졸업시험 3과목 70점 이상 (자격증·공인 점수로 대체 가능)",
+   "졸업시험 2과목은 웹 콘텐츠 출판으로 대체 가능"
+  ],
+  "hist-cur": [
+   "논문 또는 콘텐츠(작품·기획안 A4 10매 이상, 영상 5분 이상) 중 하나",
+   "지도교수 면담 3회 이상"
+  ],
+  "hist-con": [
+   "논문 또는 콘텐츠(작품·기획안 A4 10매 이상, 영상 5분 이상) 중 하나",
+   "지도교수 면담 3회 이상",
+   "학술답사 2회 이상 (22학번부터)"
+  ],
+  "dance-kr": [
+   "창작발표회 2회",
+   "졸업작품"
+  ],
+  "dance-mod": [
+   "창작발표회 2회",
+   "졸업작품"
+  ],
+  "ballet": [
+   "창작발표회 2회",
+   "졸업작품"
+  ],
+  "f-mkt": [
+   "토익 600점 수준 외국어 성적 또는 패션 관련 자격증",
+   "개인 포트폴리오"
+  ],
+  "f-des": [
+   "토익 600점 수준 외국어 성적 또는 패션 관련 자격증",
+   "개인 포트폴리오"
+  ],
+  "f-cd": [
+   "토익 600점 수준 외국어 성적 또는 패션 관련 자격증",
+   "개인 포트폴리오"
+  ],
+  "lit": [
+   "졸업 역량점수 25점 이상 (2트랙으로 고른 학생은 20점)",
+   "포트폴리오 제출 (필수 점수)"
+  ],
+  "mech-des": [
+   "전공 13과목(39학점) 이상, 전공필수 5과목 중 4과목 이상",
+   "캡스톤디자인 졸업논문"
+  ],
+  "robot": [
+   "전공 13과목(39학점) 이상, 전공필수 5과목 중 4과목 이상",
+   "캡스톤디자인 졸업논문"
+  ],
+  "ie": [
+   "인정 자격증, 전국 규모 공모전 입상, 학술대회 발표·논문 게재, 졸업 논문(작품) 중 하나"
+  ],
+  "ide": [
+   "인정 자격증, 전국 규모 공모전 입상, 학술대회 발표·논문 게재, 졸업 논문(작품) 중 하나"
+  ],
+  "ai": [
+   "토익 700점, 단독 1저자 논문, 공모전 참여 중 하나",
+   "인공지능 캡스톤디자인 이수",
+   "기업연계형 프로젝트 (25학번부터)"
+  ],
+  "sec": [
+   "보안 엔지니어링: 학술대회·학술지·공모전 입상·캡스톤·정보처리기사 중 하나",
+   "암호·인증: 학술대회·학술지·공모전 입상·캡스톤 중 하나",
+   "산학협력 프로젝트 (25학번부터)"
+  ],
+  "mobility": [
+   "종합설계프로젝트 I, II 이수"
+  ],
+  "elec": [
+   "전자종합설계프로젝트 수강과 작품 출품 (외부 경진대회 수상 시 예외)"
+  ],
+  "semi": [
+   "시스템반도체캡스톤디자인 또는 SoC캡스톤디자인 수강 (전국 규모 경진대회 수상으로 대체 가능)"
+  ]
+ },
+ "programs": [
+  [
+   "hsu-writing-contest",
+   "한성인 글쓰기 대회",
+   "사고와표현과정",
+   [
+    1
+   ],
+   0.6,
+   "content:6 document:4",
+   "대회장에서 받은 주제로 100분 동안 글을 쓰고 심사를 받아요."
+  ],
+  [
+   "hsu-ppt-contest",
+   "한성인 프레젠테이션 대회",
+   "사고와표현과정",
+   [
+    2
+   ],
+   0.6,
+   "pitch:6 plan:4",
+   "지정 주제 셋 중 하나를 골라 발표를 준비하고, 예선을 거쳐 본심에 나가요."
+  ],
+  [
+   "hsu-geulbang",
+   "심화 글쓰기 프로그램 '글방'",
+   "사고와표현과정",
+   [
+    1,
+    2
+   ],
+   0.6,
+   "content:5 document:5",
+   "적은 인원이 모여 상담을 받으며 내 글을 고쳐요. 학기 중과 방학에 열려요."
+  ],
+  [
+   "hsu-writing-consult",
+   "내·외국인 표현능력 상담",
+   "사고와표현과정",
+   [
+    1,
+    2
+   ],
+   0.3,
+   "document:6 content:4",
+   "리포트와 발표 자료를 1:1로 상담받아요."
+  ],
+  [
+   "hsu-toeic",
+   "한성토익강좌",
+   "교양영어과정",
+   [
+    1,
+    2
+   ],
+   0.3,
+   "research:10",
+   "학기 중 5주 동안 주 1회 2시간씩 토익을 준비해요."
+  ],
+  [
+   "hsu-english-camp",
+   "한성영어캠프",
+   "교양영어과정",
+   [
+    1,
+    2
+   ],
+   0.6,
+   "research:5 interview:5",
+   "방학 10일 동안 토익, 영어회화, 토익 스피킹, 오픽 중 하나를 20시간 배워요."
+  ],
+  [
+   "hsu-culture-video",
+   "Global Culture Competition",
+   "교양영어과정",
+   [
+    1,
+    2
+   ],
+   0.6,
+   "content:6 pitch:4",
+   "한국 문화를 소개하는 짧은 영상을 영어로 만들어요."
+  ],
+  [
+   "hsu-group-speak",
+   "Group Speak",
+   "교양영어과정",
+   [
+    1,
+    2
+   ],
+   0.3,
+   "interview:6 pitch:4",
+   "외국인 교수와 여러 주제로 영어 회화를 연습해요."
+  ],
+  [
+   "hsu-virtual-exchange",
+   "Virtual Exchange",
+   "교양영어과정",
+   [
+    1,
+    2
+   ],
+   0.6,
+   "interview:5 coordinate:5",
+   "온라인 토론과 발표 프로젝트로 다른 나라 사람들과 교류해요."
+  ],
+  [
+   "hsu-3d",
+   "창의적 디지털 3D 콘텐츠 제작",
+   "기초교양학부",
+   [
+    1,
+    2
+   ],
+   0.6,
+   "make:5 design:5",
+   "코스페이시스로 나만의 3D 작품을 만들어요."
+  ],
+  [
+   "hsu-genai",
+   "생성 AI, 일상 활용법",
+   "기초교양학부",
+   [
+    1,
+    2
+   ],
+   0.3,
+   "make:5 research:5",
+   "생성형 AI의 원리를 배우고 과제와 개인 프로젝트에 직접 써 봐요."
+  ],
+  [
+   "hsu-deeplearning",
+   "AI를 이용한 실생활 사례",
+   "기초교양학부",
+   [
+    1,
+    2
+   ],
+   0.3,
+   "data:5 experiment:5",
+   "실제로 쓰이는 딥러닝 사례를 분석하고 내 아이디어를 결과물로 만들어요."
+  ],
+  [
+   "hsu-film",
+   "한성대 영상제",
+   "소양핵심교양학부",
+   [
+    1,
+    2
+   ],
+   0.6,
+   "content:6 story:4",
+   "직접 만든 영상 작품을 공모해 시상해요."
+  ]
+ ],
+ "jobTracks": {
+  "archivist": "dh hist-cur",
+  "curator": "hist-cur art-west art-east interior",
+  "oralhist": "hist-con hist-cur",
+  "editor": "eng-culture hist-con dh",
+  "uxr": "media",
+  "uid": "media visual",
+  "analyst": "dh ba ide econ-an ie",
+  "webdev": "mobile",
+  "planner": "media mobile startup ai",
+  "marketer": "gbiz f-mkt ba eng-culture",
+  "eduplanner": "korean-edu",
+  "policyres": "law city econ-an",
+  "spacedes": "interior",
+  "statres": "econ-an ba",
+  "mktres": "ba gbiz",
+  "datasci": "ai ide ba",
+  "journal": "eng-culture",
+  "biana": "ba acc ie econ-an",
+  "qa": "ie",
+  "embedded": "mobile elec semi mobility robot",
+  "productdes": "mech-des",
+  "gamedev": "vr mobile",
+  "appdev": "mobile",
+  "maker": "robot mech-des",
+  "stagetech": "dance-kr dance-mod ballet",
+  "devops": "sec",
+  "protodes": "mech-des media",
+  "librarian": "dh",
+  "museumreg": "hist-cur",
+  "docspec": "dh",
+  "dbmgr": "dh",
+  "scheduler": "ie",
+  "accountant": "acc",
+  "pubadmin": "law",
+  "copyeditor": "hist-con",
+  "culplanner": "eng-culture hist-con hist-cur dance-mod",
+  "visdes": "visual media",
+  "videoeditor": "anim media",
+  "webtoon": "anim game-gfx art-east",
+  "ixdes": "media",
+  "cscx": "ba",
+  "docent": "hist-cur art-west",
+  "perfprod": "dance-kr dance-mod ballet",
+  "pm": "ie startup",
+  "founder": "startup",
+  "brandmgr": "f-mkt visual beauty",
+  "policyplan": "law city",
+  "festdir": "hist-con",
+  "backend": "ai mobile",
+  "frontend": "vr",
+  "security": "sec",
+  "robotics": "robot mobility mech-des",
+  "architect": "city interior",
+  "carmech": "mobility",
+  "aires": "ai",
+  "envres": "city",
+  "econ": "econ-an fin",
+  "patent": "law",
+  "sportsdata": "ba",
+  "illust": "art-east art-west visual game-gfx",
+  "scenario": "eng-culture hist-con",
+  "motion": "anim media",
+  "fashion": "f-des f-cd",
+  "branddes": "visual",
+  "photog": "visual",
+  "animator": "anim game-gfx",
+  "corptrain": "eng-lang",
+  "interpreter": "eng-lang eng-culture",
+  "adplanner": "visual gbiz",
+  "mdplanner": "f-mkt beauty gbiz trade",
+  "prmgr": "f-cd",
+  "consultant": "ba ie estate",
+  "diplomat": "law trade",
+  "broadpd": "hist-con anim",
+  "startupceo": "startup",
+  "gameplanner": "vr game-gfx",
+  "taxacc": "acc",
+  "cpa": "acc fin",
+  "secretary": "eng-lang",
+  "dba": "ide dh",
+  "proofreader": "korean-edu",
+  "logistics": "trade ie"
+ },
+ "trackPrograms": [
+  [
+   "mobile bigdata vr web",
+   "프로그래밍 튜터링",
+   "겨울방학에 프로그래밍 과목을 튜터링해요.",
+   "시간에 따라 팀장 20~30pt, 팀원 15~20pt"
+  ],
+  [
+   "mobile bigdata vr web",
+   "학부전공 튜터링",
+   "전공·실습 과목을 학생끼리 가르치고 배워요.",
+   "시간에 따라 30~50pt"
+  ],
+  [
+   "mobile bigdata vr web",
+   "학술대회",
+   "학부 전공 세미나와 학습 방법 토론을 해요.",
+   "10pt"
+  ],
+  [
+   "mobile bigdata vr web",
+   "1인 1프로젝트",
+   "개인이나 팀이 전공 지식으로 프로젝트를 해요.",
+   "30pt"
+  ],
+  [
+   "mobile bigdata vr web",
+   "캡스톤디자인 참관",
+   "캡스톤디자인을 미리 보고 졸업 프로젝트를 준비해요.",
+   "10pt"
+  ]
+ ]
+}

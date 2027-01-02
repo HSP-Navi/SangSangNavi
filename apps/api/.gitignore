@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+# 빌드한 화면. sh scripts/build_web.sh로 만든다
+/web/
+/web.*/
+# 학생 기록이 든 백업은 올리지 않는다
+/backup/*
+!/backup/.gitkeep
+/share/*
+!/share/.gitkeep
+*.dump

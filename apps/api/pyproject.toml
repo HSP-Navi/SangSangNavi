@@ -1,0 +1,30 @@
+[project]
+name = "sangsang-navi-backend"
+version = "0.1.0"
+description = "상상나비게이션 백엔드 (DB, API, 엑셀 업로드, 학사 규정 RAG, AI 게이트웨이)"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "sqlalchemy>=2.0",
+  "psycopg[binary]>=3.2",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "python-multipart>=0.0.12",
+  "openpyxl>=3.1",
+  "anthropic",
+  "alembic>=1.20.1",
+  "openai>=3.77.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "httpx>=0.27", "beautifulsoup4>=4.12", "pypdf>=5"]
+scrape = ["pdfplumber>=0.11", "pymupdf>=1.24"]  # 학교가 PDF로 낸 시간표와 비교과 가이드북을 읽을 때만
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.uv]
+package = false

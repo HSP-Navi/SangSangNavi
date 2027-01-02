@@ -1,0 +1,20 @@
+[
+  {"q": "졸업하려면 비교과 포인트를 몇 점 모아야 해?", "docs": ["extracurricular-points", "graduation"], "must": ["800"]},
+  {"q": "일반편입생은 비교과 포인트가 얼마나 필요해?", "docs": ["transfer-curriculum", "graduation"], "must": ["400"]},
+  {"q": "학사편입생 졸업학점은 몇 학점이야?", "docs": ["transfer-curriculum", "graduation"], "must": ["65학점"]},
+  {"q": "2트랙을 바꾸면 이미 들은 과목 이수구분도 바꿀 수 있어?", "docs": ["track-course-change"], "must": ["상호"]},
+  {"q": "한 학기에 비교과 포인트를 최대 몇 점까지 받을 수 있어?", "docs": ["extracurricular-points"], "must": ["200포인트"]},
+  {"q": "지난 학기에 덜 들은 학점을 다음 학기로 이월할 수 있어?", "docs": ["term-credits"], "must": ["3학점"]},
+  {"q": "교양필수 과목은 뭐뭐 들어야 해?", "docs": ["liberal-credits"], "must": ["교양필수"]},
+  {"q": "조기졸업 조건이 뭐야?", "docs": ["early-graduation", "graduation"], "must": ["4.0"]},
+  {"q": "상상력인재학부는 어떤 트랙을 고를 수 있어?", "docs": ["track-guide"], "must": ["모든 트랙"]},
+  {"q": "IT공과대학 트랙 졸업 인증은 자격증 말고 뭐로 채울 수 있어?", "docs": ["engineering-track-certification"], "must": ["공모전"]},
+  {"q": "휴학은 최대 몇 학기까지 할 수 있어?", "docs": ["leave"], "must": ["학기"]},
+  {"q": "C+ 받은 과목 재수강하면 성적은 최고 얼마까지 받아?", "docs": ["course-registration"], "must": ["A로 제한"]},
+  {"q": "전공필수는 트랙마다 몇 학점 들어야 해?", "docs": ["major-credits", "transfer-curriculum"], "must": ["15"]},
+  {"q": "모듈형 교육과정에서 모듈을 꼭 다 들어야 해?", "docs": ["module-guide"], "must": ["모듈"]},
+  {"q": "계절학기에는 몇 학점까지 들을 수 있어?", "docs": ["seasonal-term"], "must": ["학점"]},
+  {"q": "기숙사 통금 시간이 몇 시야?", "docs": [], "must": []},
+  {"q": "학교 앞 맛집 추천해 줘", "docs": [], "must": []},
+  {"q": "도서관 책 연체료는 얼마야?", "docs": [], "must": []}
+]

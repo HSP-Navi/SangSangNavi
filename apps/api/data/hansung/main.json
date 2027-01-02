@@ -1,0 +1,68 @@
+{
+ "_설명": "새 화면(docs/handoff-main)에 맞추며 사람이 정한 값. 화면의 상수는 docs/handoff-main/data.json에서 읽는다",
+ "chipCodes": {"m1": "make", "m2": "proto", "m3": "field", "d1": "research", "d2": "data", "d3": "experiment", "s1": "design", "s2": "content", "s3": "story", "w1": "interview", "w2": "teach", "w3": "coordinate", "l1": "plan", "l2": "pitch", "l3": "lead", "o1": "curate", "o2": "schedule", "o3": "document"},
+ "colorCodes": {"make": "green", "dig": "blue", "show": "purple", "with": "rose", "lead": "orange", "sort": "yellow"},
+ "jobs": {
+  "기록물관리사": "archivist", "사서": "librarian", "전시기획자": "curator", "데이터 분석가": "analyst", "UX 리서처": "uxr",
+  "콘텐츠 기획자": "culplanner", "일러스트레이터": "", "인사담당자": "hr", "서비스 기획자": "planner", "웹 개발자": "webdev",
+  "임베디드 개발자": "embedded", "데이터 사이언티스트": "datasci"
+ },
+ "newJobs": {
+  "디지털 큐레이터": ["digicurator", "yellow", "디지털 자료를 골라 전시와 콘텐츠로 엮어요."],
+  "학예연구사": ["museumcurator", "blue", "유물과 작품을 연구하고 전시로 보여 줘요."],
+  "경제연구원": ["econres", "blue", "경제 흐름을 조사하고 분석해요."],
+  "방송작가": ["tvwriter", "purple", "방송 프로그램의 대본을 써요."],
+  "한국어강사": ["koreanteacher", "rose", "외국인에게 한국어를 가르쳐요."],
+  "정보서비스 기획자": ["infoplanner", "orange", "사람들이 자료를 쉽게 찾도록 서비스를 기획해요."],
+  "데이터베이스 개발자": ["dbdev", "green", "자료를 담고 꺼내는 저장소를 만들어요."],
+  "인공지능 개발자": ["aidev", "green", "스스로 배우는 프로그램을 만들어요."]
+ },
+ "newCertificates": {"lib": "librarian2", "emb": "embeddedcert", "ux": "serviceux", "kor": "koreancert"},
+ "certificates": {"rec": "records", "cur": "curatorCert", "soc": "survey", "ads": "adsp", "sql": "sqld", "big": "bigdata", "eng": "infoproc", "com": "excel", "gtq": "gtq", "job": "counsel"},
+ "leaveItems": {"어학연수": "o-abroad", "개인 프로젝트": "o-project", "여행하고 기록하기": "o-travel"},
+ "leaveKnown": ["o-intern", "o-work"],
+ "systemChips": {"교환학생": "s-exchange", "현장실습 학기": "s-intern-sem", "내가그린학기": "s-mysem", "마이크로디그리": "s-micro"},
+ "boards": [
+  {"id": "new", "name": "신입생"}, {"id": "move", "name": "편입생"}, {"id": "track", "name": "내 트랙"}, {"id": "class", "name": "내 수업"}
+ ],
+ "student": {
+  "id": "jiwoo", "persona": "김지우", "tagline": "새 화면의 예시 학생이에요", "nickname": "지도보는나비",
+  "profile": {"name": "김지우", "entryYear": 2025, "admission": "신입", "unit": "일반 모집단위", "college": "인문·문화 계열", "dayNight": "주간", "track1": "kic", "track2": "bigdata", "currentTerm": 4, "gpa": 3.6},
+  "done": [
+   [1, "GEN0925", "A0", "content"], [1, "REQ0311", "B+", ""], [1, "GEN0926", "B+", ""], [1, "GEN0686", "A0", ""], [1, "GEN0958", "B0", ""], [1, "CTH0021", "A+", "curate"],
+   [2, "GEN0924", "A0", "coordinate"], [2, "REQ0421", "B+", ""], [2, "GEN0864", "B+", ""], [2, "GEN0844", "A0", ""], [2, "GEN0912", "A0", ""], [2, "CTE0001", "B0", "make"],
+   [3, "P017018", "A0", "research"], [3, "P010075", "A+", "curate document"], [3, "P010164", "A0", "interview curate"], [3, "V020002", "B0", ""], [3, "V020001", "B+", "make"], [3, "GEN0726", "A0", "data"]
+  ],
+  "acts": [
+   [1, "o-volunteer", "박물관 자원봉사", "teach curate", 0, true], [2, "hsp-14067", "", "research", 50, false], [3, "g-11f120b2", "", "curate document", 5, false], [3, "o-contest", "문화기획 공모전", "story", 0, true]
+  ],
+  "doing": ["P010165", "P017021", "P010060", "V022006", "V020010"],
+  "doingActs": ["p-tutor"],
+  "plans": [
+   {"id": "r-main", "name": "기록물관리사로 가는 길", "destination": "archivist", "track1": "kic", "track2": "bigdata", "leaves": [[5, "P017019"], [5, "V022003"], [5, "P010155"], [6, "P017020"], [6, "V022004"], [6, "P010167"]]},
+   {"id": "r-alt1", "name": "전시기획자로 바꾼다면", "destination": "curator", "track1": "kic", "track2": "bigdata", "leaves": [[5, "P017019"], [5, "P010155"], [6, "P017020"], [6, "P010170"], [6, "P010055"]]},
+   {"id": "r-alt2", "name": "데이터 분석가로 바꾼다면", "destination": "analyst", "track1": "bigdata", "track2": "kic", "leaves": [[5, "V022003"], [5, "P017019"], [6, "V022004"], [7, "V022005"], [7, "V022008"], [8, "V022009"]]}
+  ],
+  "portfolio": {
+   "me": {"line": "자료에서 이유를 찾고 보기 쉽게 정리합니다"},
+   "items": {"g-11f120b2": {"one": "학교 옛 사진을 분류하고 설명을 붙임"}, "P010164": {"one": "도서관 이용자 5명을 인터뷰하고 불편한 점을 정리"}},
+   "picks": ["g-11f120b2", "P010164", "P010075"]
+  },
+  "wing": "basic"
+ },
+ "friends": [
+  {"id": "ex-moka", "nickname": "모카", "entryYear": 2025, "admission": "신입", "track1": "kic", "track2": "dh", "scope": "친구만", "goal": "librarian", "doing": ["P010165", "P017021", "P010060", "V020010"], "next": ["P010170"], "code": "NABI-2048", "link": "friend"},
+  {"id": "ex-gureum", "nickname": "구름", "entryYear": 2025, "admission": "신입", "track1": "bigdata", "track2": "web", "scope": "비공개", "goal": "webdev", "doing": ["P017021", "V020010"], "next": [], "code": "NABI-7731", "link": "friend"},
+  {"id": "ex-bori", "nickname": "보리", "entryYear": 2024, "admission": "신입", "track1": "bigdata", "track2": "ba", "scope": "전체", "goal": "analyst", "doing": ["V022006", "P010060"], "next": ["V022003"], "code": "NABI-5310", "link": "asked"},
+  {"id": "ex-sol", "nickname": "솔", "entryYear": 2024, "admission": "편입", "track1": "kic", "track2": "bigdata", "scope": "비공개", "goal": "archivist", "doing": ["P010060", "V020010"], "next": [], "code": "NABI-4462", "link": ""}
+ ],
+ "studentCode": "NABI-1206",
+ "rooms": [
+  {"refId": "P017021", "members": ["ex-moka", "ex-gureum"], "messages": [["ex-moka", "과제 2번 표준목록 찾으셨어요?", "2026-12-28T19:10"], ["ex-gureum", "도서관 누리집에서 찾았어요. 링크 올려 둘게요", "2026-12-28T19:24"], ["ex-moka", "고마워요! 목요일 수업 뒤에 같이 볼까요?", "2026-12-29T10:02"]]},
+  {"refId": "P010060", "members": ["ex-moka", "ex-bori", "ex-sol"], "messages": [["ex-bori", "발표 조 아직 안 정하신 분 있나요?", "2026-12-27T14:00"], ["ex-sol", "저요. 한 자리 남았어요", "2026-12-27T14:12"], ["ex-moka", "다음 주는 휴강이래요", "2026-12-29T09:30"]]},
+  {"refId": "V020010", "members": ["ex-moka", "ex-gureum", "ex-sol"], "messages": [["ex-gureum", "정렬 문제 같이 풀 사람 구해요", "2026-12-28T21:00"], ["ex-sol", "저 할래요. 금요일 저녁 어때요?", "2026-12-29T08:45"]]}
+ ],
+ "posts": {"1학년 2학기에 전공기초 꼭 들어야 하나요?": "12.24", "트랙 고를 때 도움 된 것": "12.22", "편입하고 첫 학기에 뭐부터 들었나요?": "12.23", "공동체 아카이빙 과제 같이 할 사람": "12.26", "알고리즘 공부 순서 어떻게 잡나요?": "12.25"},
+ "postCourse": {"알고리즘 공부 순서 어떻게 잡나요?": "V020010"},
+ "postTracks": {"공동체 아카이빙 과제 같이 할 사람": ["kic", "dh"]}
+}

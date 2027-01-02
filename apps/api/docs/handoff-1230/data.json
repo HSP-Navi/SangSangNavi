@@ -1,0 +1,912 @@
+{
+ "_설명": "2026-12-30에 받은 새 화면(상상나비게이션 (Copy).zip)에서 예전 docs/handoff/mock.json과 달라진 고정 값. build_data.py가 이 값으로 덮어쓴다",
+ "colors": [
+  {
+   "key": "green",
+   "name": "초록",
+   "role": "만드는 색",
+   "short": "만드는",
+   "act": "제작·개발",
+   "field": "제작·개발",
+   "adj": "풀빛",
+   "hue": 150,
+   "oklch": "oklch(0.62 0.15 150)",
+   "icon": "Wrench",
+   "hex": "#2e9e52"
+  },
+  {
+   "key": "blue",
+   "name": "파랑",
+   "role": "파고드는 색",
+   "short": "파고드는",
+   "act": "조사·분석",
+   "field": "조사·분석",
+   "adj": "물빛",
+   "hue": 250,
+   "oklch": "oklch(0.58 0.15 250)",
+   "icon": "Search",
+   "hex": "#1f7dcf"
+  },
+  {
+   "key": "purple",
+   "name": "보라",
+   "role": "표현하는 색",
+   "short": "표현하는",
+   "act": "표현·창작",
+   "field": "표현·창작",
+   "adj": "보랏빛",
+   "hue": 300,
+   "oklch": "oklch(0.56 0.16 300)",
+   "icon": "Brush",
+   "hex": "#8459c3"
+  },
+  {
+   "key": "rose",
+   "name": "장밋빛",
+   "role": "함께하는 색",
+   "short": "함께하는",
+   "act": "협업·교육",
+   "field": "협업·교육",
+   "adj": "장밋빛",
+   "hue": 10,
+   "oklch": "oklch(0.6 0.17 10)",
+   "icon": "Users",
+   "hex": "#d04a69"
+  },
+  {
+   "key": "orange",
+   "name": "주황",
+   "role": "이끄는 색",
+   "short": "이끄는",
+   "act": "기획·운영",
+   "field": "기획·운영",
+   "adj": "노을빛",
+   "hue": 55,
+   "oklch": "oklch(0.68 0.16 55)",
+   "icon": "Flag",
+   "hex": "#e1791b"
+  },
+  {
+   "key": "yellow",
+   "name": "노랑",
+   "role": "정리하는 색",
+   "short": "정리하는",
+   "act": "기록·정리",
+   "field": "기록·정리",
+   "adj": "햇살빛",
+   "hue": 90,
+   "oklch": "oklch(0.8 0.14 90)",
+   "icon": "Archive",
+   "hex": "#e1b942"
+  }
+ ],
+ "aptitudeTypes": {
+  "green": "실재형",
+  "blue": "탐구형",
+  "purple": "예술형",
+  "rose": "사회형",
+  "orange": "진취형",
+  "yellow": "관습형"
+ },
+ "stageNames": [
+  "아직 먼 직업",
+  "준비를 시작한 직업",
+  "가까워지는 직업",
+  "가까워진 직업",
+  "잘 맞는 직업",
+  "가장 잘 맞는 직업"
+ ],
+ "screens": [
+  {
+   "path": "/navi/compare",
+   "name": "경로 비교"
+  },
+  {
+   "path": "/navi/find",
+   "name": "해 보고 싶은 일로 찾기"
+  },
+  {
+   "path": "/navi",
+   "name": "성향 지도"
+  },
+  {
+   "path": "/route/whatif",
+   "name": "바꿔 보면?"
+  },
+  {
+   "path": "/route/links",
+   "name": "이어진 길 보기"
+  },
+  {
+   "path": "/route",
+   "name": "진로 내비게이션"
+  },
+  {
+   "path": "/tree/now",
+   "name": "이번 학기 점검"
+  },
+  {
+   "path": "/tree/test",
+   "name": "진로 적성 검사"
+  },
+  {
+   "path": "/tree/tracks",
+   "name": "전공 살펴보기"
+  },
+  {
+   "path": "/tree/missed",
+   "name": "못 들을 때"
+  },
+  {
+   "path": "/tree",
+   "name": "학기 계획"
+  },
+  {
+   "path": "/together",
+   "name": "선배 이야기"
+  },
+  {
+   "path": "/butterfly/portfolio",
+   "name": "포트폴리오"
+  },
+  {
+   "path": "/butterfly/growth",
+   "name": "성장 나무"
+  },
+  {
+   "path": "/butterfly",
+   "name": "내 경험"
+  },
+  {
+   "path": "/record",
+   "name": "한 일 기록"
+  },
+  {
+   "path": "/me",
+   "name": "내 학교 정보"
+  }
+ ],
+ "abilities": [
+  {
+   "id": "doc",
+   "name": "글로 전하는 힘",
+   "short": "글로 전하기",
+   "official": "문서소통능력",
+   "area": "의사소통",
+   "kind": "building",
+   "desc": "읽고 쓴 글로 뜻을 정확하게 주고받아요"
+  },
+  {
+   "id": "oral",
+   "name": "말로 전하는 힘",
+   "short": "말로 전하기",
+   "official": "구두소통능력",
+   "area": "의사소통",
+   "kind": "building",
+   "desc": "듣고 말하며 생각을 나눠요"
+  },
+  {
+   "id": "lang",
+   "name": "외국어로 소통하는 힘",
+   "short": "외국어",
+   "official": "외국어소통능력",
+   "area": "의사소통",
+   "kind": "building",
+   "desc": "다른 말을 쓰는 사람과 뜻을 주고받아요"
+  },
+  {
+   "id": "calc",
+   "name": "셈하는 힘",
+   "short": "셈하기",
+   "official": "연산능력",
+   "area": "수리",
+   "kind": "building",
+   "desc": "돈, 시간, 양을 정확하게 계산해요"
+  },
+  {
+   "id": "stat",
+   "name": "숫자에서 뜻 찾는 힘",
+   "short": "숫자의 뜻",
+   "official": "통계활용능력",
+   "area": "수리",
+   "kind": "building",
+   "desc": "자료를 모아 숫자 속 흐름과 뜻을 읽어요"
+  },
+  {
+   "id": "chart",
+   "name": "표와 그래프로 보여 주는 힘",
+   "short": "표·그래프",
+   "official": "도표활용능력",
+   "area": "수리",
+   "kind": "building",
+   "desc": "숫자를 한눈에 보이게 정리해요"
+  },
+  {
+   "id": "analyze",
+   "name": "원인을 파고드는 힘",
+   "short": "원인 찾기",
+   "official": "문제분석능력",
+   "area": "문제해결",
+   "kind": "building",
+   "desc": "문제가 왜 생겼는지 끝까지 따져 봐요"
+  },
+  {
+   "id": "idea",
+   "name": "새 방법 떠올리는 힘",
+   "short": "새 방법",
+   "official": "대안발굴능력",
+   "area": "문제해결",
+   "kind": "building",
+   "desc": "다른 길이나 새로운 방법을 생각해 내요"
+  },
+  {
+   "id": "decide",
+   "name": "골라서 정하는 힘",
+   "short": "골라 정하기",
+   "official": "의사결정능력",
+   "area": "문제해결",
+   "kind": "building",
+   "desc": "여러 가지 중 알맞은 것을 골라 정해요"
+  },
+  {
+   "id": "career",
+   "name": "내 길을 그리는 힘",
+   "short": "내 길 그리기",
+   "official": "경력개발능력",
+   "area": "자기관리",
+   "kind": "building",
+   "desc": "하고 싶은 일을 정하고 준비할 길을 세워요"
+  },
+  {
+   "id": "learn",
+   "name": "새것을 빨리 익히는 힘",
+   "short": "빨리 익히기",
+   "official": "적응학습능력",
+   "area": "자기관리",
+   "kind": "building",
+   "desc": "처음 해 보는 일도 금방 배워서 해내요"
+  },
+  {
+   "id": "time",
+   "name": "시간을 챙기는 힘",
+   "short": "시간 챙기기",
+   "official": "시간관리능력",
+   "area": "자기관리",
+   "kind": "building",
+   "desc": "할 일의 순서와 마감을 챙겨요"
+  },
+  {
+   "id": "team",
+   "name": "함께 일하는 힘",
+   "short": "함께 일하기",
+   "official": "협업능력",
+   "area": "대인관계",
+   "kind": "building",
+   "desc": "다른 사람과 일을 나누고 맞춰 가요"
+  },
+  {
+   "id": "lead",
+   "name": "이끄는 힘",
+   "short": "이끌기",
+   "official": "리더십",
+   "area": "대인관계",
+   "kind": "building",
+   "desc": "팀이 갈 방향을 잡고 함께 움직이게 해요"
+  },
+  {
+   "id": "conflict",
+   "name": "다른 생각을 맞추는 힘",
+   "short": "생각 맞추기",
+   "official": "갈등관리능력",
+   "area": "대인관계",
+   "kind": "building",
+   "desc": "생각이 달라도 함께 갈 길을 찾아요"
+  },
+  {
+   "id": "digital",
+   "name": "디지털 도구 쓰는 힘",
+   "short": "디지털 도구",
+   "official": "디지털활용능력",
+   "area": "디지털",
+   "kind": "building",
+   "desc": "컴퓨터와 프로그램으로 일을 해내요"
+  },
+  {
+   "id": "ai",
+   "name": "AI 도구 쓰는 힘",
+   "short": "AI 도구",
+   "official": "인공지능(AI)활용능력",
+   "area": "디지털",
+   "kind": "building",
+   "desc": "AI 도구를 알맞게 골라 일에 써요"
+  },
+  {
+   "id": "netethic",
+   "name": "온라인에서 책임 있게 쓰는 힘",
+   "short": "온라인 책임",
+   "official": "디지털책임의식",
+   "area": "디지털",
+   "kind": "stone",
+   "desc": "개인정보, 저작권, 출처를 지키며 써요"
+  },
+  {
+   "id": "ethic",
+   "name": "맡은 일 끝까지 하는 힘",
+   "short": "끝까지 하기",
+   "official": "근로윤리",
+   "area": "직업윤리",
+   "kind": "stone",
+   "desc": "맡은 일을 성실하게 끝까지 해요"
+  },
+  {
+   "id": "community",
+   "name": "함께하는 곳을 아끼는 힘",
+   "short": "함께하는 곳",
+   "official": "직장공동체의식",
+   "area": "직업윤리",
+   "kind": "stone",
+   "desc": "내가 속한 곳과 사람들을 아끼고 함께 지켜요"
+  },
+  {
+   "id": "safety",
+   "name": "안전하게 일하는 힘",
+   "short": "안전",
+   "official": "산업안전보건의식",
+   "area": "직업윤리",
+   "kind": "stone",
+   "desc": "나와 동료가 다치지 않게 안전을 챙겨요"
+  }
+ ],
+ "traits": [
+  {
+   "id": "curious",
+   "name": "새것이 궁금한 편",
+   "short": "궁금한",
+   "group": "challenge",
+   "question": "수업에서 궁금한 게 생기면 따로 더 찾아본다",
+   "onet": "Intellectual Curiosity"
+  },
+  {
+   "id": "initiative",
+   "name": "먼저 나서는 편",
+   "short": "먼저 나서는",
+   "group": "challenge",
+   "question": "조별 과제에서 아무도 안 맡은 일이 있으면 내가 먼저 하겠다고 한다",
+   "onet": "Initiative"
+  },
+  {
+   "id": "adapt",
+   "name": "바뀌어도 괜찮은 편",
+   "short": "바뀌어도 괜찮은",
+   "group": "challenge",
+   "question": "계획이 갑자기 바뀌어도 금방 새 방법을 찾는다",
+   "onet": "Adaptability"
+  },
+  {
+   "id": "leadO",
+   "name": "앞에서 이끄는 편",
+   "short": "이끄는",
+   "group": "challenge",
+   "question": "모임에서 방향을 정해야 할 때 내가 먼저 의견을 내고 이끈다",
+   "onet": "Leadership Orientation"
+  },
+  {
+   "id": "empathy",
+   "name": "마음을 잘 헤아리는 편",
+   "short": "헤아리는",
+   "group": "people",
+   "question": "친구 표정만 봐도 기분이 어떤지 알아차린다",
+   "onet": "Empathy",
+   "askOnly": true
+  },
+  {
+   "id": "help",
+   "name": "기꺼이 돕는 편",
+   "short": "돕는",
+   "group": "people",
+   "question": "팀원이 맡은 일을 어려워하면 내 일이 아니어도 도와준다",
+   "onet": "Cooperation"
+  },
+  {
+   "id": "social",
+   "name": "사람을 만나면 힘이 나는 편",
+   "short": "사람 만나면 힘 나는",
+   "group": "people",
+   "question": "처음 보는 사람과 이야기하는 자리가 힘들기보다 즐겁다",
+   "onet": "Social Orientation"
+  },
+  {
+   "id": "detail",
+   "name": "작은 것까지 챙기는 편",
+   "short": "작은 것까지",
+   "group": "careful",
+   "question": "과제를 내기 전에 맞춤법과 빠진 곳을 한 번 더 확인한다",
+   "onet": "Attention to Detail",
+   "askOnly": true
+  },
+  {
+   "id": "depend",
+   "name": "약속을 지키는 편",
+   "short": "약속 지키는",
+   "group": "careful",
+   "question": "정한 마감과 약속 시간은 웬만하면 꼭 지킨다",
+   "onet": "Dependability"
+  },
+  {
+   "id": "cautious",
+   "name": "조심해서 정하는 편",
+   "short": "조심해서",
+   "group": "careful",
+   "question": "중요한 일은 여러 경우를 따져 본 뒤에 정한다",
+   "onet": "Cautiousness",
+   "askOnly": true
+  },
+  {
+   "id": "persist",
+   "name": "끝까지 해내는 편",
+   "short": "끝까지",
+   "group": "steady",
+   "question": "잘 안 풀리는 과제도 쉽게 그만두지 않고 끝까지 붙잡는다",
+   "onet": "Perseverance"
+  },
+  {
+   "id": "calm",
+   "name": "바쁘고 힘들어도 차분한 편",
+   "short": "차분한",
+   "group": "steady",
+   "question": "시험과 과제가 한꺼번에 몰려도 차분하게 순서를 정한다",
+   "onet": "Stress Tolerance",
+   "askOnly": true
+  }
+ ],
+ "chipAbilities": {
+  "make": {
+   "digital": 0.45,
+   "learn": 0.3,
+   "analyze": 0.25
+  },
+  "proto": {
+   "idea": 0.5,
+   "digital": 0.3,
+   "learn": 0.2
+  },
+  "field": {
+   "learn": 0.4,
+   "time": 0.3,
+   "team": 0.3
+  },
+  "research": {
+   "analyze": 0.45,
+   "doc": 0.35,
+   "lang": 0.2
+  },
+  "data": {
+   "stat": 0.5,
+   "chart": 0.3,
+   "calc": 0.2
+  },
+  "experiment": {
+   "analyze": 0.5,
+   "stat": 0.3,
+   "decide": 0.2
+  },
+  "design": {
+   "idea": 0.4,
+   "digital": 0.4,
+   "chart": 0.2
+  },
+  "content": {
+   "doc": 0.5,
+   "digital": 0.3,
+   "ai": 0.2
+  },
+  "story": {
+   "doc": 0.4,
+   "oral": 0.3,
+   "idea": 0.3
+  },
+  "interview": {
+   "oral": 0.5,
+   "team": 0.25,
+   "analyze": 0.25
+  },
+  "teach": {
+   "oral": 0.4,
+   "team": 0.3,
+   "conflict": 0.3
+  },
+  "coordinate": {
+   "conflict": 0.45,
+   "team": 0.4,
+   "time": 0.15
+  },
+  "plan": {
+   "decide": 0.4,
+   "idea": 0.3,
+   "time": 0.3
+  },
+  "pitch": {
+   "oral": 0.6,
+   "chart": 0.2,
+   "lead": 0.2
+  },
+  "lead": {
+   "lead": 0.6,
+   "decide": 0.2,
+   "conflict": 0.2
+  },
+  "curate": {
+   "decide": 0.4,
+   "doc": 0.3,
+   "digital": 0.3
+  },
+  "schedule": {
+   "time": 0.6,
+   "calc": 0.4
+  },
+  "document": {
+   "doc": 0.7,
+   "digital": 0.3
+  }
+ },
+ "systemItems": [
+  {
+   "id": "s-micro",
+   "name": "마이크로디그리",
+   "kind": "학사제도",
+   "desc": "짧은 과목 묶음을 이수하고 인증을 받는 제도",
+   "effect": "정해진 과목 묶음을 마치면 인증을 받아요. 묶음에 든 과목은 수업 줄에 따로 담아 주세요.",
+   "confirmed": true
+  },
+  {
+   "id": "s-mysem",
+   "name": "내가그린학기",
+   "kind": "학사제도",
+   "desc": "한 학기를 스스로 설계한 활동으로 채우는 제도",
+   "effect": "한 학기를 스스로 설계한 활동으로 채워요. 학점을 어떻게 인정받는지는 학교 안내를 확인해 주세요.",
+   "confirmed": false
+  },
+  {
+   "id": "s-summer",
+   "name": "계절학기",
+   "kind": "학사제도",
+   "desc": "방학 중 짧게 듣는 학기",
+   "effect": "방학 동안 모자란 학점을 채울 수 있어요. 들을 수업과 학점 상한은 학교 안내를 확인해 주세요.",
+   "confirmed": true
+  },
+  {
+   "id": "s-leave",
+   "name": "휴학",
+   "kind": "학사제도",
+   "desc": "한 학기 쉬어 가기",
+   "effect": "쉬는 학기만큼 졸업 시기가 늦어져요. 담은 뒤 ‘졸업 예상에 넣기’를 누르면 졸업 예상에 반영돼요.",
+   "confirmed": true
+  },
+  {
+   "id": "s-exchange",
+   "name": "교환학생",
+   "kind": "학사제도",
+   "desc": "해외 대학에서 한 학기 공부",
+   "effect": "학점 인정 여부는 국제교류 담당 부서와 학과에 미리 확인해야 해요.",
+   "confirmed": false
+  },
+  {
+   "id": "s-intern-sem",
+   "name": "현장실습 학기",
+   "kind": "학사제도",
+   "desc": "기업 현장에서 한 학기 실습",
+   "effect": "학점 인정 여부는 현장실습 담당 부서와 학과에 미리 확인해야 해요.",
+   "confirmed": false
+  },
+  {
+   "id": "s-track-change",
+   "name": "트랙 변경신청",
+   "kind": "학사제도",
+   "desc": "1·2트랙을 바꾸는 신청",
+   "effect": "트랙을 바꾸는 신청이에요. 신청 기간은 학사 일정에 맞춰 보여 드리고, 바꾸면 학점이 어떻게 인정되는지 ‘바꿔 보면?’에서 먼저 볼 수 있어요.",
+   "confirmed": true
+  },
+  {
+   "id": "s-course-change",
+   "name": "1⇄2트랙 전공과목 변경신청",
+   "kind": "학사제도",
+   "desc": "두 트랙 모두 인정되는 과목의 인정 트랙을 바꾸는 신청",
+   "effect": "두 트랙에 모두 인정되는 과목을 어느 트랙 학점으로 넣을지 바꾸는 신청이에요. 신청 기간은 학사 일정에 맞춰 보여 드려요.",
+   "confirmed": true
+  }
+ ],
+ "outsideItems": [
+  {
+   "id": "o-contest",
+   "name": "교외 공모전",
+   "kind": "교외활동",
+   "scale": 0.6,
+   "chips": [
+    {
+     "chip": "plan",
+     "w": 0.5
+    },
+    {
+     "chip": "pitch",
+     "w": 0.5
+    }
+   ],
+   "desc": "공모전에 참가하거나 입상"
+  },
+  {
+   "id": "o-intern",
+   "name": "산학 인턴",
+   "kind": "교외활동",
+   "scale": 1,
+   "chips": [
+    {
+     "chip": "field",
+     "w": 0.5
+    },
+    {
+     "chip": "coordinate",
+     "w": 0.5
+    }
+   ],
+   "desc": "기업이나 기관에서 인턴"
+  },
+  {
+   "id": "o-cert",
+   "name": "자격증 취득",
+   "kind": "교외활동",
+   "scale": 0.6,
+   "chips": [
+    {
+     "chip": "research",
+     "w": 1
+    }
+   ],
+   "desc": "관련 자격증 공부와 취득"
+  },
+  {
+   "id": "o-lang",
+   "name": "공인 외국어 시험",
+   "kind": "교외활동",
+   "scale": 0.3,
+   "chips": [
+    {
+     "chip": "research",
+     "w": 1
+    }
+   ],
+   "desc": "어학 점수 준비"
+  },
+  {
+   "id": "o-volunteer",
+   "name": "대외 봉사·서포터즈",
+   "kind": "교외활동",
+   "scale": 0.6,
+   "chips": [
+    {
+     "chip": "coordinate",
+     "w": 0.5
+    },
+    {
+     "chip": "content",
+     "w": 0.5
+    }
+   ],
+   "desc": "기관 서포터즈, 봉사단"
+  },
+  {
+   "id": "o-lab",
+   "name": "학부연구생",
+   "kind": "교외활동",
+   "scale": 1,
+   "chips": [
+    {
+     "chip": "research",
+     "w": 0.5
+    },
+    {
+     "chip": "experiment",
+     "w": 0.3
+    },
+    {
+     "chip": "document",
+     "w": 0.2
+    }
+   ],
+   "desc": "교수님 연구실에서 연구를 돕는 활동"
+  },
+  {
+   "id": "o-paper",
+   "name": "논문·학회 발표",
+   "kind": "교외활동",
+   "scale": 0.6,
+   "chips": [
+    {
+     "chip": "research",
+     "w": 0.5
+    },
+    {
+     "chip": "document",
+     "w": 0.3
+    },
+    {
+     "chip": "pitch",
+     "w": 0.2
+    }
+   ],
+   "desc": "소논문을 쓰거나 학술대회에서 발표"
+  },
+  {
+   "id": "o-club",
+   "name": "동아리·학회 활동",
+   "kind": "교외활동",
+   "scale": 0.6,
+   "chips": [
+    {
+     "chip": "coordinate",
+     "w": 0.4
+    },
+    {
+     "chip": "lead",
+     "w": 0.3
+    },
+    {
+     "chip": "make",
+     "w": 0.3
+    }
+   ],
+   "desc": "교내 동아리나 학생 학회에서 함께 하는 활동"
+  },
+  {
+   "id": "o-work",
+   "name": "알바·근무",
+   "kind": "교외활동",
+   "scale": 0.6,
+   "chips": [
+    {
+     "chip": "schedule",
+     "w": 0.5
+    },
+    {
+     "chip": "coordinate",
+     "w": 0.5
+    }
+   ],
+   "desc": "학기 중이나 방학에 일한 경험"
+  },
+  {
+   "id": "o-military",
+   "name": "군 복무",
+   "kind": "교외활동",
+   "scale": 1,
+   "chips": [
+    {
+     "chip": "field",
+     "w": 0.5
+    },
+    {
+     "chip": "coordinate",
+     "w": 0.5
+    }
+   ],
+   "desc": "군 복무 중 맡았던 일"
+  }
+ ],
+ "programs": [
+  {
+   "id": "p-safety",
+   "name": "실험실 안전교육",
+   "kind": "비교과",
+   "points": 10,
+   "scale": 0.3,
+   "terms": [
+    1,
+    2
+   ],
+   "target": "실험·실습 수업 수강생",
+   "chips": [
+    {
+     "chip": "field",
+     "w": 1
+    }
+   ],
+   "confirmed": false,
+   "host": "안전관리팀"
+  },
+  {
+   "id": "p-research-ethics",
+   "name": "연구윤리 교육",
+   "kind": "비교과",
+   "points": 10,
+   "scale": 0.3,
+   "terms": [
+    1,
+    2
+   ],
+   "target": "전 학년",
+   "chips": [
+    {
+     "chip": "research",
+     "w": 0.6
+    },
+    {
+     "chip": "document",
+     "w": 0.4
+    }
+   ],
+   "confirmed": false,
+   "host": "학술정보관"
+  },
+  {
+   "id": "p-privacy",
+   "name": "개인정보·저작권 교육",
+   "kind": "비교과",
+   "points": 10,
+   "scale": 0.3,
+   "terms": [
+    1,
+    2
+   ],
+   "target": "전 학년",
+   "chips": [
+    {
+     "chip": "curate",
+     "w": 0.5
+    },
+    {
+     "chip": "document",
+     "w": 0.5
+    }
+   ],
+   "confirmed": false,
+   "host": "학술정보관"
+  },
+  {
+   "id": "p-exchange",
+   "name": "교환학생·국제교류",
+   "kind": "비교과",
+   "points": 60,
+   "scale": 1,
+   "terms": [
+    1,
+    2
+   ],
+   "target": "2학년 이상",
+   "chips": [
+    {
+     "chip": "interview",
+     "w": 0.5
+    },
+    {
+     "chip": "research",
+     "w": 0.5
+    }
+   ],
+   "confirmed": false,
+   "host": "국제교류팀"
+  },
+  {
+   "id": "p-buddy",
+   "name": "외국인 학생 도우미",
+   "kind": "비교과",
+   "points": 30,
+   "scale": 1,
+   "terms": [
+    1,
+    2
+   ],
+   "target": "전 학년",
+   "chips": [
+    {
+     "chip": "teach",
+     "w": 0.5
+    },
+    {
+     "chip": "coordinate",
+     "w": 0.5
+    }
+   ],
+   "confirmed": false,
+   "host": "국제교류팀"
+  }
+ ]
+}

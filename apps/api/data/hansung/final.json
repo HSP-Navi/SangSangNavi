@@ -1,0 +1,37 @@
+{
+ "_설명": "거의 최종 시안(docs/handoff-final1)에 맞추며 사람이 정한 값. 시안의 상수는 docs/handoff-final1/data.json에서 읽고, 여기에는 이름을 잇는 표와 예시 사람만 둔다",
+ "certificates": {"rec": "records", "lib": "librarian2", "cur": "curatorCert", "soc": "survey", "ads": "adsp", "sql": "sqld", "big": "bigdata", "eng": "infoproc", "emb": "embeddedcert", "com": "excel", "ux": "serviceux", "gtq": "gtq", "kor": "koreancert", "job": "counsel", "cpa": "cpa"},
+ "alumniItems": {
+  "발표와 토론": "논리적 사고와 토의 토론", "미디어 글쓰기": "미디어 스토리텔링", "디자인 사고": "생성형 AI와 디자인씽킹", "창업과 아이디어": "창업과법률", "영상 제작 워크숍": "한성대 영상제",
+  "브랜드마케팅": "하이테크마케팅", "문화기획 공모전": "교외 공모전", "마케팅조사론": "마케팅데이터분석", "팀 프로젝트 (HSP)": "HSP 학생 팀 프로젝트", "경영 캡스톤디자인": "서비스마케팅 캡스톤디자인",
+  "현장실습": "한성현장실습(국내)", "통계로 보는 세상": "통계와 생활", "데이터와 사회": "생활속의 빅데이터", "행정학원론": "AI시대의 공공행정", "정책학원론": "AI와 공공재정관리",
+  "데이터 분석 특강": "데이터 분석 부트캠프", "조사방법론": "행정조사방법론", "데이터 분석 공모전": "공공데이터 활용 공모전", "학술제 발표": "논문·학회 발표", "웹프레임워크": "웹서버프로그래밍",
+  "사진과 이야기": "영상정보의 이해", "역사 속 사람들": "인물로 본 역사", "박물관 자원봉사": "박물관 자원봉사 찾기", "전시 서포터즈": "전시 기획 캠프", "전시디자인기초": "전시디자인 스튜디오1",
+  "아카이브 자원활동": "지역 구술 기록단", "자격증 준비": "자격증 취득", "심리학 첫걸음": "심리학으로 세상 읽기", "UX/UI디자인개론": "UX·UI디자인 기초", "사용자 인터뷰 워크숍": "대학생을 위한 인터뷰하기",
+  "이용자 인터페이스": "이용자인터페이스", "사용자조사방법론": "UXUI 디자인스튜디오1", "UX/UI캡스톤디자인": "UX/UI 캡스톤디자인", "트랙 튜터링 튜터": "한성튜터링", "프로젝트관리론": "경영전략",
+  "동아리 회장단 연수": "동아리 활동", "한국어교육론": "한국어교육의 이해", "한국어문법교육론": "한국어 문법교육의 원리와 실제", "한국어교재론": "한국어교육자료 종합설계",
+  "s1:마케팅원론": "조직행동론", "s1:창업과 아이디어": "마케팅원론", "s6:조직행동론": "인적자원관리론", "s8:인공지능": "AI로봇융합캡스톤디자인"
+ },
+ "people": [
+  {"id": "ex-graph", "name": "그래프", "code": "NABI-8125", "year": 2023, "term": 8, "t1": "bigdata", "t2": "web", "goal": "analyst", "scope": "전체"},
+  {"id": "ex-bookmark", "name": "책갈피", "code": "NABI-2317", "year": 2024, "term": 6, "t1": "kic", "t2": "bigdata", "goal": "archivist", "scope": "전체"},
+  {"id": "ex-pencil", "name": "파란연필", "code": "NABI-4490", "year": 2023, "term": 8, "t1": "kic", "t2": "bigdata", "goal": "analyst", "scope": "비공개"},
+  {"id": "ex-turtle", "name": "느린거북", "code": "NABI-5872", "year": 2023, "term": 8, "t1": "kic", "t2": "bigdata", "goal": "librarian", "scope": "비공개"},
+  {"id": "ex-bus", "name": "새벽버스", "code": "NABI-6903", "year": 2024, "term": 6, "t1": "kic", "t2": "bigdata", "goal": "infoplanner", "scope": "친구만"},
+  {"id": "ex-haneul", "name": "이하늘", "code": "NABI-7046", "year": 2025, "term": 4, "t1": "kic", "t2": "bigdata", "goal": "librarian", "scope": "비공개"},
+  {"id": "ex-yunji", "name": "윤지", "code": "NABI-3758", "year": 2024, "term": 6, "t1": "kic", "t2": "dh", "goal": "librarian", "scope": "비공개"},
+  {"id": "ex-paperboat", "name": "종이배", "code": "NABI-9264", "year": 2026, "term": 2, "t1": null, "t2": null, "goal": null, "scope": "비공개"},
+  {"id": "ex-spring", "name": "두번째봄", "code": "NABI-1839", "year": 2026, "term": 6, "admission": "편입", "t1": "kic", "t2": "bigdata", "goal": "analyst", "scope": "비공개"},
+  {"id": "ex-transfer", "name": "환승역", "code": "NABI-5527", "year": 2025, "term": 8, "admission": "편입", "t1": "kic", "t2": "bigdata", "goal": "archivist", "scope": "비공개"}
+ ],
+ "trackChips": {"한국언어문화교육학과": "w2 s2 l2", "글로벌K비즈니스학과": "l1 w3 l2", "영상엔터테인먼트학과": "s3 m1 s1", "패션뷰티크리에이션학과": "s1 m1 l1", "SW융합학과": "m1 m2 d3", "글로벌벤처창업학과": "l1 l2 o2", "자기설계전공트랙": "l1 d1 w3"},
+ "trackRoom": ["kic", "bigdata"],
+ "trackWords": {"a": "지식정보문화", "b": "빅데이터"},
+ "planShare": {"새벽버스": {"name": "3학년 1학기", "items": ["P017019", "V022003", "P010155", "P010053"]}},
+ "infoWriters": ["ex-graph", "ex-pencil", "ex-turtle", "ex-bookmark", "ex-yunji", "ex-bus"],
+ "friendMessages": {
+  "ex-moka": [["ex-moka", "오늘 서지정보 과제 했어요?", 42], ["ex-moka", "저는 아직이에요. 내일 같이 할래요?", 41]],
+  "ex-gureum": [["ex-gureum", "안녕하세요! 시간표 같이 봐요", 1500]]
+ },
+ "friendMet": {"ex-moka": "서지정보의 이해 수업방", "ex-gureum": "알고리즘 수업방", "ex-bori": "기록관리의 이해 수업방"}
+}

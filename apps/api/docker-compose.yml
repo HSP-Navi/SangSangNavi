@@ -1,0 +1,69 @@
+name: sangsang-navi
+x-logs: &logs  # 기록이 디스크를 채우지 않게
+  driver: json-file
+  options: { max-size: "10m", max-file: "5" }
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    logging: *logs
+    stop_grace_period: 30s
+    environment:
+      POSTGRES_USER: navi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-navi}
+      POSTGRES_DB: navi
+    ports: ["127.0.0.1:5433:5432"]
+    volumes: ["navi-db:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U navi"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    profiles: ["full"]
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: postgresql+psycopg://navi:${POSTGRES_PASSWORD:-navi}@db:5432/navi
+    restart: unless-stopped
+    logging: *logs
+    stop_grace_period: 15s
+    # 서버 안에서 할 수 있는 일을 꼭 필요한 것으로 줄인다
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 1500m
+    pids_limit: 300
+    ports:
+      - "127.0.0.1:8100:8100"
+      - "${NAVI_HOST:-127.0.0.1}:8110:8100"  # 다른 컴퓨터에서 열어 볼 주소. .env의 NAVI_HOST에 적는다
+    volumes: ["${SHARE_DIR:-./share}:/srv/web/share:ro"]  # 팀에 줄 묶음을 /share/ 아래에서 내려받는다
+    depends_on: { db: { condition: service_healthy } }
+  backup:  # 하루에 한 번 DB를 파일로 남긴다. 되살리기는 scripts/restore.sh
+    image: postgres:16-alpine
+    profiles: ["full"]
+    restart: unless-stopped
+    logging: *logs
+    user: "${BACKUP_USER:-1000:1000}"
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 300m
+    environment:
+      PGHOST: db
+      PGUSER: navi
+      PGPASSWORD: ${POSTGRES_PASSWORD:-navi}
+      PGDATABASE: navi
+      KEEP: ${BACKUP_KEEP:-14}
+    volumes: ["${BACKUP_DIR:-./backup}:/backup", "./scripts/backup.sh:/backup.sh:ro"]
+    command: ["sh", "/backup.sh"]
+    healthcheck:  # 이틀 넘게 새 파일이 없으면 아픈 것으로 본다
+      test: ["CMD-SHELL", "[ -n \"$$(find /backup -name 'navi_*.dump' -mtime -2)\" ]"]
+      interval: 10m
+      timeout: 5s
+      start_period: 1m
+    depends_on: { db: { condition: service_healthy } }
+volumes:
+  navi-db:

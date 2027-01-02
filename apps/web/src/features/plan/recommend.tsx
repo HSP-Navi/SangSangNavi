@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { areaOf, seqOf } from '../../lib/roadmap';
 import { openOf, shutAt } from '../../lib/terms';
-import { C, HASD, J, PRE, W, Y4, josa, putC, tk } from '../../mock/data';
+import { coreW } from '../../lib/fit';
+import { C, DUAL, HASD, J, PRE, W, Y4, josa, putC, tk } from '../../mock/data';
 import { SNR } from '../../mock/people-data';
 import { TRW } from '../../mock/start-data';
 import { likeOf } from '../together/Together';
@@ -12,9 +13,9 @@ import { likeOf } from '../together/Together';
 const RECN = [
   ['꼭 들어야 하는 수업', '교양필수, 전공기초, 전공필수. 미뤄진 과목과 1년에 한 번만 열리는 과목이 먼저예요'],
   ['졸업 학점과 영역', '트랙마다 39학점, 선택필수교양의 빈 영역을 채워요'],
-  ['목적지에 필요한 일', '목적지 직업이 하는 일 가운데 아직 안 해 본 것부터예요'],
+  ['목적지에 필요한 일', '목적지 직업이 하는 일 가운데 아직 경험하지 않은 것부터예요'],
   ['같이 들으면 좋은 수업', '이 학기에 담은 수업과 하는 일이 이어지거나 선배들이 함께 들었어요'],
-  ['비슷한 선배가 들은 수업', '해 본 일과 트랙이 나와 닮은 선배 세 명을 봐요'],
+  ['비슷한 선배가 들은 수업', '경험한 일과 트랙이 나와 닮은 선배 세 명을 봐요'],
 ];
 // 권장 학년(예시). 4학년 과목은 Y4
 const RY = Object.fromEntries(
@@ -47,6 +48,9 @@ const semTx = (c) => {
   const o = openOf(c);
   return o === '1' || o === '2' ? `${o}학기에만 열려요` : o.length > 2 ? '방학에도 열려요' : '매 학기 열려요';
 };
+// 닮은 선배 몇 명 중 몇 명이 이 과목·활동을 거쳤는지: 한 명이 아니라 비율로 보여 준다
+const snrN = (near, n) => near.filter((q) => q.r.p.some(([, l]) => l.includes(n))).length;
+const snrTx = (near, n, v) => `나와 비슷한 선배 ${near.length}명 중 ${snrN(near, n)}명이 ${v}`;
 // 사람을 보고: 나와 닮은 선배 셋
 const nearSnr = (app) => {
   const s = app.state,
@@ -91,6 +95,17 @@ const poolOf = (app) => {
     ...[s.tr1, s.tr2].filter((t) => t && !HASD.includes(t) && TRW[t]).flatMap(seqOf),
   ];
 };
+// 목적지 직업의 일은 앞에 올수록 중심 일이다. 빠진 중심 일을 채우는 수업을 먼저 올린다
+const gw = (G, t) => coreW(G.indexOf(t));
+const gSum = (G, ts) => ts.reduce((q, t) => q + gw(G, t), 0);
+// 들으면 목적지 일을 몇 개까지 해 보게 되는지. 예: (4개 중 2개 → 3개)
+const upTx = (G, did, fresh) => {
+  if (!G.length || !fresh.length) return '';
+  const n = G.filter((t) => did.has(t)).length;
+  return ` (4개 중 ${n}개 → ${Math.min(G.length, n + fresh.length)}개)`;
+};
+const byCore = (G) => (a, b) => G.indexOf(a) - G.indexOf(b);
+
 export const recSem = (app, i, not = []) => {
   const s = app.state,
     st = app.ST[i],
@@ -127,8 +142,9 @@ export const recSem = (app, i, not = []) => {
       blocks = Object.keys(PRE).filter(
         (n) => PRE[n].includes(c.n) && !own.has(n) && C[n] && mine.includes(app.trk(C[n])),
       ),
-      fresh = c.ts.filter((q) => G.includes(q) && !did.has(q)),
+      fresh = c.ts.filter((q) => G.includes(q) && !did.has(q)).sort(byCore(G)),
       any = c.ts.filter((q) => G.includes(q)),
+      both = mine.length > 1 && DUAL.includes(c.n),
       lk = here
         .map((d) => ({
           d,
@@ -170,15 +186,20 @@ export const recSem = (app, i, not = []) => {
     }
     if (any.length) {
       if (!tier) tier = 3;
-      why.push(fresh.length ? `목적지에 필요한 '${W[fresh[0]][1]}' 일을 해 봐요` : `목적지와 이어져요`);
+      why.push(
+        fresh.length
+          ? `목적지에 필요한 '${W[fresh[0]][1]}' 일을 해 봐요${upTx(G, did, fresh)}`
+          : `목적지와 이어져요`,
+      );
     }
+    if (both) why.push('두 트랙 어느 쪽으로도 인정받을 수 있어요');
     if (lk) {
       if (!tier) tier = 4;
       why.push(`${lk.d.n}${josa(lk.d.n, '과', '와')} 같이 들으면 좋아요`);
     }
     if (sn) {
       if (!tier) tier = 5;
-      why.push('나와 비슷한 선배가 들었어요');
+      why.push(snrTx(near, c.n, '들었어요'));
     }
     if (!tier) return;
     const v =
@@ -186,8 +207,9 @@ export const recSem = (app, i, not = []) => {
       late * (need ? 22 : 2) +
       (once && need ? 40 : 0) +
       blocks.length * 6 +
-      fresh.length * 6 +
-      any.length * 3 +
+      gSum(G, fresh) * 6 +
+      gSum(G, any) * 3 +
+      (both ? 3 : 0) +
       (lk ? lk.k.v * 5 : 0) +
       (sn ? sn.v / 25 : 0) +
       (tier === 2 && major && st.y > 1 ? 7 : 0) +
@@ -217,7 +239,7 @@ export const recActs = (app, i, not = []) => {
   return Object.values(C)
     .filter((c) => !c.c && !own.has(c.n) && !shutAt(c, st))
     .map((c) => {
-      const fresh = c.ts.filter((t) => G.includes(t) && !did.has(t)),
+      const fresh = c.ts.filter((t) => G.includes(t) && !did.has(t)).sort(byCore(G)),
         any = c.ts.filter((t) => G.includes(t)),
         lk = here
           .map((d) => ({
@@ -230,18 +252,18 @@ export const recActs = (app, i, not = []) => {
         pt = short > 0 && c.pt > 0 && !full,
         why = [];
       if (pt) why.push(`비교과가 ${short}점 모자라요`);
-      if (fresh.length) why.push(`목적지에 필요한 '${W[fresh[0]][1]}' 일을 해 봐요`);
+      if (fresh.length) why.push(`목적지에 필요한 '${W[fresh[0]][1]}' 일을 해 봐요${upTx(G, did, fresh)}`);
       else if (any.length) why.push('목적지와 이어져요');
       if (lk) why.push(`${lk.d.n}${josa(lk.d.n, '과', '와')} 이어져요`);
-      if (sn) why.push('나와 비슷한 선배가 했어요');
+      if (sn) why.push(snrTx(near, c.n, '했어요'));
       return {
         c,
         why,
         tier: pt ? 2 : any.length ? 3 : lk ? 4 : 5,
         v:
           (pt ? 8 + c.pt / 60 : 0) +
-          fresh.length * 6 +
-          any.length * 3 +
+          gSum(G, fresh) * 6 +
+          gSum(G, any) * 3 +
           (lk ? lk.k.v * 4 : 0) +
           (sn ? 2.5 : 0),
       };
@@ -379,7 +401,7 @@ export const RoadSheet = ({ app }: any) => {
                   .map(({ v, i }: any) => (
                     <section key={i}>
                       <strong>
-                        {v.lv ? '휴학' : v.vac ? v.s + '방학' : v.s + (i === app.nowI ? ' (지금)' : '')}
+                        {v.lv ? '휴학' : v.vac ? v.s : v.s + (i === app.nowI ? ' (지금)' : '')}
                       </strong>
                       {s.rows[i].map((x) => (
                         <span key={x.n}>

@@ -11,7 +11,7 @@ import {
   sumCr,
   usual,
 } from '../../lib/roadmap';
-import { collOf, t1Of } from '../../lib/terms';
+import { collOf, isColl, t1Of } from '../../lib/terms';
 import {
   AKD,
   CATS,
@@ -74,6 +74,12 @@ export const ST0 = {
   p: 0,
   pick: 0,
   ret: false,
+  // 이번 학기 수강신청을 했는지. false면 이번 학기 칸은 추천 코스로 채운다
+  reg: true,
+  // 휴학했다가 돌아온 학생: 입학한 해와 마지막으로 다닌 해
+  back: false,
+  byr: 0,
+  blast: 0,
 };
 // 지어낸 활동 내역을 캡처처럼 그린 사진. 사진 읽기를 바로 해 볼 때 쓴다
 const samplePic = () =>
@@ -713,9 +719,9 @@ export const Start = (() => {
             ? `${t[0]}년 ${
                 {
                   1: '1학기',
-                  1.5: '여름',
+                  1.5: '여름방학',
                   2: '2학기',
-                  2.5: '겨울',
+                  2.5: '겨울방학',
                 }[t[1]]
               }`
             : '학기 모름',
@@ -1018,82 +1024,8 @@ export const Start = (() => {
         <div className="s-w">
           {this.head(
             '어떤 일을 하고 싶나요?',
-            '직업 이름을 적거나 분야만 골라도 돼요. 한성대 트랙과 수업으로 이어 줄게요',
+            '정하지 않아도 괜찮아요. 직업 이름을 적거나 분야만 골라도 되고, 나중에 언제든 바꿀 수 있어요',
           )}
-          <label className="s-in">
-            <span className="s-lb">목표 직업</span>
-            <input
-              id="st-job"
-              value={s.q}
-              maxLength={20}
-              autoComplete="off"
-              placeholder="예: 마케터, 큐레이터, 앱 개발"
-              onChange={(e) =>
-                this.setState({
-                  q: e.target.value,
-                })
-              }
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.nativeEvent.isComposing && hit[0]) pick(hit[0]);
-              }}
-            />
-          </label>
-          {!q && <div className="s-lb">분야로 찾기</div>}
-          {!q && (
-            <div className="s-chips" role="group" aria-label="분야">
-              {FLD.map((x) => (
-                <button
-                  key={x.k as any}
-                  className="s-c"
-                  aria-pressed={s.jf === x.k}
-                  onClick={() =>
-                    this.setState({
-                      jf: s.jf === x.k ? '' : x.k,
-                      q: '',
-                      un: false,
-                      job: '',
-                      wish: '',
-                    })
-                  }
-                >
-                  {x.n}
-                </button>
-              ))}
-            </div>
-          )}
-          <div className="s-lb" role="status">
-            {q
-              ? hit.length
-                ? `‘${q}’에 가까운 직업`
-                : `‘${q}’${josa(q, '은', '는')} 아직 보기에 없어요`
-              : f
-                ? `${f.n} 직업`
-                : '이런 직업은 어때요?'}
-          </div>
-          <div className="s-jobs">
-            {list.map((j) => (
-              <button key={j} className="s-k" aria-pressed={s.job === j} onClick={() => pick(j)}>
-                <b>{j}</b>
-                <span>{JD[j]}</span>
-              </button>
-            ))}
-            {q && !hit.includes(q) && (
-              <button
-                className="s-k s-new"
-                aria-pressed={s.wish === q}
-                onClick={() =>
-                  this.setState({
-                    wish: s.wish === q ? '' : q,
-                    job: '',
-                    un: false,
-                  })
-                }
-              >
-                <b>{`‘${q}’ 그대로 적기`}</b>
-                <span>답을 보고 어울리는 직업을 함께 보여 줄게요</span>
-              </button>
-            )}
-          </div>
           <button
             className="s-un"
             aria-pressed={s.un}
@@ -1108,8 +1040,89 @@ export const Start = (() => {
             }
           >
             <b>아직 모르겠어요</b>
-            <span>답을 모아 어울리는 직업을 먼저 보여 줄게요</span>
+            <span>
+              괜찮아요. 흥미와 관심 분야로 어울리는 길을 먼저 보여 줄게요. 1학년은 수업과 활동을 해 보며
+              정하는 때예요
+            </span>
           </button>
+          {!s.un && (
+            <>
+              <label className="s-in">
+                <span className="s-lb">목표 직업</span>
+                <input
+                  id="st-job"
+                  value={s.q}
+                  maxLength={20}
+                  autoComplete="off"
+                  placeholder="예: 마케터, 큐레이터, 앱 개발"
+                  onChange={(e) =>
+                    this.setState({
+                      q: e.target.value,
+                    })
+                  }
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.nativeEvent.isComposing && hit[0]) pick(hit[0]);
+                  }}
+                />
+              </label>
+              {!q && <div className="s-lb">분야로 찾기</div>}
+              {!q && (
+                <div className="s-chips" role="group" aria-label="분야">
+                  {FLD.map((x) => (
+                    <button
+                      key={x.k as any}
+                      className="s-c"
+                      aria-pressed={s.jf === x.k}
+                      onClick={() =>
+                        this.setState({
+                          jf: s.jf === x.k ? '' : x.k,
+                          q: '',
+                          un: false,
+                          job: '',
+                          wish: '',
+                        })
+                      }
+                    >
+                      {x.n}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="s-lb" role="status">
+                {q
+                  ? hit.length
+                    ? `‘${q}’에 가까운 직업`
+                    : `‘${q}’${josa(q, '은', '는')} 아직 보기에 없어요`
+                  : f
+                    ? `${f.n} 직업`
+                    : '이런 직업은 어때요?'}
+              </div>
+              <div className="s-jobs">
+                {list.map((j) => (
+                  <button key={j} className="s-k" aria-pressed={s.job === j} onClick={() => pick(j)}>
+                    <b>{j}</b>
+                    <span>{JD[j]}</span>
+                  </button>
+                ))}
+                {q && !hit.includes(q) && (
+                  <button
+                    className="s-k s-new"
+                    aria-pressed={s.wish === q}
+                    onClick={() =>
+                      this.setState({
+                        wish: s.wish === q ? '' : q,
+                        job: '',
+                        un: false,
+                      })
+                    }
+                  >
+                    <b>{`‘${q}’ 그대로 적기`}</b>
+                    <span>답을 보고 어울리는 직업을 함께 보여 줄게요</span>
+                  </button>
+                )}
+              </div>
+            </>
+          )}
           {this.foot(
             !ok,
             undefined,
@@ -1279,7 +1292,7 @@ export const Start = (() => {
           {this.head(
             flat ? '아직 한쪽으로 기울지 않았어요' : `${KIND6[a.k]}·${KIND6[b.k]} 흥미가 가장 높아요`,
             flat
-              ? '모든 유형의 점수가 같아요. 다시 해 보거나, 여러 활동을 해 본 뒤에 정해도 좋아요'
+              ? '모든 유형의 점수가 같아요. 다시 해 보거나, 여러 활동을 경험한 뒤에 정해도 좋아요'
               : '점수가 높을수록 그 일을 하고 싶은 마음이 커요. 능력을 뜻하지는 않아요',
           )}
           <section className="s-kd" aria-label="흥미 유형 결과">
@@ -1332,7 +1345,7 @@ export const Start = (() => {
               <div>
                 <b>내 나비의 첫 색이에요</b>
                 <p>
-                  검사에서 높게 나온 세 유형의 색으로 칠했어요. 나중에 맡은 일을 적으면 실제로 해 본 일의
+                  검사에서 높게 나온 세 유형의 색으로 칠했어요. 나중에 맡은 일을 적으면 실제로 경험한 일의
                   색으로 바뀌어요
                 </p>
               </div>
@@ -1525,7 +1538,9 @@ export const Start = (() => {
     school() {
       const s = this.state,
         R = RULES[s.ut],
-        dep = DP.find((x) => x.n === s.dept),
+        // 1학년은 단과대학까지만 골라도 된다. 그때는 그 단과대학의 트랙을 모두 열어 둔다
+        dep = DP.find((x) => x.n === s.dept) || (isColl(s.dept) ? { n: s.dept, t: t1Of(s.dept) } : null),
+        fresh = s.ut === 'new' && s.sem <= 1,
         free = s.dept === '상상력인재학부',
         all = DEPT.flatMap((c) => c.d),
         l1 = !dep ? [] : t1Of(s.dept),
@@ -1630,7 +1645,8 @@ export const Start = (() => {
                 id="st-dept"
                 value={s.dept}
                 onChange={(e) => {
-                  const x = DP.find((y) => y.n === e.target.value);
+                  const v = e.target.value,
+                    x = DP.find((y) => y.n === v) || (isColl(v) ? { n: v, t: t1Of(v) } : null);
                   this.setState({
                     dept: e.target.value,
                     t1:
@@ -1643,9 +1659,12 @@ export const Start = (() => {
                   });
                 }}
               >
-                <option value="">학부나 학과 고르기</option>
+                <option value="">{fresh ? '단과대학이나 학부 고르기' : '학부나 학과 고르기'}</option>
                 {DEPT.map((c) => (
                   <optgroup key={c.c} label={c.c}>
+                    {(fresh || s.dept === c.c) && (
+                      <option value={c.c}>{`${c.c} (학부는 아직 안 정함)`}</option>
+                    )}
                     {c.d.map((x) => (
                       <option key={x.n} value={x.n}>
                         {x.n}
@@ -1670,6 +1689,61 @@ export const Start = (() => {
               />
             </label>
           </div>
+          {!fresh && (
+            <>
+              <div className="s-chips" style={{ marginTop: '12px' }}>
+                <button
+                  className="s-c"
+                  aria-pressed={!!s.back}
+                  onClick={() => this.setState({ back: !s.back })}
+                >
+                  휴학했다가 돌아왔어요
+                </button>
+              </div>
+              {s.back && (
+                <div className="s-g2">
+                  <label className="s-in">
+                    <span className="s-lb">입학한 해</span>
+                    <select
+                      id="st-byr"
+                      value={s.byr || ''}
+                      onChange={(e) => this.setState({ byr: +e.target.value })}
+                    >
+                      <option value="">고르기</option>
+                      {[2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017].map((y) => (
+                        <option key={y} value={y}>{`${y}년 (${y % 100}학번)`}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label className="s-in">
+                    <span className="s-lb">마지막으로 다닌 해</span>
+                    <select
+                      id="st-blast"
+                      value={s.blast || ''}
+                      onChange={(e) => this.setState({ blast: +e.target.value })}
+                    >
+                      <option value="">고르기</option>
+                      {[2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017].map((y) => (
+                        <option key={y} value={y}>{`${y}년`}</option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+              )}
+              {s.back && (
+                <p className="sm" style={{ margin: '6px 0 0' }}>
+                  소속과 트랙은 지금 이름으로 골라 주세요. 예전 이름이 바뀌었다면 시작한 뒤 복학 안내에서 알려
+                  줄게요
+                </p>
+              )}
+            </>
+          )}
+          {fresh && (
+            <p className="sm" style={{ margin: '6px 0 0' }}>
+              1학년은 단과대학까지만 골라도 돼요. 학부와 트랙은 1학년 동안 수업을 들어 보고 2학년이 되기 전에
+              정해요
+            </p>
+          )}
           {dep && (
             <div className="s-g2">
               <label className="s-in">
@@ -1863,81 +1937,122 @@ export const Start = (() => {
           [s.t2, 'b'],
         ].filter(([t]) => t),
         cr = sumCr(s.took.map((n) => C[n])) + 3 * (s.a + s.b + s.x),
-        sm = this.sems(),
+        sm = this.sems() - (s.reg === false ? 1 : 0),
         top = maxCr(sm),
         warn = cr + 3 > top;
       return (
         <div className="s-w">
           {this.head(
             '지금까지 무엇을 들었나요?',
-            '이번 학기에 듣는 수업까지 골라 주세요. 남은 학점을 여기서부터 세요',
+            s.reg === false
+              ? sm
+                ? '지난 학기까지 들은 수업만 골라 주세요. 이번 학기는 추천 코스로 채워 둘게요'
+                : '아직 들은 수업이 없으면 그대로 넘어가도 돼요. 이번 학기는 추천 코스로 채워 둘게요'
+              : '이번 학기에 듣는 수업까지 골라 주세요. 남은 학점을 여기서부터 세요',
           )}
-          <div className="s-us">
-            <div>
-              <b>{`${cr} / ${top}학점`}</b>
-              <span>{`${sm}학기 동안` + (RULES[s.ut].base ? ', 인정 65학점은 따로 더해요' : '')}</span>
-            </div>
-            <button className="s-b" onClick={() => this.setState(usual(prof, s))}>
-              보통 순서로 채우기
-            </button>
-            {cr > 0 && (
+          <div className="s-lb" id="st-regl">
+            이번 학기 수강신청을 했나요?
+          </div>
+          <div className="s-chips" role="radiogroup" aria-labelledby="st-regl">
+            {[
+              [true, '했어요'],
+              [false, '아직 안 했어요'],
+            ].map(([v, n]) => (
               <button
-                className="s-b"
-                onClick={() =>
-                  this.setState({
-                    took: [],
-                    a: 0,
-                    b: 0,
-                    x: 0,
-                  })
-                }
+                key={n as any}
+                role="radio"
+                className="s-c"
+                aria-checked={s.reg === v}
+                aria-pressed={s.reg === v}
+                onClick={() => s.reg !== v && this.setState({ reg: v, took: [], a: 0, b: 0, x: 0 })}
               >
-                비우기
+                {n}
               </button>
-            )}
+            ))}
           </div>
-          <div className="s-tp s-tk">
-            {s.ut !== 'bac' &&
-              row(
-                '교양필수',
-                L.filter((c) => c.cat === '교양필수'),
-              )}
-            {s.ut !== 'bac' &&
-              row(
-                '선택필수교양',
-                L.filter((c) => c.cat === '선택필수교양'),
-              )}
-            {row(
-              '자율교양',
-              L.filter((c) => c.cat === '자율교양'),
-            )}
-            {ts
-              .filter(([t]) => HASD.includes(t))
-              .map(([t]) =>
-                row(
-                  t,
-                  L.filter((c) => isMaj(c) && trOf(c) === t),
-                ),
-              )}
-          </div>
-          <div className="s-sts">
-            {ts.filter(([t]) => !HASD.includes(t)).map(([t, k]) => step(k, t + ' 전공', 13, `${s[k]}과목`))}
-            {step('x', '목록에 없는 교양이나 선택', 20, `${s.x}과목`)}
-            <label className="s-st">
-              <span>비교과 점수</span>
-              <input
-                id="st-p"
-                inputMode="numeric"
-                value={s.p || ''}
-                placeholder="0"
-                onChange={(e) =>
-                  this.setState({
-                    p: Math.min(1600, +e.target.value.replace(/\D/g, '') || 0),
-                  })
-                }
-              />
-            </label>
-          </div>
+          {/* 1학년 1학기에 수강신청 전이면 들은 수업이 없으니 고를 것도 없다 */}
+          {s.reg === false && !sm ? (
+            <div className="s-us">
+              <div>
+                <b>아직 들은 수업이 없어요</b>
+                <span>
+                  바로 로드맵을 만들면 돼요. 이번 학기에 신청할 수업은 코스로 골라 두고, 왜 골랐는지도 알려
+                  줄게요
+                </span>
+              </div>
+            </div>
+          ) : (
+            <>
+              <div className="s-us">
+                <div>
+                  <b>{`${cr} / ${top}학점`}</b>
+                  <span>{`${sm}학기 동안` + (RULES[s.ut].base ? ', 인정 65학점은 따로 더해요' : '')}</span>
+                </div>
+                <button className="s-b" onClick={() => this.setState(usual(prof, s))}>
+                  보통 순서로 채우기
+                </button>
+                {cr > 0 && (
+                  <button
+                    className="s-b"
+                    onClick={() =>
+                      this.setState({
+                        took: [],
+                        a: 0,
+                        b: 0,
+                        x: 0,
+                      })
+                    }
+                  >
+                    비우기
+                  </button>
+                )}
+              </div>
+              <div className="s-tp s-tk">
+                {s.ut !== 'bac' &&
+                  row(
+                    '교양필수',
+                    L.filter((c) => c.cat === '교양필수'),
+                  )}
+                {s.ut !== 'bac' &&
+                  row(
+                    '선택필수교양',
+                    L.filter((c) => c.cat === '선택필수교양'),
+                  )}
+                {row(
+                  '자율교양',
+                  L.filter((c) => c.cat === '자율교양'),
+                )}
+                {ts
+                  .filter(([t]) => HASD.includes(t))
+                  .map(([t]) =>
+                    row(
+                      t,
+                      L.filter((c) => isMaj(c) && trOf(c) === t),
+                    ),
+                  )}
+              </div>
+              <div className="s-sts">
+                {ts
+                  .filter(([t]) => !HASD.includes(t))
+                  .map(([t, k]) => step(k, t + ' 전공', 13, `${s[k]}과목`))}
+                {step('x', '목록에 없는 교양이나 선택', 20, `${s.x}과목`)}
+                <label className="s-st">
+                  <span>비교과 점수</span>
+                  <input
+                    id="st-p"
+                    inputMode="numeric"
+                    value={s.p || ''}
+                    placeholder="0"
+                    onChange={(e) =>
+                      this.setState({
+                        p: Math.min(1600, +e.target.value.replace(/\D/g, '') || 0),
+                      })
+                    }
+                  />
+                </label>
+              </div>
+            </>
+          )}
           {warn && (
             <p className="s-warn">{`${sm}학기 동안 들을 수 있는 학점은 ${top}학점까지예요${sm > 1 ? '. 첫 학기는 18학점, 그다음부터는 이월을 더해 21학점까지로 계산했어요' : ''}`}</p>
           )}
@@ -1955,7 +2070,20 @@ export const Start = (() => {
       const s = this.state,
         dk = this.props.dk,
         p = profOf(s),
-        cs = combosOf(p, s),
+        cs0 = combosOf(p, s),
+        // 1학년은 트랙을 아직 정하지 않고 시작할 수 있다. 코스는 가장 잘 맞는 길로 미리 깔아 두고, 트랙 칸은 비워 둔다
+        un9 = s.ut === 'new' && s.sem <= 1 && !(s.t1 && s.t2) && cs0.length > 0,
+        cs = un9
+          ? [
+              ...cs0,
+              {
+                ...cs0[0],
+                k: '아직 안 정함',
+                s: '1학년 동안 둘러보고 2학년 전에 정해요. 코스는 첫 번째 길로 미리 깔아 둘게요',
+                un: 1,
+              },
+            ]
+          : cs0,
         ci = Math.min(s.pick, cs.length - 1),
         c = cs[ci],
         sn = (t) => t.replace(/트랙$/, ''),
@@ -2040,7 +2168,7 @@ export const Start = (() => {
             goal
               ? `${goal}까지 가는 길을 찾았어요`
               : `${nm ? nm + '님에게' : '나에게'} 어울리는 길을 찾았어요`,
-            `${r.end} 졸업까지 수업 ${nC}개${nA ? `와 활동 ${nA}개` : ''}를 골라 뒀어요`,
+            `${r.end} 졸업까지 수업 ${nC}개${nA ? `와 활동 ${nA}개` : ''}를 골라 뒀어요. 시작하면 무엇을 왜 넣었는지 학기마다 보여 줄게요`,
           )}
           <section className="pv-m" aria-label="로드맵 미리보기">
             <ol
@@ -2112,7 +2240,7 @@ export const Start = (() => {
                     }
                   >
                     <small>{q.k}</small>
-                    <b>{[q.t1, q.t2].filter(Boolean).map(sn).join(' + ')}</b>
+                    <b>{q.un ? '트랙은 나중에' : [q.t1, q.t2].filter(Boolean).map(sn).join(' + ')}</b>
                     <span>{q.s}</span>
                   </button>
                 ))}

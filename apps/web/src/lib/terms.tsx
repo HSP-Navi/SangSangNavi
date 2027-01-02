@@ -48,7 +48,7 @@ export const SEASON = {
 export const openOf = (c) => OPENS[c.n] || (c.c ? (c.term ? String(c.term) : '12') : '12여겨'),
   keyOf = (v) =>
     v.vac && !v.lv
-      ? v.s === '여름'
+      ? v.s.startsWith('여름')
         ? '여'
         : '겨'
       : String(v.term || (/(\d)학기/.exec(v.cal || '') || [0, 1])[1]);
@@ -65,9 +65,12 @@ export const shutAt = (c, v) => {
   return '';
 };
 // 1트랙은 내 단과대 안에서만. 상상력인재학부는 아직 소속을 고르기 전이라 모두 열어 둔다
-export const collOf = (dept) => (DEPT.find((c) => c.d.some((x) => x.n === dept)) || {}).c || '',
+// 1학년은 단과대학까지만 고를 수 있다(학부·학과는 아직). 그때 소속 값은 단과대학 이름이다
+export const isColl = (dept) => !!dept && DEPT.some((c) => c.c === dept);
+export const collOf = (dept) =>
+    isColl(dept) ? dept : (DEPT.find((c) => c.d.some((x) => x.n === dept)) || {}).c || '',
   t1Of = (dept) => {
-    const c = DEPT.find((q) => q.d.some((x) => x.n === dept)),
+    const c = DEPT.find((q) => q.c === dept || q.d.some((x) => x.n === dept)),
       all = DP.filter((x) => x.n !== '예술학부').flatMap((x) => x.t);
     if (!c || dept === '상상력인재학부') return all;
     if (dept === '예술학부') return c.d.find((x) => x.n === dept).t;

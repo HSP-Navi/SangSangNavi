@@ -1,3 +1,4 @@
+import { whyOf } from '../../lib/course';
 import { still9 } from '../../lib/smooth';
 import { openOf, openTx } from '../../lib/terms';
 import { JJS } from '../../lib/transcript';
@@ -73,6 +74,7 @@ export const SemCard = ({ app, c, i }: any) => {
         onClick={x.go}
         draggable={x.drag}
         onDragStart={x.ds}
+        title={past ? undefined : whyOf(app, s.rows[i].find((y) => y.n === x.n) || x, i).t}
       >
         <b>{x.n}</b>
         <i aria-hidden>{ico9(x.p, 16)}</i>
@@ -111,10 +113,12 @@ export const SemCard = ({ app, c, i }: any) => {
       </button>
     ),
     T9 = past
-      ? ['들은 수업', '한 활동']
+      ? ['수강 완료한 수업', '참여 완료한 활동']
       : now
-        ? ['듣고 있는 수업', '하고 있는 활동']
-        : ['들을 수업', '할 활동'];
+        ? s.reg === false
+          ? ['신청할 수업', '참여할 활동']
+          : ['수강 중인 수업', '참여 중인 활동']
+        : ['수강할 수업', '참여할 활동'];
   const sec = (t, r, l, a, add) => (
     <section className={a ? 'act' : ''}>
       <header>
@@ -133,6 +137,19 @@ export const SemCard = ({ app, c, i }: any) => {
   );
   return (
     <div className="sc9">
+      {here && now && s.reg === false && (
+        <div className="dd-o" style={{ marginTop: 0 }}>
+          <p style={{ margin: 0, fontSize: '14px', lineHeight: '21px' }}>
+            아직 수강신청 전이에요. 아래 수업은 신청할 때 참고하도록 코스에서 골라 둔 거예요. 신청을 마치면 실제로 신청한
+            대로 빼고 담아 주세요
+          </p>
+          <div>
+            <button className="dd-m" style={{ color: 'var(--rt)' }} onClick={() => app.setState({ reg: true })}>
+              수강신청을 마쳤어요
+            </button>
+          </div>
+        </div>
+      )}
       {nr > 0 && (
         <section className="rec9">
           <h4>{must.length ? '이 학기에 꼭 챙겨요' : '이 학기에 추천해요'}</h4>
@@ -181,6 +198,15 @@ export const SemCard = ({ app, c, i }: any) => {
         act.map(tile),
         1,
         ['활동 담기', '비교과'],
+      )}
+      {here && !past && items.length > 0 && (
+        <button
+          className="dd-m"
+          style={{ justifySelf: 'start', color: 'var(--rt)', fontSize: '14px' }}
+          onClick={() => app.cgOpen(i)}
+        >
+          왜 이렇게 짰나요? 코스 안내 보기
+        </button>
       )}
     </div>
   );

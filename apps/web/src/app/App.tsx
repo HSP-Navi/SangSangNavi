@@ -179,10 +179,12 @@ export class App extends AppCore {
     this.lg9 = false;
     this.pos = r.cu;
     this.setState({
-      rows: r.rows.map((l) =>
+      // 지난 학기는 내가 들은 것, 그 뒤는 시작하기에서 자동으로 깔아 준 코스(au). 코스 안내가 이유를 풀어 준다
+      rows: r.rows.map((l, i) =>
         l.map((x) => ({
           n: x.n,
           did: x.did || [],
+          ...(i > r.c0 ? { au: 1 } : {}),
         })),
       ),
       cu: r.cu,
@@ -190,14 +192,20 @@ export class App extends AppCore {
       ut: d.ut,
       nm,
       dept: d.dept,
-      tr1: c.t1,
-      tr2: c.t2,
+      // '아직 안 정함'을 고르면 트랙 칸은 비우고, 코스를 깔 때 쓴 길은 trTry에 남겨 안내에 쓴다
+      tr1: c.un ? '' : c.t1,
+      tr2: c.un ? '' : c.t2,
+      trTry: c.un ? [c.t1, c.t2].filter(Boolean) : null,
+      reg: d.reg !== false,
+      // 복학생이면 시작하자마자 복학 안내를 먼저 보여 준다
+      bk9: d.back ? { on: 1, yr: d.byr || 0, last: d.blast || 0 } : null,
+      bkO: !!d.back,
       goal: d.job,
       lv: [],
       asg: r.asg,
       pf: {
         'me|name': nm,
-        'me|maj': '한성대학교 ' + [c.t1, c.t2].filter(Boolean).join(', '),
+        'me|maj': '한성대학교 ' + (c.un ? d.dept : [c.t1, c.t2].filter(Boolean).join(', ')),
       },
       prs: [],
       asks: [],
@@ -213,6 +221,8 @@ export class App extends AppCore {
               pick: 0,
             },
       ph: 'in',
+      // 자동으로 깔린 코스가 무엇이고 왜 거기 있는지 바로 보여 준다
+      cgO: r.rows.some((l, i) => i > r.c0 && l.length) ? 0 : null,
       sel: r.cu,
       till: r.cu,
       okA: [],
@@ -246,6 +256,7 @@ export class App extends AppCore {
         this.setState({
           ...was,
           ...shut,
+          cgO: null,
           sub: 'navi',
           toast: '',
           prev: null,

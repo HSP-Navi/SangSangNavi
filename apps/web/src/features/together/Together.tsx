@@ -211,7 +211,7 @@ export const Senior = ({ v }: any) => {
       k,
       t: GRP[k],
       w: Math.round((r.six[k] / tot) * 100),
-      s: six[k] ? '나도 해 봄' : '나는 아직',
+      s: six[k] ? '나도 경험함' : '나는 아직',
       on: !!six[k],
     }));
   };
@@ -513,7 +513,7 @@ export const Senior = ({ v }: any) => {
           </aside>
         </div>
         <p className="ft2">
-          예시 화면. 선배, 회사, 과목 순서는 지어낸 것이고 실제 졸업생이나 회사와 관계없어요
+          선배와 회사 이야기는 예시예요. 실제 졸업생·회사와 관계없어요
         </p>
       </section>
     );
@@ -591,7 +591,7 @@ export const Senior = ({ v }: any) => {
           margin: 0,
         }}
       >
-        예시 화면. 선배와 회사 이야기는 지어낸 것이고 실제 졸업생이나 회사와 관계없어요
+        선배와 회사 이야기는 예시예요. 실제 졸업생·회사와 관계없어요
       </p>
       {rare && /near|pair|track|rare/.test(f) && (
         <div className="sr-r">
@@ -671,7 +671,7 @@ export const Senior = ({ v }: any) => {
           {svg9('M6 9l6 6 6-6')}
         </button>
       )}
-      <p className="nt">나와 닮음은 해 본 일의 비율, 맡은 일, 트랙을 견줘 셈했어요. 합격 가능성이 아니에요</p>
+      <p className="nt">나와 닮음은 경험한 일의 비율, 맡은 일, 트랙을 견줘 셈했어요. 합격 가능성이 아니에요</p>
     </section>
   );
 };
@@ -1223,7 +1223,7 @@ export const Lounge = ({ v }: any) => {
     mine9 = cl9.filter((c) => inR(c.k)),
     gl = [
       ['now', '이번 학기'],
-      ['past', '들은 수업'],
+      ['past', '수강 완료한 수업'],
       ['next', '다음 학기'],
       ['join', '찾은 방'],
     ]

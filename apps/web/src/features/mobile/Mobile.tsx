@@ -218,6 +218,9 @@ export const MobHud = ({ app, v, st, doing, svg, pad }: any) => {
                   {n}
                 </button>
               ))}
+              <button aria-pressed={false} onClick={go(() => app.openOver())}>
+                목록
+              </button>
             </div>
             {!s.fp && (
               <div className="mh-z">

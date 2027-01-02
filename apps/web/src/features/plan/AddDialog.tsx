@@ -303,7 +303,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
             {v.lv
               ? '휴학 때 할 수 있는 활동이에요'
               : v.vac
-                ? `${v.cal}방학에 할 수 있는 것만 보여요`
+                ? `${v.cal}에 할 수 있는 것만 보여요`
                 : +v.s[2] === v.term
                   ? `${v.term}학기에 열리는 수업과 활동만 보여요 (${v.cal})`
                   : `휴학해서 ${v.f}를 ${v.cal}에 다녀요. 그래서 ${v.term}학기에 열리는 것만 보여요`}

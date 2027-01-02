@@ -78,9 +78,18 @@ export const applyFix = (f: Fix) => {
 // 저장하면 화면을 새로 불러와 모든 추천을 고친 자료로 다시 계산한다
 export const saveFix = (f: Fix) => {
   const v = clean(f);
-  if (fixCount(v)) localStorage.setItem(ADMIN, JSON.stringify(v));
-  else localStorage.removeItem(ADMIN);
+  try {
+    if (fixCount(v)) localStorage.setItem(ADMIN, JSON.stringify(v));
+    else localStorage.removeItem(ADMIN);
+  } catch {
+    /* 저장할 수 없는 브라우저에서는 이번에만 쓴다 */
+  }
   applyFix(v);
 };
 
-if (typeof localStorage !== 'undefined') applyFix(readFix());
+// 저장소를 막아 둔 브라우저(앱 안 미리보기 등)에서는 localStorage를 읽기만 해도 오류가 나므로 감싼다
+try {
+  if (typeof localStorage !== 'undefined') applyFix(readFix());
+} catch {
+  /* 처음 자료 그대로 쓴다 */
+}

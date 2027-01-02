@@ -209,7 +209,11 @@ export const AdminBox = ({ Row }: { Row: any }) => {
           disabled={!saved && !n}
           onClick={() => {
             if (confirm('고친 자료를 모두 지우고 처음 자료로 되돌릴까요?')) {
-              localStorage.removeItem(ADMIN);
+              try {
+                localStorage.removeItem(ADMIN);
+              } catch {
+                /* 넘어간다 */
+              }
               done({}, '처음 자료로 되돌렸어요.');
             }
           }}

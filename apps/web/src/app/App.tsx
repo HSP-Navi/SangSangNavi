@@ -250,7 +250,7 @@ export class App extends AppCore {
       this.ease(r.cu);
     }, 80);
     if (innerWidth > 760 || this.state.obM)
-      this.say('로드맵을 학기 계획에 담았어요', () => {
+      this.say('로드맵을 학기 계획에 추가했어요', () => {
         if (!(was.prof && was.prof.imp)) backC();
         this.pos = was.sel;
         this.setState({

@@ -60,7 +60,7 @@ export const CourseBox = ({ app, fix }: any) => {
   const del = (x, k) =>
       app.ask({
         t: `${x.n}${josa(x.n, '을', '를')} 뺄까요?`,
-        d: `${app.ST[k].f} 계획에서 사라져요. 나중에 다시 담을 수 있어요`,
+        d: `${app.ST[k].f} 계획에서 사라져요. 나중에 다시 추가할 수 있어요`,
         ok: '빼기',
         go: () => app.edit((r) => (r[k] = r[k].filter((y) => y.n !== x.n)), `${x.n} 뺐음`),
       }),
@@ -79,7 +79,7 @@ export const CourseBox = ({ app, fix }: any) => {
     clear = () =>
       app.ask({
         t: '자동으로 넣은 코스를 비울까요?',
-        d: `자동으로 넣은 ${nAuto}개를 모두 빼요. 내가 담은 것과 지난 기록은 그대로예요`,
+        d: `자동으로 넣은 ${nAuto}개를 모두 빼요. 내가 추가한 것과 지난 기록은 그대로예요`,
         ok: '비우기',
         go: () => {
           app.setState({ cgO: null });

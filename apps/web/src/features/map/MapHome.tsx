@@ -164,7 +164,7 @@ export const HomeHud = ({ app, v }: any) => {
             ? s.reg === false
               ? `수강신청 전이에요. 신청할 수업 ${cs}개를 골라 뒀어요`
               : [cs && `수업 ${cs}개`, as && `활동 ${as}개`].filter(Boolean).join(', ') + ' 진행 중이에요'
-            : '아직 담은 수업이 없어요';
+            : '아직 추가한 수업이 없어요';
   const tips = (
       vac
         ? [

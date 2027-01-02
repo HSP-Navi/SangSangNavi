@@ -18,7 +18,7 @@ export const TAG = {
   free: ['빈자리', '졸업 학점을 채우려고 남겨 둔 자리. 듣고 싶은 수업으로 바꿔서 추가하기'],
   pt: ['비교과 점수', '졸업에 필요한 비교과 점수를 채움'],
   out: ['교외 활동', '학교 밖에서 해 보는 활동'],
-  mine: ['내가 고름', '직접 담은 것'],
+  mine: ['내가 고름', '직접 추가한 것'],
 } as const;
 export type TagK = keyof typeof TAG;
 /** 안내에서 꼬리표를 보여 줄 순서 */
@@ -95,7 +95,7 @@ export const whyOf = (app, x: { n: string; au?: any }, i: number) => {
     t = '자율교양이에요. 관심 가는 주제가 있으면 다른 교양으로 바꿔도 돼요';
   } else if (cat === '자유선택') {
     k = 'free';
-    t = `졸업 ${RU.need}학점을 채우려고 남겨 둔 빈자리예요. 듣고 싶은 수업이 생기면 바꿔 담으세요`;
+    t = `졸업 ${RU.need}학점을 채우려고 남겨 둔 빈자리예요. 듣고 싶은 수업이 생기면 바꿔서 추가하세요`;
   } else if (!c.c && c.pt > 0) {
     k = hit.length ? 'goal' : 'pt';
     t =
@@ -125,7 +125,7 @@ export const whyOf = (app, x: { n: string; au?: any }, i: number) => {
 /** 학기 한 장의 한 줄 요약: 그 학기에 가장 많은 꼬리표로 */
 export const semTheme = (ks: TagK[]) => {
   const n = (k) => ks.filter((q) => q === k).length;
-  if (!ks.length) return '아직 비어 있어요. 듣고 싶은 수업이나 해 보고 싶은 활동을 담아 보세요';
+  if (!ks.length) return '아직 비어 있어요. 듣고 싶은 수업이나 해 보고 싶은 활동을 추가해 보세요';
   if (n('must') + n('base') >= 2) return '교양필수와 전공기초로 바탕을 다지는 학기예요';
   if (n('req') >= 2) return '트랙 필수 수업을 챙기는 학기예요';
   if (n('goal') >= 2) return '목적지와 이어지는 일을 본격적으로 해 보는 학기예요';

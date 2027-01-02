@@ -141,7 +141,7 @@ export const Over = ({ app, dk, elRef }: any) => {
         {l.length ? (
           <ul>{[...l.filter((x) => x.c.c), ...l.filter((x) => !x.c.c)].map((x) => row(x, i))}</ul>
         ) : (
-          <p>{l0.length ? '해당하는 것이 없어요' : v.vac ? '비어 있어요' : '아직 안 담았어요'}</p>
+          <p>{l0.length ? '해당하는 것이 없어요' : v.vac ? '비어 있어요' : '아직 추가하지 않았어요'}</p>
         )}
       </div>
     );

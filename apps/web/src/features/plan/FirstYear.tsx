@@ -29,7 +29,7 @@ export const FirstBox = ({ app, fix }: any) => {
         return past(i)
           ? { t: '수강 완료', ok: 1 }
           : {
-              t: `${app.ST[i].f}에 담겨 있어요`,
+              t: `${app.ST[i].f}에 추가되어 있어요`,
               ok: 1,
               go: () => (no(), app.toSem ? app.toSem(i) : app.go(i)),
             };

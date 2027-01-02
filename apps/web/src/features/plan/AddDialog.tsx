@@ -246,7 +246,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
             )}
             {c.next && (
               <button className="ab-a" onClick={() => add(c.next)} aria-label={c.n + ' 추가'}>
-                추가
+                +추가
               </button>
             )}
           </span>
@@ -257,7 +257,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
             onClick={() => (on ? drop(c.n) : add(c))}
             aria-label={`${c.n} ${on ? '빼기' : '추가'}`}
           >
-            {on ? '추가됨 ✓' : '추가'}
+            {on ? '추가됨 ✓' : '+추가'}
           </button>
         )}
       </li>
@@ -342,7 +342,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
                   <div key={c.n} className="ab-e">
                     <div>
                       <b>{c.n}</b>
-                      <small>{w || `${app.ST[own[c.n]].f}에 담겨 있어요`}</small>
+                      <small>{w || `${app.ST[own[c.n]].f}에 추가되어 있어요`}</small>
                     </div>
                     {!w && own[c.n] > app.nowI && (!c.c || cr + c.cr <= top) && (
                       <button onClick={() => bring(c)}>이 학기로 옮기기</button>
@@ -382,7 +382,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
                     padding: '18px 4px',
                   }}
                 >
-                  이 학기에 더 담을 수 있는 것이 없어요
+                  이 학기에 더 추가할 수 있는 것이 없어요
                 </p>
               )}
               {cat === 'A' && (
@@ -409,13 +409,13 @@ export const AddBox = ({ app, score, G, did }: any) => {
           </div>
         )}
         {top > app.cap(i) && cr >= 16 && !sw && (
-          <p className="ab-n">{`앞 학기에 덜 들은 ${top - app.cap(i)}학점이 이월돼 ${top}학점까지 담을 수 있어요`}</p>
+          <p className="ab-n">{`앞 학기에 덜 들은 ${top - app.cap(i)}학점이 이월돼 ${top}학점까지 추가할 수 있어요`}</p>
         )}
         <div className="ab-c">
           {sw ? (
             <div className="ab-w" role="status">
-              <b>{`${top}학점까지 담을 수 있어요`}</b>
-              <p>{`${sw}${josa(sw, '을', '를')} 담으려면 무엇과 바꿀지 골라 주세요`}</p>
+              <b>{`${top}학점까지 추가할 수 있어요`}</b>
+              <p>{`${sw}${josa(sw, '을', '를')} 추가하려면 무엇과 바꿀지 골라 주세요`}</p>
               <button onClick={() => setSw('')}>안 바꿀래요</button>
             </div>
           ) : null}
@@ -434,7 +434,7 @@ export const AddBox = ({ app, score, G, did }: any) => {
           )}
         </div>
         <button className="bp" onClick={() => app.shut()}>
-          {nAdd ? `${nAdd}개 담고 끝내기` : '끝내기'}
+          {nAdd ? `${nAdd}개 추가하고 끝내기` : '끝내기'}
         </button>
       </div>
     </div>

@@ -99,7 +99,7 @@ export const SemCard = ({ app, c, i }: any) => {
           <b>{k.n}</b>
           <small>{k.c ? k.cr + '학점' : k.pt ? k.pt + '점' : k.cat}</small>
           <button onClick={() => recPut(app, i, k)} aria-label={`${k.n} 추가`}>
-            추가
+            +추가
           </button>
         </li>
       );
@@ -141,7 +141,7 @@ export const SemCard = ({ app, c, i }: any) => {
         <div className="dd-o" style={{ marginTop: 0 }}>
           <p style={{ margin: 0, fontSize: '14px', lineHeight: '21px' }}>
             아직 수강신청 전이에요. 아래 수업은 신청할 때 참고하도록 코스에서 골라 둔 거예요. 신청을 마치면 실제로 신청한
-            대로 빼고 담아 주세요
+            대로 빼고 추가해 주세요
           </p>
           <div>
             <button className="dd-m" style={{ color: 'var(--rt)' }} onClick={() => app.setState({ reg: true })}>
@@ -161,7 +161,7 @@ export const SemCard = ({ app, c, i }: any) => {
                 <b>{q.n}</b>
                 <small>{q.m.split(', ')[0]}</small>
                 <button onClick={q.go} aria-label={q.aria}>
-                  추가
+                  +추가
                 </button>
               </li>
             ))}

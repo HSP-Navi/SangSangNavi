@@ -337,7 +337,7 @@ export const Senior = ({ v }: any) => {
             {r.say && <blockquote>{r.say}</blockquote>}
             <div className="sr-ph">
               <h2 className="h2">{r.c ? '추천 순서' : '이렇게 들었어요'}</h2>
-              <p className="sm">{`${names.length}개 중 나도 했거나 담은 것 ${names.length - neo.length}개, 새로운 것 ${neo.length}개`}</p>
+              <p className="sm">{`${names.length}개 중 나도 했거나 추가한 것 ${names.length - neo.length}개, 새로운 것 ${neo.length}개`}</p>
             </div>
             <ol className="sr-p">
               {r.p.map(([t, l]) => (
@@ -382,7 +382,7 @@ export const Senior = ({ v }: any) => {
                       : '모두 내 계획에 있어요'}
                 </b>
                 <p className="sm">
-                  열리는 학기와 18학점 한도를 지켜 앞으로의 학기에 나눠 담아요. 다른 트랙 수업은 자유선택으로
+                  열리는 학기와 18학점 한도를 지켜 앞으로의 학기에 나눠 추가해요. 다른 트랙 수업은 자유선택으로
                   들어가요
                 </p>
               </div>
@@ -1350,7 +1350,7 @@ export const Lounge = ({ v }: any) => {
                       )
                     );
                   })}
-                  {!all.length && <p className="sm">학기 계획에 수업을 담으면 방이 생겨요</p>}
+                  {!all.length && <p className="sm">학기 계획에 수업을 추가하면 방이 생겨요</p>}
                 </>
               )}
             </div>

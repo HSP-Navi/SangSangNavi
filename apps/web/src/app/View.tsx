@@ -1059,7 +1059,7 @@ export function View({ v }: any) {
                                       fontWeight: '700',
                                     }}
                                   >
-                                    추가
+                                    +추가
                                   </button>
                                 </div>
                               ))}
@@ -1247,7 +1247,7 @@ export function View({ v }: any) {
                                       fontWeight: '700',
                                     }}
                                   >
-                                    추가
+                                    +추가
                                   </button>
                                 </div>
                               ))}
@@ -4886,7 +4886,7 @@ export function View({ v }: any) {
                       >
                         {v.dl?.off?.length ? (
                           <div className="doff">
-                            <b>이 학기에는 담을 수 없어요</b>
+                            <b>이 학기에는 추가할 수 없어요</b>
                             {v.dl.off.map((t) => (
                               <p key={t}>{t}</p>
                             ))}
@@ -5547,7 +5547,7 @@ export function View({ v }: any) {
                                   marginBottom: '6px',
                                 }}
                               >
-                                방금 담은 것
+                                방금 추가한 것
                               </div>
                               <div
                                 style={{

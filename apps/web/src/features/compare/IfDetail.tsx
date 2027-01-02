@@ -164,7 +164,7 @@ export const whyItems = (x: any, b: any, isC: boolean) => {
     r.via
       .filter((v) => !v.c)
       .forEach((v) =>
-        link.push({ lv: 'turn', t: `${W0(v.t)} 일을 해 볼 활동을 아직 못 찾았어요`, d: '교내외 활동을 직접 찾아 담아 보세요' }),
+        link.push({ lv: 'turn', t: `${W0(v.t)} 일을 해 볼 활동을 아직 못 찾았어요`, d: '교내외 활동을 직접 찾아 추가해 보세요' }),
       );
     const tr = [x.q.t1, x.q.t2].filter(Boolean);
     if (x.cls.length && tr.length)

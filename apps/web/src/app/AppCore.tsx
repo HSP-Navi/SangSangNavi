@@ -541,7 +541,7 @@ export class AppCore extends React.Component<any, any> {
       this.forceUpdate();
       this.ease(cu);
     }, 60);
-    this.say('준비됐어요. 지금까지 들은 수업부터 담아 보세요', () => {
+    this.say('준비됐어요. 지금까지 들은 수업부터 추가해 보세요', () => {
       this.pos = (keep as any).sel;
       this.setState({
         ...keep,
@@ -616,7 +616,7 @@ export class AppCore extends React.Component<any, any> {
       till: this.nowI,
     });
     this.slideTo(i);
-    this.say('휴학을 뺐어요' + (mv.length ? `. 담은 활동 ${mv.length}개는 앞 방학으로 옮겼어요` : ''), () => {
+    this.say('휴학을 뺐어요' + (mv.length ? `. 추가한 활동 ${mv.length}개는 앞 방학으로 옮겼어요` : ''), () => {
       this.setState({
         ...was,
         item: '',
@@ -1863,7 +1863,7 @@ export class AppCore extends React.Component<any, any> {
           n,
           did: [],
         }),
-      this.ST[i].f + '에 ' + n + josa(n, '을', '를') + ' 담았어요',
+      this.ST[i].f + '에 ' + n + josa(n, '을', '를') + ' 추가했어요',
     );
     this.pop([n]);
   }
@@ -1931,7 +1931,7 @@ export class AppCore extends React.Component<any, any> {
       return this.done(
         was,
         rows,
-        `목적지를 ${j}${josa(j, '으로', '로')} 정하고 ${add.length}개를 담았어요`,
+        `목적지를 ${j}${josa(j, '으로', '로')} 정하고 ${add.length}개를 추가했어요`,
         () =>
           this.setState({
             goal: old,
@@ -2291,7 +2291,7 @@ export class AppCore extends React.Component<any, any> {
       this.setState({
         rows,
       });
-      return this.done(was, rows, `${swp.n} 대신 ${nw.join(', ')}${josa(nw[nw.length - 1], '을', '를')} 담았어요`);
+      return this.done(was, rows, `${swp.n} 대신 ${nw.join(', ')}${josa(nw[nw.length - 1], '을', '를')} 추가했어요`);
     }
     const b = new Set(rows[dlg].map((x) => x.n)),
       ad = nw.length,
@@ -2322,7 +2322,7 @@ export class AppCore extends React.Component<any, any> {
           n,
           did: [],
         }),
-      this.ST[i].f + '에 ' + n + josa(n, '을', '를') + ' 담았어요',
+      this.ST[i].f + '에 ' + n + josa(n, '을', '를') + ' 추가했어요',
     );
     this.setState({
       sel: i,
@@ -2642,7 +2642,7 @@ export class AppCore extends React.Component<any, any> {
           n,
           did: [],
         }),
-      this.ST[i].f + '에 ' + n + josa(n, '을', '를') + ' 담았어요',
+      this.ST[i].f + '에 ' + n + josa(n, '을', '를') + ' 추가했어요',
     );
   }
   // 선배가 간 길에서 내가 담을 수 있는 것만 가까운 학기부터 담는다
@@ -2669,11 +2669,11 @@ export class AppCore extends React.Component<any, any> {
           break;
         }
       });
-    if (!put.length) return this.say('담을 수 있는 것은 이미 모두 계획에 있어요');
+    if (!put.length) return this.say('추가할 수 있는 것은 이미 모두 계획에 있어요');
     this.setState({
       rows,
     });
-    this.done(s.rows, rows, put.length + '개를 계획에 담았어요');
+    this.done(s.rows, rows, put.length + '개를 계획에 추가했어요');
   }
   pages(x) {
     const RQ1 = reqOf(this, this.state.tr1),
@@ -2898,8 +2898,8 @@ export class AppCore extends React.Component<any, any> {
         'new',
         1,
         '시작',
-        '지금까지 들은 수업을 담아 보세요',
-        '담을수록 남은 학점이 정확해져요',
+        '지금까지 들은 수업을 추가해 보세요',
+        '추가할수록 남은 학점이 정확해져요',
         '수업 추가',
         () => this.openAdd(0),
       ],
@@ -2909,7 +2909,7 @@ export class AppCore extends React.Component<any, any> {
           'lowS',
           0,
           '미리 추가',
-          `졸업까지 ${needC}학점을 더 담으면 돼요`,
+          `졸업까지 ${needC}학점을 더 추가하면 돼요`,
           `${this.ST[lowT].f}부터 채워 볼까요?`,
           '수업 추가',
           () => this.openAdd(lowT),
@@ -2930,7 +2930,7 @@ export class AppCore extends React.Component<any, any> {
           0,
           '미리 추가',
           `비교과를 ${needP}점 더 모으면 돼요`,
-          '계획에 담은 활동까지 더한 점수예요',
+          '계획에 추가한 활동까지 더한 점수예요',
           '활동 추가',
           () => this.openAdd(PH === 'in' ? this.CU : Math.min(this.L, this.nowI + 1), '비교과'),
         ],
@@ -2964,7 +2964,7 @@ export class AppCore extends React.Component<any, any> {
         1,
         '순서',
         `${lateP}${josa(lateP, '을', '를')} 먼저 들으면 좋아요`,
-        `${this.ST[late.i].s}에 담은 ${late.n}${josa(late.n, '이', '가')} 어렵게 느껴질 수 있어요`,
+        `${this.ST[late.i].s}에 추가한 ${late.n}${josa(late.n, '이', '가')} 어렵게 느껴질 수 있어요`,
         lateI >= 0 ? `${this.ST[lateI].s}에 먼저 추가` : '계획에서 보기',
         lateI >= 0
           ? () => {
@@ -2974,7 +2974,7 @@ export class AppCore extends React.Component<any, any> {
                     n: lateP,
                     did: [],
                   }),
-                this.ST[lateI].f + '에 ' + lateP + josa(lateP, '을', '를') + ' 담았어요',
+                this.ST[lateI].f + '에 ' + lateP + josa(lateP, '을', '를') + ' 추가했어요',
               );
               this.pop([lateP]);
             }
@@ -2986,7 +2986,7 @@ export class AppCore extends React.Component<any, any> {
         '목적지',
         `‘${W[noPlan[0]][1]}’ 일을 해 볼 곳이 아직 없어요`,
         `${goal}${josa(goal, '이', '가')} 하는 일 중 하나예요`,
-        '담으러 가기',
+        '추가하러 가기',
         () => this.addFor(noPlan[0]),
       ],
       ...soon,
@@ -4020,7 +4020,7 @@ export class AppCore extends React.Component<any, any> {
             : []),
           {
             k: '다음 학기',
-            v: nxt.join(', ') || '아직 담지 않음',
+            v: nxt.join(', ') || '아직 추가하지 않음',
           },
           ...(s.af.some((q) => q.trim())
             ? [
@@ -4141,7 +4141,7 @@ export class AppCore extends React.Component<any, any> {
                 s: lw
                   ? `${this.ST[lw.i].f} '${lw.n}'에서 ${lw.i === this.nowI ? '하는 중' : '할 예정'}`
                   : '아직 계획에 없어요',
-                a: lw ? '계획 보기' : '담으러 가기',
+                a: lw ? '계획 보기' : '추가하러 가기',
                 go: () => (lw ? this.goHomeItem(lw.i, lw.n) : this.addFor(lack)),
               }
             : null,
@@ -4555,7 +4555,7 @@ export class AppCore extends React.Component<any, any> {
                 ', ' +
                 {
                   done: x.c.c ? '수강 완료' : '참여 완료',
-                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? (this.state.reg === false ? '신청할 수업' : '수강 중') : '참여 중') : '담은 계획',
+                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? (this.state.reg === false ? '신청할 수업' : '수강 중') : '참여 중') : '추가한 계획',
                   rec: '추천',
                   wait: '맡은 일 안 적음',
                 }[s],
@@ -4584,7 +4584,7 @@ export class AppCore extends React.Component<any, any> {
                 ' · ' +
                 {
                   done: x.c.c ? '수강 완료' : '참여 완료',
-                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? (this.state.reg === false ? '신청할 수업' : '수강 중') : '참여 중') : '담은 계획',
+                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? (this.state.reg === false ? '신청할 수업' : '수강 중') : '참여 중') : '추가한 계획',
                   rec: '추천',
                   wait: '맡은 일 안 적음',
                 }[s],
@@ -4948,7 +4948,7 @@ export class AppCore extends React.Component<any, any> {
                       n: c.n,
                       did: [],
                     }),
-                  this.ST[i].f + '에 ' + c.n + josa(c.n, '을', '를') + ' 담았어요',
+                  this.ST[i].f + '에 ' + c.n + josa(c.n, '을', '를') + ' 추가했어요',
                 ),
               ),
           };
@@ -4975,7 +4975,7 @@ export class AppCore extends React.Component<any, any> {
         cutGo: () =>
           this.ask({
             t: '휴학을 뺄까요?',
-            d: '뒤 학기가 앞으로 당겨지고, 담은 활동은 앞 방학으로 옮겨져요',
+            d: '뒤 학기가 앞으로 당겨지고, 추가한 활동은 앞 방학으로 옮겨져요',
             ok: '휴학 빼기',
             go: () => this.lvCut(i),
           }),
@@ -5032,7 +5032,7 @@ export class AppCore extends React.Component<any, any> {
                 hit,
                 its.length,
                 '개',
-                its.length ? `담은 활동 ${its.length}개` : '담은 것 없음',
+                its.length ? `추가한 활동 ${its.length}개` : '추가한 것 없음',
               ),
               stat('만나는 유형', kinds, 6, '개', '휴학 때 해 볼 일'),
             ]
@@ -5052,7 +5052,7 @@ export class AppCore extends React.Component<any, any> {
                     its.length,
                     '개',
                     !its.length
-                      ? '담은 것 없음'
+                      ? '추가한 것 없음'
                       : dn === its.length
                         ? '모두 적었어요'
                         : past
@@ -5060,7 +5060,7 @@ export class AppCore extends React.Component<any, any> {
                           : '끝나면 적어요',
                   )
                 : goal
-                  ? stat('목적지와 이어짐', hit, its.length, '개', its.length ? '' : '담은 것 없음')
+                  ? stat('목적지와 이어짐', hit, its.length, '개', its.length ? '' : '추가한 것 없음')
                   : stat('만나는 유형', kinds, 6, '개', ''),
             ],
         aria: v.f + ' 카드 보기',
@@ -5102,7 +5102,7 @@ export class AppCore extends React.Component<any, any> {
                       '교양',
                       G9,
                       crS(G9) + '학점',
-                      v.vac ? '6학점까지 담을 수 있어요' : '아직 교양이 없어요',
+                      v.vac ? '6학점까지 추가할 수 있어요' : '아직 교양이 없어요',
                     ),
                   ],
                 },
@@ -5286,7 +5286,7 @@ export class AppCore extends React.Component<any, any> {
           s: '',
           whyT: blank.length ? '맡은 일 적기' : '돌아보기',
           why: !l.length
-            ? '담은 것이 없어요'
+            ? '추가한 것이 없어요'
             : blank.length
               ? `${blank.length}개가 비어 있어요. 적으면 건물에 불이 켜지고 나비에 색이 번져요`
               : '모두 적었어요. 나비에 색이 번졌어요',
@@ -5403,9 +5403,9 @@ export class AppCore extends React.Component<any, any> {
         pn = {
           tags: [tg(PHN === 'pre' ? '곧 개강' : '다음 학기', 1), tg(v.cal)],
           t: tb.add.length ? '이런 수업을 추천해요' : v.f,
-          s: tb.add.length ? `담은 ${cls.length}과목에 더하면 ${tb.cr}학점이에요` : '',
+          s: tb.add.length ? `추가한 ${cls.length}과목에 더하면 ${tb.cr}학점이에요` : '',
           whyT: '',
-          why: tb.add.length ? '' : '이 학기 수업을 충분히 담았어요',
+          why: tb.add.length ? '' : '이 학기 수업을 충분히 추가했어요',
           actT: '',
           acts: ((rs) =>
             tb.add
@@ -5719,7 +5719,7 @@ export class AppCore extends React.Component<any, any> {
         whyT: '',
         why:
           light === '?'
-            ? '활동을 담으면 이 길에서 만날 직업이 보여요'
+            ? '활동을 추가하면 이 길에서 만날 직업이 보여요'
             : '궁금한 일을 누르면 어떤 직업으로 이어지는지 볼 수 있어요',
         fog: 1,
         sixT: '경험한 유형',
@@ -6100,7 +6100,7 @@ export class AppCore extends React.Component<any, any> {
         idS: nf
           ? '이름과 하는 일을 고르면 이 땅에 세울 수 있어요. 나비에도 같은 색이 물들어요'
           : last
-            ? '건물이 섰어요. 이어서 담거나 다 담았으면 닫아요'
+            ? '건물이 섰어요. 이어서 추가하거나 다 추가했으면 닫아요'
             : '왼쪽에서 고르면 이 땅에 먼저 세워 보여줘요. 추가하기 전에는 계획이 바뀌지 않아요',
         bad,
         ok: g && !bad ? `${v.f}에 추가` : '',
@@ -6124,7 +6124,7 @@ export class AppCore extends React.Component<any, any> {
           aria: n + ' 다시 빼기',
         })),
         has: added.length > 0,
-        done: added.length ? `다 담았어요 (${added.length})` : '닫기',
+        done: added.length ? `다 추가했어요 (${added.length})` : '닫기',
       };
     }
     // 나비 지도: 성향(색과 역량)과 진로(트랙과 직업)를 한 화면에
@@ -6665,7 +6665,7 @@ export class AppCore extends React.Component<any, any> {
         note: cur1
           ? ''
           : goal
-            ? '바꿔도 경험한 일, 담은 계획, 졸업 학점은 그대로예요'
+            ? '바꿔도 경험한 일, 추가한 계획, 졸업 학점은 그대로예요'
             : '정한 뒤에도 언제든 바꿀 수 있어요',
         ok: cur1 ? '내비에서 길 보기' : '목적지로 정하기',
         go: () => this.toGoal(bj),
@@ -7006,7 +7006,7 @@ export class AppCore extends React.Component<any, any> {
           ? sg(
               [
                 ['rec', '추천'],
-                ['mine', '내가 담은 것'],
+                ['mine', '내가 추가한 것'],
               ],
               this.state.tmode,
               (k) =>
@@ -7066,7 +7066,7 @@ export class AppCore extends React.Component<any, any> {
                 ];
               },
               this.ST[sel].f +
-                (out.length ? ` 수업 ${out.length}개를 바꿨어요` : `에 수업 ${tb.add.length}개를 담았어요`),
+                (out.length ? ` 수업 ${out.length}개를 바꿨어요` : `에 수업 ${tb.add.length}개를 추가했어요`),
             );
             this.setState({
               tsec: at,
@@ -7179,7 +7179,7 @@ export class AppCore extends React.Component<any, any> {
         }),
       warn: fnX.length
         ? `못 들은 ${fnX.length}개는 계획에서 빠져요` +
-          (fnM.length ? `. ${fnM[0].n}${josa(fnM[0].n, '은', '는')} 전공필수라 다음에 다시 담아야 해요` : '')
+          (fnM.length ? `. ${fnM[0].n}${josa(fnM[0].n, '은', '는')} 전공필수라 다음에 다시 추가해야 해요` : '')
         : '',
       go: () => this.fnDone(),
     };

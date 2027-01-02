@@ -438,7 +438,7 @@ export const ReqBox = ({ app, t, k }: any) => {
                 onChange={(e) => setNw(e.target.value)}
               />
               <button className="bt" type="submit" disabled={!nw.trim()}>
-                추가
+                +추가
               </button>
             </div>
             {!r.n && (

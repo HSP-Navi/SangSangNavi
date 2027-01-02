@@ -153,7 +153,7 @@ export const GradeBox = ({ app, fn, fix }: any) => {
               {msg[1]}
             </p>
           )}
-          {fn.none && <p>담은 수업과 활동이 없어요</p>}
+          {fn.none && <p>추가한 수업과 활동이 없어요</p>}
           {fn.l.map((x) => (
             <div key={x.n} className="fnr">
               <span

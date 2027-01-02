@@ -420,7 +420,7 @@ const SetPick = ({ app, k, no }: any) => {
                 ? `${collOf(s.dept) || '우리 단과대'} 안에서 고를 수 있어요`
                 : k === 't2'
                   ? '학교 전체 트랙에서 고를 수 있어요'
-                  : '바꿔도 담은 계획은 그대로예요. 추천이 새 목적지에 맞춰져요'}
+                  : '바꿔도 추가한 계획은 그대로예요. 추천이 새 목적지에 맞춰져요'}
             </p>
           </div>
           <button className="dd-x" aria-label="닫기" onClick={no}>

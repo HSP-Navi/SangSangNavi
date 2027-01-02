@@ -28,3 +28,27 @@
 
 .if-h>p{margin:0;color:var(--sub);font-size:15px}.td9{margin-top:12px;border:1px solid var(--ln);border-radius:20px;overflow:hidden}.td9>div{display:grid;grid-template-columns:130px 1fr 1fr}.td9>div+div{border-top:1px solid var(--ln)}.td9 span,.td9 p,.td9 b{margin:0;padding:13px 16px;font-size:15px;line-height:23px;word-break:keep-all}.td9 span{color:var(--sub);font-size:14px}.td9 b{font-size:17px}.td9 small{display:block;font-size:14px;line-height:20px;font-weight:550;color:var(--sub)}.td9 .n{background:var(--rti)}
 @container (max-width:760px){.if-h>p{flex-basis:100%;font-size:14px}.td9>div{grid-template-columns:1fr 1fr}.td9 span{grid-column:1/-1;padding:10px 14px 0}.td9 .hd span{display:none}.td9 p,.td9 b{padding:6px 14px 12px;font-size:14px;line-height:21px}.td9 .n{background:none;color:var(--rt)}.td9 .hd .n{background:none}}
+/* 다른 길 비교: 트랙 카드와 트랙 고르기 창 */
+.ss .if-tk{position:relative;display:grid;align-content:center;gap:1px;min-height:64px;padding:10px 74px 10px 16px;border:2px solid var(--ln);border-radius:15px;background:var(--sf);color:var(--ink);text-align:left}
+.ss .if-tk:hover{border-color:var(--rt)}.if-tk small{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--rt)}.if-tk small i{font-style:normal;font-weight:600;color:var(--sub)}
+.if-tk b{overflow:hidden;font-size:17px;line-height:24px;font-weight:800;text-overflow:ellipsis;white-space:nowrap}.if-tk span{font-size:13px;color:var(--sub)}
+.if-tk u{position:absolute;right:12px;top:50%;translate:0 -50%;padding:6px 12px;border-radius:99px;background:var(--rti);color:var(--rt);font-size:14px;font-weight:800;text-decoration:none}
+.ss .if-q{align-items:stretch}.ss .if-q>.if-s{min-height:64px}.ss .if-q>.if-s select{height:64px}
+.if-rule{margin:-4px 0 0;font-size:14px;line-height:21px;color:var(--sub);word-break:keep-all}
+.tp-bk{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:20px;background:#0b12266b}
+.tp{display:flex;flex-direction:column;width:min(560px,100%);max-height:min(720px,calc(100dvh - 40px));padding:20px 20px 0;border-radius:22px;background:var(--sf);color:var(--ink);box-shadow:var(--sh)}
+.tp-hd{display:flex;align-items:center;justify-content:space-between}.tp-hd h2{margin:0;font-size:22px;font-weight:800;letter-spacing:-.03em}
+.ss .tp-c{width:44px;height:44px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font-size:24px;line-height:1}
+.tp-rule{margin:6px 0 12px;padding:10px 12px;border-radius:12px;background:var(--rti);font-size:14px;line-height:21px;color:var(--ink);word-break:keep-all}
+.tp-q{width:100%;min-height:46px}
+.tp-l{flex:1;min-height:0;overflow-y:auto;margin:12px -20px 0;padding:0 20px 20px;overscroll-behavior:contain}
+.tp-l ul{display:grid;gap:6px;margin:0;padding:0;list-style:none}.tp-l section{margin-top:16px}
+.tp-l h3{position:sticky;top:0;z-index:1;display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin:0 0 6px;padding:6px 0;background:var(--sf);font-size:15px;font-weight:800}.tp-l h3 small{font-size:13px;font-weight:650;color:var(--sub)}
+.ss .tp-r{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;width:100%;min-height:56px;padding:10px 14px;border:1px solid var(--ln);border-radius:14px;background:var(--sf);color:var(--ink);text-align:left}
+.ss .tp-r:hover:not(:disabled){border-color:var(--rt)}.ss .tp-r[aria-pressed=true]{border:2px solid var(--rt);background:var(--rti)}.ss .tp-r:disabled{opacity:.55;cursor:default}
+.tp-n{display:grid;min-width:0;flex:1 1 220px}.tp-n b{font-size:16px;font-weight:750}.tp-n small{font-size:13px;color:var(--sub)}
+.tp-tg{display:flex;flex-wrap:wrap;gap:4px}.tp-tg em{padding:2px 8px;border-radius:99px;background:var(--soft);font-size:12px;font-style:normal;font-weight:750;color:var(--sub);white-space:nowrap}
+.tp-tg .cur{background:var(--rt);color:var(--on)}.tp-tg .fit{background:var(--rti);color:var(--rt)}.tp-tg .to2{background:var(--wrt);color:var(--wr)}
+.tp-l li.no .tp-n b{color:var(--sub)}.tp-none{margin:20px 0;text-align:center;color:var(--sub)}
+@container (max-width:760px){.tp-bk{place-items:end stretch;padding:0}.tp{width:100%;max-height:88dvh;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}.ss .if-tk{min-height:60px}}
+.tp:focus{outline:0}

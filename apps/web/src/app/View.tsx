@@ -18,6 +18,7 @@ import { CourseInfo, SemCard } from '../features/plan/SemesterCard';
 import { Friends, ProfBox } from '../features/together/Friend';
 import { Lounge, Senior, tgI } from '../features/together/Together';
 import { Board } from '../features/track/Board';
+import { JobLinks } from '../components/JobLinks';
 import { AfterCard, DoneBar } from '../lib/terms';
 import { Logo, Pals } from '@sangsang/ui';
 
@@ -814,6 +815,7 @@ export function View({ v }: any) {
                         >
                           {v.pn?.s}
                         </div>
+                        {v.pn?.jobN ? <JobLinks n={v.pn.jobN} /> : null}
                       </div>
                       <MustDo app={v.app9} v={v} />
                       {v.pn?.whyA ? (
@@ -6137,6 +6139,7 @@ export function View({ v }: any) {
                       {v.pop?.trs}
                     </b>
                   </p>
+                  <JobLinks n={v.pop?.jn} />
                 </div>
                 <div
                   style={{

@@ -6,6 +6,7 @@ import { nickOf } from '../../mock/people-data';
 import { TRW } from '../../mock/start-data';
 import { RQ } from '../graduation/Requirements';
 import { TrackPick } from './TrackPick';
+import { IfDetail, whyItems } from './IfDetail';
 import { MoreDown } from '../plan/SemesterCard';
 import { ST0 } from '../start/Start';
 import { BCK, pairKey, tgI } from '../together/Together';
@@ -1647,6 +1648,23 @@ export const IfRoute = ({ v }: any) => {
               )}
             </ul>
           )}
+          {(() => {
+            const w = whyItems(x, b.x, isC).flatMap((q) => q.l),
+              ns = w.filter((i) => i.lv === 'stop').length,
+              nt = w.filter((i) => i.lv === 'turn').length;
+            return (
+              <button
+                className={'iw-go' + (ns ? ' hot' : '')}
+                onClick={() => document.getElementById('if-why')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              >
+                <span>
+                  <b>{isC ? '지금 길에서 챙길 곳' : '막히는 곳과 돌아가는 이유'}</b>
+                  <small>{ns || nt ? `막힘 ${ns} · 돌아감 ${nt} · 과목 이름과 졸업요건으로 보기` : '막히는 곳이 없어요 · 졸업요건 보기'}</small>
+                </span>
+                {tgI('M6 9l6 6 6-6', 18)}
+              </button>
+            );
+          })()}
           <div className="if-n">
             <h3>
               {isC
@@ -1749,6 +1767,7 @@ export const IfRoute = ({ v }: any) => {
       </div>
       {list.length > 1 && <MoreDown />}
       <div id="if-more">
+        <IfDetail x={x} b={b.x} isC={isC} />
         {((p, n) => p.length > 0 && n.length > 0 && <TrkDiff app={app} a={p[0]} b={n[0]} />)(
           [cur.t1, cur.t2].filter((t) => t && t !== x.q.t1 && t !== x.q.t2),
           [x.q.t1, x.q.t2].filter((t) => t && t !== cur.t1 && t !== cur.t2),

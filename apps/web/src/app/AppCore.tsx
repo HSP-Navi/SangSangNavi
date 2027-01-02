@@ -1321,6 +1321,29 @@ export class AppCore extends React.Component<any, any> {
       };
     this.raf = requestAnimationFrame(step);
   }
+  // 지도를 옮길 수 있는 범위. 크게 볼수록 지도가 넓어지므로 범위도 함께 넓힌다
+  panLim(k = this.cam.k) {
+    const f = Math.max(1, k / 0.6),
+      W = (this.state && this.state.W) || 1200,
+      H = (this.state && this.state.H) || 800;
+    return [(900 + W * 0.3) * f, (260 + H * 0.35) * f];
+  }
+  panTo(px, py) {
+    const [lx, ly] = this.panLim();
+    this.cam.px = Math.max(-lx, Math.min(lx, px));
+    this.cam.py = Math.max(-ly, Math.min(ly, py));
+  }
+  // 크기를 바꿀 때 화면 가운데(또는 손가락 사이)에 있던 곳이 그 자리에 남게 한다
+  zoomTo(k, fly = true) {
+    const c = this.cam,
+      k1 = Math.max(0.34, Math.min(1.7, k)),
+      r = k1 / (c.k || 1),
+      [lx, ly] = this.panLim(k1),
+      px = Math.max(-lx, Math.min(lx, c.px * r)),
+      py = Math.max(-ly, Math.min(ly, c.py * r));
+    if (fly) this.fly({ k: k1, px, py });
+    else Object.assign(c, { k: k1, px, py });
+  }
   // 땅 위의 점(x, z)과 높이 y를 화면 좌표로
   pj(x, y, z) {
     if (this.state.fp && !this.view) return this.fpj(x, y, z);
@@ -5444,6 +5467,7 @@ export class AppCore extends React.Component<any, any> {
         tags: [tg('목적지', 1)],
         t: goal,
         s: JD[goal],
+        jobN: goal,
         whyT: '',
         why: '',
         jobT: '이 직업이 하는 일',
@@ -6619,6 +6643,7 @@ export class AppCore extends React.Component<any, any> {
         on: !!bj && sub !== 'start',
         ov: ovl,
         trs: bj ? JT[bj].split(',').join(', ') : '',
+        jn: bj || '',
         small: ovl.hasOld ? '118px' : '150px',
         add: !cur1 && ovl.pk.length ? `추천 ${ovl.pk.length}개도 담기` : '',
         addGo: () => this.toGoal(bj, ovl.pk),
@@ -7851,17 +7876,13 @@ export class AppCore extends React.Component<any, any> {
               '크게 보기',
               'M5 12h14M12 5v14',
               () =>
-                this.fly({
-                  k: Math.min(1.7, this.cam.k * 1.3),
-                }),
+                this.zoomTo(this.cam.k * 1.3),
             ],
             [
               '작게 보기',
               'M5 12h14',
               () =>
-                this.fly({
-                  k: Math.max(0.34, this.cam.k / 1.3),
-                }),
+                this.zoomTo(this.cam.k / 1.3),
             ],
             [
               '왼쪽으로 돌리기',
@@ -7911,7 +7932,14 @@ export class AppCore extends React.Component<any, any> {
         if (e.pointerType === 'touch') tp.set(e.pointerId, [e.clientX, e.clientY]);
         if (tp.size === 2) {
           const [a, b] = [...tp.values()];
-          this.pz = [Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, this.cam.k];
+          this.pz = [
+            Math.hypot(a[0] - b[0], a[1] - b[1]) || 1,
+            this.cam.k,
+            this.cam.px,
+            this.cam.py,
+            (a[0] + b[0]) / 2,
+            (a[1] + b[1]) / 2,
+          ];
           this.dn = null;
           this.moved = true;
           return;
@@ -7925,7 +7953,21 @@ export class AppCore extends React.Component<any, any> {
         if (this.pz && tp && tp.size === 2) {
           const [a, b] = [...tp.values()];
           cancelAnimationFrame(this.raf);
-          this.cam.k = Math.max(0.34, Math.min(1.7, (this.pz[1] * Math.hypot(a[0] - b[0], a[1] - b[1])) / this.pz[0]));
+          const [d0, k0, px0, py0, mx0, my0] = this.pz,
+            k1 = Math.max(0.34, Math.min(1.7, (k0 * Math.hypot(a[0] - b[0], a[1] - b[1])) / d0)),
+            r = k1 / k0,
+            R = this.map ? this.map.getBoundingClientRect() : { left: 0, top: 0, width: 1, height: 1 },
+            z = (this.map && R.width / this.map.clientWidth) || 1,
+            VH = this.state.H * (this.state.goal ? 1 : 0.887),
+            cx = this.state.W / 2,
+            cy = VH * (this.ph9 ? 0.43 : 0.53),
+            // 손가락 사이에 있던 곳이 손가락을 따라오게: 처음 가운데와 지금 가운데를 지도 안 좌표로
+            ax = (mx0 - R.left) / z,
+            ay = (my0 - R.top) / z,
+            bx = ((a[0] + b[0]) / 2 - R.left) / z,
+            by = ((a[1] + b[1]) / 2 - R.top) / z;
+          this.cam.k = k1;
+          this.panTo(bx - cx - (ax - cx - px0) * r, by - cy - (ay - cy - py0) * r);
           this.forceUpdate();
           return;
         }
@@ -7936,8 +7978,7 @@ export class AppCore extends React.Component<any, any> {
         if (!this.moved && Math.hypot(a, b) < 5) return;
         this.moved = true;
         cancelAnimationFrame(this.raf);
-        this.cam.px = Math.max(-900, Math.min(900, this.dn[2] + a));
-        this.cam.py = Math.max(-260, Math.min(260, this.dn[3] + (e.pointerType === 'touch' && !mobOn() ? 0 : b)));
+        this.panTo(this.dn[2] + a, this.dn[3] + (e.pointerType === 'touch' && !mobOn() ? 0 : b));
         this.forceUpdate();
       },
       pu: (e) => {

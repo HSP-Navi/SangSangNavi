@@ -52,3 +52,16 @@
 .tp-l li.no .tp-n b{color:var(--sub)}.tp-none{margin:20px 0;text-align:center;color:var(--sub)}
 @container (max-width:760px){.tp-bk{place-items:end stretch;padding:0}.tp{width:100%;max-height:88dvh;border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom)}.ss .if-tk{min-height:60px}}
 .tp:focus{outline:0}
+/* 다른 길 비교: 막히는 곳과 돌아가는 이유 */
+.ss .iw-go{display:flex;align-items:center;gap:10px;width:100%;margin:4px 0 12px;padding:12px 14px;border:0;border-radius:14px;background:var(--rti);color:var(--rt);text-align:left}.iw-go span{flex:1;display:grid;min-width:0}.iw-go b{font-size:15px;font-weight:800}.iw-go small{font-size:13px;color:var(--sub)}.ss .iw-go.hot{background:var(--wrt);color:var(--wr)}
+.iw{scroll-margin-top:70px}.iw-sum{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:4px 0 14px}.iw-sum span{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:15px}.iw-sum small{flex-basis:100%;font-size:13px;color:var(--sub)}
+.iw-sum i{width:10px;height:10px;border-radius:50%}.iw-sum .iw-stop i{background:#C9362B}.iw-sum .iw-turn i{background:var(--wr)}.iw-sum .iw-note i{background:var(--rt)}
+.iw-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;align-items:start}
+.iw-s{padding:16px 18px;border:1px solid var(--ln);border-radius:16px;background:var(--sf)}.iw-s h3{margin:0 0 10px;font-size:16px;font-weight:800;color:var(--ink)}
+.iw-s>ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}.iw-s>ul>li{display:flex;gap:10px;align-items:flex-start}
+.iw-s em{flex:none;min-width:46px;padding:2px 8px;border-radius:99px;font-size:12px;font-style:normal;font-weight:800;text-align:center}
+.iw-s .iw-stop>em{background:#FDE7E4;color:#B3261E}.iw-s .iw-turn>em{background:var(--wrt);color:var(--wr)}.iw-s .iw-note>em{background:var(--rti);color:var(--rt)}
+.dk .iw-s .iw-stop>em{background:#4A1F1C;color:#FFB4AB}
+.iw-s li>div{min-width:0}.iw-s b{display:block;font-size:15px;line-height:22px;font-weight:750;color:var(--ink)}.iw-s p{margin:2px 0 0;font-size:14px;line-height:21px;color:var(--sub)}
+.iw-l{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:21px;color:var(--ink)}.iw-more{display:block!important}.iw-ok{display:block!important;font-size:14px;color:var(--rt);font-weight:700}
+@container (max-width:760px){.iw-g{grid-template-columns:minmax(0,1fr)}.iw-s{padding:14px}}

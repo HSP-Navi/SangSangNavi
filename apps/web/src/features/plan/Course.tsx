@@ -47,11 +47,13 @@ export const CourseBox = ({ app, fix }: any) => {
     [op, setOp] = React.useState(''),
     [leg, setLeg] = React.useState(false),
     road = React.useRef<HTMLOListElement>(null),
+    list = React.useRef<HTMLDivElement>(null),
     items = (k) => s.rows[k].filter((x) => C[x.n]).map((x) => ({ x, w: whyOf(app, x, k) })),
     all = sems.flatMap((k) => items(k).map((q) => ({ ...q, i: k }))),
     nAuto = all.filter((q) => q.w.src === 'auto').length;
   React.useEffect(() => {
     setOp('');
+    if (list.current) list.current.scrollTop = 0; // 학기를 바꾸면 목록은 맨 위부터
     const b = road.current && (road.current.querySelector('[aria-current="step"]') as HTMLElement);
     if (b && b.scrollIntoView) b.scrollIntoView({ block: 'nearest', inline: 'center' });
   }, [i]);
@@ -256,7 +258,7 @@ export const CourseBox = ({ app, fix }: any) => {
   const used = TAGS.filter((k) => all.some((q) => q.w.k === k));
   return (
     <div
-      className="dd"
+      className="dd cg9"
       style={{ position: fix }}
       onClick={(e) => {
         if (e.target === e.currentTarget) no();
@@ -284,7 +286,7 @@ export const CourseBox = ({ app, fix }: any) => {
             {tgI('M6 6l12 12M18 6 6 18', 20)}
           </button>
         </header>
-        <div className="dd-l">
+        <div className="cg-r9">
           <ol
             ref={road}
             aria-label="학기 로드맵"
@@ -332,6 +334,8 @@ export const CourseBox = ({ app, fix }: any) => {
               </span>
             </li>
           </ol>
+        </div>
+        <div className="dd-l" ref={list}>
           {i !== undefined && (
             <section aria-label={`${app.ST[i].f} 계획`} style={{ marginTop: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', flexWrap: 'wrap' }}>

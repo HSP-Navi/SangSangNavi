@@ -19,6 +19,7 @@
 @import './sem.css';
 @import './login.css';
 @import './mnav.css';
+@import './admin.css';
 
 /* 학교 색과 화면 색을 Tailwind에서도 쓴다. 어두운 화면에서는 저절로 바뀐다 */
 @theme inline {

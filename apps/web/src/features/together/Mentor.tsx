@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { C, CERT, CJ, J, W, josa, putC } from '../../mock/data';
 import { MWAY, MWHEN, SNC, SNR } from '../../mock/people-data';
+import { badSay, badWord, roadById } from '../../lib/adminOps';
 import { svg9 } from '../map/MapHome';
 import { recActs, recPut, recSem } from '../plan/recommend';
 import { clkOf } from './Friend';
@@ -359,7 +360,7 @@ export const MentorChat = ({ v }: any) => {
     s = a.state,
     men = s.men || [],
     m = men.find((x) => x.s === s.sid),
-    r = SNR.find((x) => x.id === s.sid),
+    r = SNR.find((x) => x.id === s.sid) || roadById(s.sid),
     [tx, setTx] = React.useState(''),
     [plus, setPlus] = React.useState(''),
     [pg, setPg] = React.useState(0),
@@ -420,6 +421,7 @@ export const MentorChat = ({ v }: any) => {
     const t = o.t.trim();
     if (!t || last.me) return;
     if (TEL.test(t)) return a.say('전화번호나 링크로 연락처를 올릴 수 없어요');
+    if (badWord(t)) return a.say(badSay(badWord(t)));
     put(m.s, (x) => ({
       ...x,
       lg: [

@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { FRIEND } from '../../mock/data';
+import { badSay, badWord } from '../../lib/adminOps';
 import { BCK, SND, TEL, tgI } from './Together';
 import { FlyI, LIVE } from './live';
 
@@ -154,6 +155,7 @@ export const Friends = ({ v }: any) => {
     const t = tx.trim();
     if (!t) return;
     if (TEL.test(t)) return a.say('전화번호나 링크로 연락처를 올릴 수 없어요');
+    if (badWord(t)) return a.say(badSay(badWord(t)));
     a.dmSend(cur, t);
     setTx('');
   };

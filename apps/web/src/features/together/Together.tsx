@@ -3,6 +3,7 @@ import { profOf } from '../../lib/roadmap';
 import { NOWT, normC } from '../../lib/transcript';
 import { C, GRP, HASD, J, kOf6 } from '../../mock/data';
 import { CRM, FRM, ICAT, MRM, RKIND, SNC, SNR, TRM, nickOf } from '../../mock/people-data';
+import { badSay, badWord } from '../../lib/adminOps';
 import { svg9 } from '../map/MapHome';
 import { mobOn } from '../mobile/Mobile';
 import { FlyPic, SeniorCard } from '../nabi/Look';
@@ -272,6 +273,7 @@ export const Senior = ({ v }: any) => {
       const t = F.q.trim();
       if (t.length < 5) return a.say('궁금한 것을 조금 더 적어 주세요');
       if (TEL.test(t)) return a.say('연락처는 적을 수 없어요. 대화는 여기서만 해요');
+    if (badWord(t)) return a.say(badSay(badWord(t)));
       const hit = bank.find((x) => x.q === t);
       a.setState({
         men: [
@@ -1072,6 +1074,7 @@ export const Lounge = ({ v }: any) => {
     const t = tx.trim();
     if (!t) return;
     if (TEL.test(t)) return a.say('전화번호나 링크로 연락처를 올릴 수 없어요');
+    if (badWord(t)) return a.say(badSay(badWord(t)));
     const k = re ? 'talk' : kd,
       m = {
         id: 'm' + Date.now(),

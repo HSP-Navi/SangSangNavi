@@ -403,7 +403,7 @@ export class App extends AppCore {
   look() {
     const dk = !!this.state.dark;
     document.documentElement.classList.toggle('night', dk);
-    document.title = (NAME[this.slug] || '') + ' | 상상나비게이션';
+    document.title = (NAME[this.slug] || '') + ' | 상상나비';
   }
   store() {
     save(this.state);

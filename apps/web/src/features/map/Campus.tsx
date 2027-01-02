@@ -27,6 +27,25 @@ export const CampusBox = ({ app, fix }: any) => {
             <small>학교 건물</small>
             <h2 id="cam-t">{n}</h2>
             <p>{c.d}</p>
+            {c.tags.length > 0 && (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', marginTop: '8px' }} aria-label="이 건물에서 할 수 있는 것">
+                {c.tags.map((t) => (
+                  <span
+                    key={t}
+                    style={{
+                      padding: '2px 10px',
+                      borderRadius: '99px',
+                      background: 'var(--rti)',
+                      color: 'var(--rt)',
+                      fontSize: '13px',
+                      fontWeight: 750,
+                    }}
+                  >
+                    {t}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
           <button className="dd-x" aria-label="닫기" onClick={no}>
             {tgI('M6 6l12 12M18 6 6 18', 20)}

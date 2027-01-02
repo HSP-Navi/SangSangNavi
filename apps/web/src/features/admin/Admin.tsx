@@ -68,6 +68,37 @@ export const parseCsv = (t: string) => {
 };
 
 // ---------- 작은 조각 ----------
+// 숫자가 0부터 올라가며 나타난다. 움직임 줄이기를 켠 사람에게는 바로 보여 준다
+const still = () => {
+  try {
+    return matchMedia('(prefers-reduced-motion: reduce)').matches;
+  } catch {
+    return true;
+  }
+};
+const Num = ({ v, f = n0, u = '' }: { v: number; f?: (n: number) => string; u?: string }) => {
+  const [n, setN] = React.useState(() => (still() ? v : 0));
+  React.useEffect(() => {
+    if (still()) return setN(v);
+    let raf = 0;
+    const t0 = performance.now(),
+      from = 0,
+      step = (t: number) => {
+        const q = Math.min(1, (t - t0) / 800),
+          e = 1 - Math.pow(1 - q, 3);
+        setN(Math.round(from + (v - from) * e));
+        if (q < 1) raf = requestAnimationFrame(step);
+      };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [v]);
+  return (
+    <>
+      <span aria-hidden="true">{f(n) + u}</span>
+      <span className="ad-sr">{f(v) + u}</span>
+    </>
+  );
+};
 const Bars = ({ t, l, tot, sub, wide }: { t: string; l: { name: string; count: number }[]; tot?: number; sub?: string; wide?: boolean }) => {
   const mx = Math.max(1, ...l.map((x) => x.count));
   return (
@@ -75,8 +106,8 @@ const Bars = ({ t, l, tot, sub, wide }: { t: string; l: { name: string; count: n
       <h3>{t}</h3>
       {sub && <p className="ad-s">{sub}</p>}
       <ul className={wide ? 'ad-bars ad-wide' : 'ad-bars'}>
-        {l.map((x) => (
-          <li key={x.name} title={`${x.name} ${n0(x.count)}명${tot ? ' (' + pc(x.count, tot) + ')' : ''}`}>
+        {l.map((x, i) => (
+          <li key={x.name} style={{ '--i': i } as React.CSSProperties} title={`${x.name} ${n0(x.count)}명${tot ? ' (' + pc(x.count, tot) + ')' : ''}`}>
             <span>{x.name}</span>
             <i>
               <b style={{ width: (x.count / mx) * 100 + '%' }} />
@@ -153,7 +184,7 @@ const Trend = ({ v, sched }: { v: ReturnType<typeof visits>; sched: Sched[] }) =
             </text>
           </g>
         ))}
-        <path className="ad-ln" d={line} />
+        <path className="ad-ln" d={line} pathLength={1} />
         {(nar ? [0, v.length - 1] : [0, Math.floor(v.length / 3), Math.floor((v.length * 2) / 3), v.length - 1]).map((i) => (
           <text key={i} className="ad-ax" x={x(i)} y={H - 6} textAnchor={i ? (i === v.length - 1 ? 'end' : 'middle') : 'start'}>
             {md(v[i].day)}
@@ -215,22 +246,30 @@ const Home = ({ sched }: { sched: Sched[] }) => {
       <div className="ad-kpi">
         <div>
           <span>쓰는 학생</span>
-          <b>{n0(o.students)}명</b>
+          <b>
+            <Num v={o.students} u="명" />
+          </b>
           <small>{`1학년 ${n0(o.grades[1])} · 4학년 ${n0(o.grades[4])}`}</small>
         </div>
         <div>
           <span>목표 직업을 정한 학생</span>
-          <b>{pc(st.set, o.students)}</b>
+          <b>
+            <Num v={Math.round((st.set / o.students) * 100)} f={String} u="%" />
+          </b>
           <small>{`찾는 중 ${pc(st.think, o.students)} · 아직 ${pc(st.none, o.students)}`}</small>
         </div>
         <div>
           <span>흥미 검사를 한 학생</span>
-          <b>{pc(o.aptitude.done, o.students)}</b>
+          <b>
+            <Num v={Math.round((o.aptitude.done / o.students) * 100)} f={String} u="%" />
+          </b>
           <small>{`건너뛴 학생 ${n0(o.aptitude.skipped)}명`}</small>
         </div>
         <div>
           <span>최근 7일 하루 평균</span>
-          <b>{n0(avg7)}명</b>
+          <b>
+            <Num v={avg7} u="명" />
+          </b>
           <small>{`90일 평균 ${n0(usual)}명 · 방학 중`}</small>
         </div>
       </div>
@@ -772,9 +811,9 @@ export const AdminPage = () => {
     },
     badge = { rep: REPORTS.filter((r) => !ops.ok.includes(r.id)).length, ask: asks().filter((q) => !ops.ans[q.id]).length } as Record<string, number>;
   React.useEffect(() => {
-    document.title = '상상나비게이션 · 학교 담당자';
+    document.title = '상상나비 · 학교 담당자';
     return () => {
-      document.title = '상상나비게이션';
+      document.title = '상상나비';
     };
   }, []);
   React.useEffect(() => {
@@ -814,11 +853,15 @@ export const AdminPage = () => {
         {SECS.map(([k, t]) => (
           <button key={k} aria-current={sec === k ? 'page' : undefined} onClick={() => setSec(k)}>
             {t}
-            {badge[k] ? <i aria-label={`${badge[k]}개 남음`}>{badge[k]}</i> : null}
+            {badge[k] ? (
+              <i key={badge[k]} aria-label={`${badge[k]}개 남음`}>
+                {badge[k]}
+              </i>
+            ) : null}
           </button>
         ))}
       </nav>
-      <main className="ad-main">
+      <main className="ad-main" key={sec}>
         <h1 tabIndex={-1} ref={h}>
           {T}
         </h1>

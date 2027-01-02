@@ -529,7 +529,7 @@ export const MobTop = ({ app }: any) => {
         {ico9('M4 7h16M4 12h16M4 17h16', 26, 2.2)}
       </button>
       <span className="mt-l">
-        <svg viewBox="166 190 480 326" role="img" aria-label="HSU 상상나비게이션">
+        <svg viewBox="166 190 480 326" role="img" aria-label="HSU 상상나비">
           {['d', 'l', 's'].map((q) => (
             <path key={q} className={'lg-' + q + '9'} d={LOGOW[q]} />
           ))}

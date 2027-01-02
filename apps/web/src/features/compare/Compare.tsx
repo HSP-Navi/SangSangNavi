@@ -6,6 +6,7 @@ import { nickOf } from '../../mock/people-data';
 import { TRW } from '../../mock/start-data';
 import { RQ } from '../graduation/Requirements';
 import { TrackPick } from './TrackPick';
+import { IfDetail, whyItems } from './IfDetail';
 import { MoreDown } from '../plan/SemesterCard';
 import { ST0 } from '../start/Start';
 import { BCK, pairKey, tgI } from '../together/Together';
@@ -1007,7 +1008,7 @@ const ifCard = async (app, o, by) => {
       },
       x = o.x;
     rr(0, 0, W, H, 0, '#FFFFFF');
-    tx('상상나비게이션', 64, 92, F(750, 30), '#0A4595');
+    tx('상상나비', 64, 92, F(750, 30), '#0A4595');
     tx((by ? by + '의 ' : '') + '진로 로드맵', W - 64, 92, F(600, 30), '#5B6178', 'right');
     const hd = x.q.g ? `${x.q.g}${josa(x.q.g, '으로', '로')} 가는 길` : '목적지를 찾는 길';
     tx(hd, 64, 178, fit(hd, W - 128, 800, 66), '#1B2138');
@@ -1647,6 +1648,23 @@ export const IfRoute = ({ v }: any) => {
               )}
             </ul>
           )}
+          {(() => {
+            const w = whyItems(x, b.x, isC).flatMap((q) => q.l),
+              ns = w.filter((i) => i.lv === 'stop').length,
+              nt = w.filter((i) => i.lv === 'turn').length;
+            return (
+              <button
+                className={'iw-go' + (ns ? ' hot' : '')}
+                onClick={() => document.getElementById('if-why')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+              >
+                <span>
+                  <b>{isC ? '지금 길에서 챙길 곳' : '막히는 곳과 돌아가는 이유'}</b>
+                  <small>{ns || nt ? `막힘 ${ns} · 돌아감 ${nt} · 과목 이름과 졸업요건으로 보기` : '막히는 곳이 없어요 · 졸업요건 보기'}</small>
+                </span>
+                {tgI('M6 9l6 6 6-6', 18)}
+              </button>
+            );
+          })()}
           <div className="if-n">
             <h3>
               {isC
@@ -1749,6 +1767,7 @@ export const IfRoute = ({ v }: any) => {
       </div>
       {list.length > 1 && <MoreDown />}
       <div id="if-more">
+        <IfDetail x={x} b={b.x} isC={isC} />
         {((p, n) => p.length > 0 && n.length > 0 && <TrkDiff app={app} a={p[0]} b={n[0]} />)(
           [cur.t1, cur.t2].filter((t) => t && t !== x.q.t1 && t !== x.q.t2),
           [x.q.t1, x.q.t2].filter((t) => t && t !== cur.t1 && t !== cur.t2),
@@ -1869,7 +1888,7 @@ export const IfRoute = ({ v }: any) => {
                 className="if-w1"
                 onClick={() =>
                   copy(
-                    `${who ? who + '의 ' : ''}진로 로드맵\n목적지: ${x.q.g || '아직 찾는 중'}\n트랙: ${o.road}\n도착: ${x.end} 졸업\n들를 곳: ${x.stops.map((q) => q.c.n).join(', ') || '없음'}\n\n내 자리에서 이 길을 계산해 보기 (상상나비게이션 > 다른 길 비교)\n${code}`,
+                    `${who ? who + '의 ' : ''}진로 로드맵\n목적지: ${x.q.g || '아직 찾는 중'}\n트랙: ${o.road}\n도착: ${x.end} 졸업\n들를 곳: ${x.stops.map((q) => q.c.n).join(', ') || '없음'}\n\n내 자리에서 이 길을 계산해 보기 (상상나비 > 다른 길 비교)\n${code}`,
                     '코드를 복사했어요',
                   )
                 }

@@ -76,7 +76,7 @@ export const AdminBox = ({ Row }: { Row: any }) => {
       a.href = URL.createObjectURL(
         new Blob([JSON.stringify(clean(f), null, 2)], { type: 'application/json' }),
       );
-      a.download = '상상나비게이션_고친자료.json';
+      a.download = '상상나비_고친자료.json';
       a.click();
       URL.revokeObjectURL(a.href);
     },

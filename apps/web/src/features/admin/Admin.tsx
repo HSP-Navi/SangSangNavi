@@ -811,9 +811,9 @@ export const AdminPage = () => {
     },
     badge = { rep: REPORTS.filter((r) => !ops.ok.includes(r.id)).length, ask: asks().filter((q) => !ops.ans[q.id]).length } as Record<string, number>;
   React.useEffect(() => {
-    document.title = '상상나비게이션 · 학교 담당자';
+    document.title = '상상나비 · 학교 담당자';
     return () => {
-      document.title = '상상나비게이션';
+      document.title = '상상나비';
     };
   }, []);
   React.useEffect(() => {

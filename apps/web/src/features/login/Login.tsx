@@ -148,6 +148,10 @@ const LgArt = () => {
       <text x={500} y={62} textAnchor="middle" className="a-x">
         {WORD9}
       </text>
+      <text x={500} y={128} textAnchor="middle" className="a-x2">
+        <tspan className="a-x2a">상상Navi</tspan>
+        <tspan className="a-x2b">gation</tspan>
+      </text>
       <image href="img/boogi-back.png" x={360} y={752} width={290} height={200} />
     </svg>
   );

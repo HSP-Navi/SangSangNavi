@@ -418,7 +418,7 @@ export const RoadSheet = ({ app }: any) => {
           ))}
           <div className="f">
             <span>파란 점은 수업, 하늘색 점은 활동</span>
-            <span>상상나비게이션</span>
+            <span>상상나비</span>
           </div>
         </div>
       </article>

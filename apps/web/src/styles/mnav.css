@@ -1,0 +1,32 @@
+/* 휴대폰 이동: 위에는 ☰ 메뉴·화면 이름, 아래(엄지가 닿는 곳)에는 지금 묶음의 탭.
+   ☰를 누르면 컴퓨터 화면의 왼쪽 메뉴가 서랍처럼 열린다 */
+@container app (max-width:760px){
+.mtop{gap:2px;padding:0 14px 0 4px}
+.ss .mt-h{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:14px;background:none;color:var(--ink)}
+.ss .mt-h:active{background:var(--soft)}
+.mtop .mt-l svg{width:34px;height:23px}
+.ss .mt-t{flex:1;min-width:0;margin:0 0 0 8px;overflow:hidden;font-size:18px;line-height:24px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;text-overflow:ellipsis;color:var(--ink)}
+.drw-bk{position:fixed;inset:0;z-index:89;padding:0;border:0;background:#0b0f2280;animation:drw-f .2s ease-out}
+.ss.drw9 .side{display:flex!important;position:fixed;top:0;bottom:0;left:0;z-index:90;width:min(300px,84vw);height:auto;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));overscroll-behavior:contain;box-shadow:10px 0 34px #0007;animation:drw-i .24s ease-out}
+.ss.drw9 .side .sub button{min-height:46px!important;font-size:16px!important}
+.ss nav.bn{gap:2px!important;padding:2px 6px calc(4px + env(safe-area-inset-bottom))!important}
+.ss nav.bn button{flex:1;min-width:0;display:grid;justify-items:center;align-content:center;gap:3px;min-height:58px!important;padding:0 2px;border:0;border-radius:12px;font-size:12.5px!important;line-height:16px!important;letter-spacing:-.02em}
+.ss nav.bn button span{max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ss nav.bn button svg{width:23px;height:23px}
+.ss nav.bn button::after{top:0;bottom:auto;width:28px;margin-left:-14px;height:3px;border-radius:0 0 4px 4px}
+}
+@keyframes drw-i{from{transform:translateX(-100%)}}
+@keyframes drw-f{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.drw-bk,.ss.drw9 .side{animation:none}}
+/* 지도 화면: 아래 탭 높이만큼 정확히 비우고, 접힌 추천 카드는 제목과 버튼만 남겨 지도를 넓게 */
+@container app (max-width:760px){
+.scr:not(.pln)>.nvb{height:calc(100dvh - 52px - 62px - env(safe-area-inset-bottom));min-height:400px}
+.ss nav.bn button{min-height:56px!important}
+.nvb .map{touch-action:none!important}
+.ss:not(.mo-inf) .inf>div:has(>h2)>div{display:none!important}
+}
+/* 접는 묶음 제목: 긴 숫자 설명이 접기 화살표와 겹치지 않게 줄을 바꾼다 */
+@container app (max-width:760px){
+.ss .mf>.mfh.ph{flex-wrap:wrap;gap:2px 10px;padding-right:34px!important}
+.ss .mf>.mfh.ph .nb{min-width:0;white-space:normal}
+}

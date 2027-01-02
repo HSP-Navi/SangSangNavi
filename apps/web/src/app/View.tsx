@@ -5,7 +5,7 @@ import { IfRoute } from '../features/compare/Compare';
 import { ReqBox } from '../features/graduation/Requirements';
 import { HomeHud, MustDo, NoteBar, PlanBtn, PrepBar } from '../features/map/MapHome';
 import { FolioEdit, FolioPager, FolioTabs, SetPage, foCur } from '../features/me/Portfolio';
-import { MobActs, MobGrip, MobMenu, MobMore, MobTabs, MobTop } from '../features/mobile/Mobile';
+import { MobActs, MobBar, MobGrip, MobMenu, MobMore, MobTabs, MobTop } from '../features/mobile/Mobile';
 import { CmpBtn, GrowBar, JobCol } from '../features/nabi/Look';
 import { AddBox } from '../features/plan/AddDialog';
 import { BackBox } from '../features/plan/BackGuide';
@@ -4675,44 +4675,7 @@ export function View({ v }: any) {
                 gap: '6px',
               }}
             >
-              {v.menu?.map((m, i0) => (
-                <button
-                  key={i0}
-                  className={m?.tf === 'var(--rt)' ? 'cur' : ''}
-                  onClick={m?.tap}
-                  aria-label={m?.n}
-                  aria-current={m?.tf === 'var(--rt)' ? 'page' : undefined}
-                  style={{
-                    flex: '1',
-                    display: 'grid',
-                    justifyItems: 'center',
-                    alignContent: 'center',
-                    gap: '1px',
-                    minHeight: '52px',
-                    border: '0',
-                    borderRadius: '12px',
-                    background: m?.tb,
-                    color: m?.tf,
-                    fontSize: '13px',
-                    lineHeight: '17px',
-                    fontWeight: '700',
-                  }}
-                >
-                  <svg
-                    width="22"
-                    height="22"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d={m?.p} />
-                  </svg>
-                </button>
-              ))}
+              <MobBar app={v.app9} />
             </nav>
           </div>
         </div>

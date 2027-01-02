@@ -13,7 +13,8 @@ export const mobCls = (s) =>
     .map((k) => ' mo-' + k)
     .join('') +
   ' pg-' +
-  (s.mpg || 'map');
+  (s.mpg || 'map') +
+  (s.drw ? ' drw9' : '');
 const mobTog = (app, k) =>
   app.setState((s) => ({
     mo: {
@@ -429,35 +430,77 @@ export const mobFold = (app) => {
     q.setAttribute('aria-expanded', o as any);
   });
 };
-// ===== 휴대폰 위쪽: 큰 메뉴 안의 화면을 탭으로 바로 옮겨 다닌다 =====
-const MTAB = {
-  home: [
-    ['map', '지도'],
-    ['plan', '학기 계획'],
-    ['grad', '졸업'],
-    ['track', '공지'],
-  ],
-  with: [
-    ['board', '꿀수다'],
-    ['senior', '선배'],
-    ['friend', '친구'],
-  ],
-  bf: [
-    ['bmap', '나비'],
-    ['port', '포트폴리오'],
-    ['info', '설정'],
-  ],
-};
+// ===== 휴대폰: 위에는 ☰ 메뉴와 화면 이름, 아래(엄지가 닿는 곳)에는 지금 묶음의 탭 =====
+const PP9 = 'M9 11a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7M2.500 20c.5-3.500 3-5.500 6.500-5.500s6 2 6.500 5.500M16 4.500a3.500 3.500 0 0 1 0 6.500M18.500 14.500c1.800.6 2.800 2.500 3 5.500',
+  BI9 = 'M12 8c-2-4-8-5-8.500-1.500C3 10 7 12 11 12c-4 0-6.500 2.500-5 5.500 1.500 2.500 4.500 0 6-3 1.500 3 4.500 5.500 6 3 1.500-3-1-5.500-5-5.500 4 0 8-2 7.500-5.500C20 3 14 4 12 8z',
+  MTAB = {
+    home: [
+      ['map', '지도', 'M20 4L4 11l7 2 2 7z'],
+      ['plan', '학기 계획', 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'],
+      ['grad', '졸업', 'M12 5L2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500'],
+      ['track', '게시판', 'M6 9a6 6 0 0 1 12 0c0 6 2.500 7.500 2.500 7.500h-17S6 15 6 9M10 20a2 2 0 0 0 4 0'],
+    ],
+    with: [
+      ['board', '꿀수다', 'M4 5h16v11h-9l-4 3.500V16H4zM8 9h8M8 12h5'],
+      ['senior', '선배', 'M12 5L2.500 9.500 12 14l9.500-4.500zM6.500 11.500V16c3 2.300 8 2.300 11 0v-4.500'],
+      ['friend', '친구', PP9],
+    ],
+    bf: [
+      ['bmap', '나비', BI9],
+      ['port', '포트폴리오', 'M4 8h16v11H4zM9 8V5h6v3M4 13h16'],
+      ['info', '설정', 'M12 4.500a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7M5 20c.5-4 3-6 7-6s6.500 2 7 6'],
+    ],
+  },
+  // 탭에 없는 화면은 가까운 묶음의 탭을 아래에 보여 준다
+  BACK9 = { rec: 'home', ifs: 'home', folio: 'home', many: 'bf', start: 'bf' },
+  TTL9 = {
+    map: '진로 내비게이션',
+    plan: '학기 계획',
+    grad: '졸업',
+    track: '트랙 게시판',
+    board: '꿀수다',
+    senior: '선배',
+    friend: '친구',
+    bmap: '나비',
+    port: '포트폴리오',
+    info: '설정',
+  };
+export const mobPg = (s) => (s.sub === 'navi' ? s.mpg || 'map' : s.sub);
+const grpOf = (pg) => Object.keys(MTAB).find((q) => MTAB[q].some((t) => t[0] === pg));
+const mobGo = (app, q) => (q === 'map' ? app.goMap() : q === 'plan' ? app.goPlan() : app.visit(q));
+const ico9 = (p, z = 24, w = 2.2) => (
+  <svg
+    width={z}
+    height={z}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={w}
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden
+  >
+    <path d={p} />
+  </svg>
+);
 export const MobTop = ({ app }: any) => {
   const s = app.state,
-    pg = s.sub === 'navi' ? s.mpg || 'map' : s.sub,
-    k = Object.keys(MTAB).find((q) => MTAB[q].some((t) => t[0] === pg)),
-    row = React.useRef(null),
-    go = (q) => (q === 'map' ? app.goMap() : q === 'plan' ? app.goPlan() : app.visit(q));
+    pg = mobPg(s),
+    k = grpOf(pg),
+    shut = () => app.setState({ drw: false });
+  // 메뉴를 열면 첫 항목으로, 닫으면 ☰ 버튼으로 초점을 옮기고 Esc로 닫는다
   React.useEffect(() => {
-    const c = row.current && row.current.querySelector('[aria-current]');
-    if (c) row.current.scrollLeft = c.offsetLeft - 60;
-  }, [pg]);
+    if (!s.drw) return;
+    const side = document.querySelector('.ss .side') as HTMLElement | null,
+      f = (e) => e.key === 'Escape' && shut();
+    side?.querySelector<HTMLElement>('button')?.focus();
+    addEventListener('keydown', f);
+    return () => {
+      removeEventListener('keydown', f);
+      document.querySelector<HTMLElement>('.mt-h')?.focus();
+    };
+  }, [s.drw]);
+  const bk = s.drw ? <button className="drw-bk" aria-label="메뉴 닫기" onClick={shut} /> : null;
   if (!k)
     return (
       <header className="hb mtop">
@@ -465,29 +508,26 @@ export const MobTop = ({ app }: any) => {
           className="mt-b"
           onClick={() => (pg === 'rec' ? app.shutOver() : pg === 'many' ? app.visit('bmap') : app.goMap())}
         >
-          <svg
-            width={24}
-            height={24}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2.4}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden
-          >
-            <path d="m15 5-7 7 7 7" />
-          </svg>
+          {ico9('m15 5-7 7 7 7', 24, 2.4)}
           {{
             rec: '한눈에 보기',
             ifs: '다른 길 비교',
             many: '사람마다 다른 나비',
           }[pg] || '뒤로'}
         </button>
+        {bk}
       </header>
     );
   return (
     <header className="hb mtop">
+      <button
+        className="mt-h"
+        aria-label="전체 메뉴"
+        aria-expanded={!!s.drw}
+        onClick={() => app.setState({ drw: !s.drw })}
+      >
+        {ico9('M4 7h16M4 12h16M4 17h16', 26, 2.2)}
+      </button>
       <span className="mt-l">
         <svg viewBox="166 190 480 326" role="img" aria-label="HSU 상상나비게이션">
           {['d', 'l', 's'].map((q) => (
@@ -495,15 +535,27 @@ export const MobTop = ({ app }: any) => {
           ))}
         </svg>
       </span>
-      <nav ref={row} aria-label="화면 고르기">
-        {MTAB[k].map(([q, n]) => (
-          <button key={q} aria-current={q === pg ? 'page' : undefined} onClick={() => go(q)}>
-            {n}
-          </button>
-        ))}
-      </nav>
+      <h1 className="mt-t">{TTL9[pg]}</h1>
+      {bk}
     </header>
   );
+};
+// 아래 탭: 지금 보고 있는 묶음(홈·함께·마이)의 화면들. 다른 묶음은 ☰ 메뉴에서 고른다
+export const MobBar = ({ app }: any) => {
+  const s = app.state,
+    pg = mobPg(s),
+    k = grpOf(pg) || BACK9[pg] || 'home';
+  return MTAB[k].map(([q, n, p]) => (
+    <button
+      key={q}
+      className={q === pg ? 'cur' : ''}
+      aria-current={q === pg ? 'page' : undefined}
+      onClick={() => mobGo(app, q)}
+    >
+      {ico9(p, 23, 2)}
+      <span>{n}</span>
+    </button>
+  ));
 };
 // 휴대폰에서는 지도, 학기 계획, 한눈에 보기가 서로 다른 화면이다
 export function installMobile(Component: any) {
@@ -537,6 +589,7 @@ export function installMobile(Component: any) {
             sub: 'navi',
             sheet: '',
             mpg: q,
+            drw: false,
             ...o,
           },
           () => {
@@ -545,6 +598,11 @@ export function installMobile(Component: any) {
             app.lay();
           },
         );
+    const vis = P.visit;
+    P.visit = function (...a) {
+      if (this.state.drw) this.setState({ drw: false });
+      return vis.apply(this, a);
+    };
     P.goPlan = function () {
       return mobOn() ? to(this, 'plan') : plan.call(this);
     };

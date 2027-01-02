@@ -94,3 +94,9 @@
 .s-c:disabled{opacity:.42;cursor:default}
 /* 고르기 버튼 바로 아래 오는 안내 상자가 버튼 테두리와 겹치지 않게 띄운다 */
 .s-chips+.s-us{margin-top:18px}
+/* 검사 건너뛰기: 작은 글자 버튼 → 누르면 경고 상자 */
+.ss .s-sk{display:block;min-height:44px;margin:-6px 0 8px -14px;padding:0 14px;border:0;background:none;color:var(--sub);font-size:15px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.s-skw{margin-top:16px;padding:18px 20px;border:1.5px solid var(--wr,#c2410c);border-radius:18px;background:var(--sf)}.s-skw b{display:block;font-size:17px;line-height:24px;font-weight:800}.s-skw p{margin:6px 0 14px;font-size:15px;line-height:23px;color:var(--sub)}.s-skw>div{display:flex;gap:8px}.ss .s-skw button{flex:1;min-height:48px}
+.s-skn{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 16px;padding:14px 18px;border-radius:16px;background:var(--pn,var(--rti));font-size:15px;line-height:22px}.s-skn span{flex:1;min-width:180px;color:var(--sub)}.ss .s-skn .s-b{flex:none;min-height:44px}
+/* 작은 휴대폰: 위쪽 '예시로 둘러보기'가 두 줄로 꺾이지 않게 */
+@media (max-width:420px){.ss .s-x{padding:0 8px;font-size:14px;white-space:nowrap}.s-top{gap:8px}}

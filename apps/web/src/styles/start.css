@@ -92,3 +92,5 @@
 @media (max-width:760px){.s-fy{gap:16px;padding:18px}.s-fy .flp{width:104px!important}}
 .pv-c,.pv-k button,.s-lr button,.s-c,.s-k{scroll-margin-bottom:120px}
 .s-c:disabled{opacity:.42;cursor:default}
+/* 고르기 버튼 바로 아래 오는 안내 상자가 버튼 테두리와 겹치지 않게 띄운다 */
+.s-chips+.s-us{margin-top:18px}

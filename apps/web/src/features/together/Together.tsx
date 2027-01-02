@@ -1223,7 +1223,7 @@ export const Lounge = ({ v }: any) => {
     mine9 = cl9.filter((c) => inR(c.k)),
     gl = [
       ['now', '이번 학기'],
-      ['past', '수강 완료한 수업'],
+      ['past', '수강 완료'],
       ['next', '다음 학기'],
       ['join', '찾은 방'],
     ]

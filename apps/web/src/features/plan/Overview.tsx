@@ -3,6 +3,7 @@ import { C, J, W, josa, tk } from '../../mock/data';
 import { reqOf } from '../graduation/Requirements';
 import { MobTabs } from '../mobile/Mobile';
 import { didDue } from './Did';
+import { ReqSum } from './ReqSum';
 import { RoadSheet } from './recommend';
 import { DT, T } from '@sangsang/ui';
 
@@ -133,7 +134,7 @@ export const Over = ({ app, dk, elRef }: any) => {
     return (
       <div key={i} className={'ov-s' + (v.vac ? ' vac' : '') + (past(i) ? ' past' : now ? ' now' : '')}>
         <button className="ov-b" onClick={() => app.toSem(i)} aria-label={`${v.f} 카드 보기`}>
-          <b>{v.lv ? '휴학' : v.vac ? v.s + '방학' : v.s}</b>
+          <b>{v.lv ? '휴학' : v.s}</b>
           {now && <em>지금</em>}
           <span>{v.vac ? (l.length ? l.length + '개' : '') : cr(l0) + '학점'}</span>
         </button>
@@ -189,6 +190,7 @@ export const Over = ({ app, dk, elRef }: any) => {
           </button>
         ))}
       </div>
+      <ReqSum app={app} />
       <div className="ov-f" role="group" aria-label="골라 보기">
         {FL.map(([k, n]) => (
           <button key={k as any} aria-pressed={fl === k} onClick={() => setFl(k)}>

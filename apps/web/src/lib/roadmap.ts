@@ -274,8 +274,10 @@ export const planOf = (p, d, t1, t2, blank?) => {
     },
     fits = (c, i, lim) => !st[i].vac && !shutAt(c, st[i]) && load(i) + c.cr <= lim;
   const even = st.map((_, i) => i).filter((i) => !st[i].vac),
-    F = even.filter((i) => blank || i > cu);
-  let c0 = cu;
+    // 수강신청 전이면 이번 학기도 추천 코스로 채운다
+    nreg = !blank && d.reg === false,
+    F = even.filter((i) => blank || i > cu || (nreg && i === cu));
+  let c0 = nreg ? cu - 1 : cu;
   // 들은 수업을 지난 학기에 나눠 놓는다
   if (d.past) {
     d.past.forEach((l, i) =>
@@ -307,7 +309,7 @@ export const planOf = (p, d, t1, t2, blank?) => {
               (_, i) => freeOf(i + 1, 3, ['d1']),
             ),
           ],
-      P = even.filter((i) => i <= cu),
+      P = even.filter((i) => (nreg ? i < cu : i <= cu)),
       rk = (c) => (c.cat === '교양필수' ? 0 : /교양/.test(c.cat) ? 1 : 2) + (Y4.includes(c.n) ? 5 : 0);
     old
       .sort((a, b) => rk(a) - rk(b))
@@ -315,7 +317,8 @@ export const planOf = (p, d, t1, t2, blank?) => {
         const i = P.find((q) =>
           fits(c, q, q === P[0] ? CR0 : Math.max(CR0, Math.min(CR1, Math.ceil(sumCr(old) / P.length)))),
         );
-        put(c, i === undefined ? P.slice().sort((a, b) => load(a) - load(b))[0] : i);
+        const j = i === undefined ? P.slice().sort((a, b) => load(a) - load(b))[0] : i;
+        if (j !== undefined) put(c, j);
       });
     if (d.act)
       actRows(d, cu).forEach(([c, i]) => {
@@ -517,7 +520,7 @@ export const planOf = (p, d, t1, t2, blank?) => {
     }),
   );
   // 활동: 비교과 점수를 채우고, 진로와 이어지는 교외활동을 더한다
-  const slots = st.map((_, i) => i).filter((i) => blank || i > cu),
+  const slots = st.map((_, i) => i).filter((i) => blank || i > cu || (nreg && i === cu)),
     acts = L.filter((c) => !c.c && !has.has(c.n)),
     gotP = () => rows.flat().reduce((q, c) => q + c.pt, 0),
     ptAt = (i) => rows[i].reduce((q, c) => q + c.pt, 0),
@@ -691,7 +694,7 @@ export const planOf = (p, d, t1, t2, blank?) => {
 // 보통 순서로 채우기: 처음부터 짠 계획에서 지금 학기까지만 가져온다
 export const usual = (p, d) => {
   const q = planOf(p, d, d.t1, d.t2, true),
-    l = q.rows.slice(0, q.cu + 1).flat(),
+    l = q.rows.slice(0, q.cu + (d.reg === false ? 0 : 1)).flat(),
     n = (t) => l.filter((c) => c.ph && c.tr === t).length;
   return {
     took: l.filter((c) => c.c && !c.ph).map((c) => c.n),

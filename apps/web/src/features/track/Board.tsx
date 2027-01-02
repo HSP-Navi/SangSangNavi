@@ -310,7 +310,7 @@ export const Board = ({ v }: any) => {
               )}
             </div>
           ))}
-          <p className="sm">트랙 변경은 여름, 겨울 방학에 신청해요. 날짜는 학사 공지를 확인하세요</p>
+          <p className="sm">트랙 변경은 여름방학, 겨울방학에 신청해요. 날짜는 학사 공지를 확인하세요</p>
           <button className="bt" onClick={v.sw}>
             2트랙을 바꾸면 어떻게 될까요?
           </button>

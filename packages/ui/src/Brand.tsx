@@ -29,7 +29,6 @@ export const Pals = ({ app, b, body, k, go }: any) => {
     st = React.useRef({
       t: 0,
       f: 0,
-      click: null,
       hop: 0,
     });
   const frame = (now, still?) => {
@@ -66,10 +65,6 @@ export const Pals = ({ app, b, body, k, go }: any) => {
         const o = app.scene && app.scene.b.find((x) => x.n === n);
         return o && app.pj(o.x, 62, o.z);
       },
-      orb = (c, r, y) => [
-        c[0] + Math.cos(t * 1.7) * r,
-        c[1] + Math.sin(t * 1.7) * r * 0.42 + Math.sin(t * 3.1) * 5 - (y || 0),
-      ],
       far = !fp && s.sel !== cur && s.sel <= L ? app.pj(app.XS[s.sel], 0, RZ(app.XS[s.sel])) : null,
       dest = s.view === 'dest' && s.goal ? app.pj(app.EX + 30, 130, RZ(app.EX) - 6) : null,
       seen = spot(s.tip) || spot(s.item);
@@ -123,25 +118,18 @@ export const Pals = ({ app, b, body, k, go }: any) => {
     A.current.style.setProperty('--h', hh + 'px');
     const bd = A.current.firstChild.nextSibling;
     bd.style.transform = `translateY(${-up}px) rotate(${rot}deg) scale(${flip * (2 - br)},${br})`;
-    // 나비: 누른 곳, 고른 건물, 고른 학기 둘레를 돌고, 아무 일이 없으면 상상부기 곁과 길 위를 오간다
+    // 나비: 지금 내 학기(상상부기 곁)에서만 천천히 맴돈다. 지금 어디쯤인지 알려 주는 표시라 멀리 날아가지 않는다
     let g;
-    const cy = t % 19;
+    const calm = (c, r, y) => [
+      c[0] + Math.cos(t * 0.9) * r,
+      c[1] + Math.sin(t * 0.9) * r * 0.36 + Math.sin(t * 1.8) * 3 - (y || 0),
+    ];
     if (still) g = [p[0] + hh * 0.95, p[1] - hh * 1.5];
-    else if (!fp && q.click && now < q.click.end) g = orb([q.click.x, q.click.y], 46, 58);
-    else if (seen && !fp) g = orb(seen, 50 * big, 52);
-    else if (dest) g = orb(dest, 52 * big, 20);
-    else if (far) g = orb(far, 80 * big, 128 * big);
-    else if (!fp && cy > 11) {
-      const u = (cy - 11) / 8,
-        x = (q as any).bx + Math.sin(u * Math.PI) * 460,
-        z = RZ(x) + Math.sin(u * Math.PI * 4) * 60,
-        w = app.pj(Math.min(x, app.XS[L]), 70, z);
-      g = [w[0], w[1] + Math.sin(t * 3) * 7];
-    } else if (fp)
+    else if (fp)
       g = sd9
-        ? orb([W * 0.5, H * 0.2], W * 0.12, 0)
-        : orb([p[0] - hh * 1.75, p[1] - hh * 2.35], hh * 0.34, 0);
-    else g = orb([p[0] + hh * 0.2, p[1] - hh * 1.55], hh * 0.95, 0);
+        ? calm([W * 0.5, H * 0.2], W * 0.06, 0)
+        : calm([p[0] - hh * 1.75, p[1] - hh * 2.35], hh * 0.22, 0);
+    else g = calm([p[0] + hh * 0.2, p[1] - hh * 1.45], hh * 0.6, 0);
     g[0] = Math.max(26, Math.min(W - 26, g[0]));
     g[1] = Math.max(34, Math.min(H - 20, g[1]));
     if ((q as any).x === undefined || still) {
@@ -180,21 +168,8 @@ export const Pals = ({ app, b, body, k, go }: any) => {
       frame(n);
     };
     r = requestAnimationFrame(tick);
-    const m = app.map,
-      up = (e) => {
-        if (app.moved || !m) return;
-        const c = m.getBoundingClientRect(),
-          z = c.width / m.clientWidth || 1;
-        st.current.click = {
-          x: (e.clientX - c.left) / z,
-          y: (e.clientY - c.top) / z,
-          end: performance.now() + 2800,
-        };
-      };
-    if (m) m.addEventListener('pointerup', up);
     return () => {
       cancelAnimationFrame(r);
-      if (m) m.removeEventListener('pointerup', up);
     };
   }, []);
   const wing = () => [

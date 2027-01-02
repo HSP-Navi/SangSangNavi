@@ -40,7 +40,7 @@ export const MapHelp = ({ no, fp }: any) => {
             background: 'var(--rt)',
             borderColor: 'var(--rt)',
           },
-          '완료',
+          '수강·참여 완료',
         )}
         {sw(
           {
@@ -48,7 +48,7 @@ export const MapHelp = ({ no, fp }: any) => {
             borderStyle: 'dashed',
             borderColor: 'var(--rt)',
           },
-          '하는 중',
+          '수강·참여 중',
         )}
         {sw(
           {
@@ -79,7 +79,7 @@ export const MapHelp = ({ no, fp }: any) => {
           ? ' 위아래로 앞뒤 학기, 왼쪽 오른쪽으로 건물 보기'
           : ' 위아래로 앞뒤 학기, 왼쪽 오른쪽으로 지도 돌리기'}
       </p>
-      <p>학교 건물의 이름은 실제이고, 자리와 모양은 길에 맞춘 거예요</p>
+      <p>학교 건물을 누르면 건물 안내와 예약 링크가 나와요</p>
     </div>
   );
 };
@@ -161,7 +161,9 @@ export const HomeHud = ({ app, v }: any) => {
         : s.ph === 'end'
           ? '이번 학기가 끝났어요'
           : cs + as
-            ? [cs && `수업 ${cs}개`, as && `활동 ${as}개`].filter(Boolean).join(', ') + ' 진행 중이에요'
+            ? s.reg === false
+              ? `수강신청 전이에요. 신청할 수업 ${cs}개를 골라 뒀어요`
+              : [cs && `수업 ${cs}개`, as && `활동 ${as}개`].filter(Boolean).join(', ') + ' 진행 중이에요'
             : '아직 담은 수업이 없어요';
   const tips = (
       vac
@@ -309,6 +311,14 @@ export const HomeHud = ({ app, v }: any) => {
               {n}
             </button>
           ))}
+          {/* 입체 지도가 느리거나 보기 어려울 때: 모든 학기를 한 장의 평면 목록으로 */}
+          <button
+            aria-pressed={false}
+            title="모든 학기를 목록으로 한눈에 보기"
+            onClick={() => app.openOver()}
+          >
+            목록
+          </button>
         </div>
       </div>
       {pad}

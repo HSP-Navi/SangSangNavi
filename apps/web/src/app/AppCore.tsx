@@ -19,7 +19,11 @@ import { DMR } from '../features/together/Friend';
 import { roomN } from '../features/together/Together';
 import { boardsOf, noticeOf } from '../features/track/Board';
 import { seedD, seedOf, seqOf } from '../lib/roadmap';
-import { SEASON, catIn, keyOf, openTx, shutAt } from '../lib/terms';
+import { SEASON, catIn, collOf, keyOf, openTx, shutAt } from '../lib/terms';
+import { rnMine } from '../lib/back';
+import { campOf } from '../lib/campus';
+import { whyOf } from '../lib/course';
+import { MEAN, coreW, fitOf, int6Of, nameOf6, readyOf, seedA } from '../lib/fit';
 import { guessW } from '../lib/transcript';
 import {
   C,
@@ -119,6 +123,12 @@ export class AppCore extends React.Component<any, any> {
     const op = OPEN[pr.open] || {},
       ph = op.ph || pr.phase || 'in';
     this.state = {
+      cgO: null,
+      swp: null,
+      fyO: false,
+      bkO: false,
+      camO: '',
+      dtip: false,
       lv: [],
       lvO: false,
       lvI: 8,
@@ -790,15 +800,23 @@ export class AppCore extends React.Component<any, any> {
         30,
       );
   }
-  saveDid(pick) {
+  saveDid(pick, like = {}, note = {}) {
     const s = this.state,
       was = {
         rows: s.rows,
         dskip: s.dskip || [],
+        pf: s.pf,
       },
+      // 돌아보기 답은 포트폴리오 칸에 바로 넣는다. 비우면 지운다
+      pf = { ...s.pf },
       next = this.didNext,
       l = this.dueDid(),
       k = l.filter((x) => (pick[x.n] || []).length).length;
+    Object.keys(note).forEach((id) => {
+      const v = (note[id] || '').trim();
+      if (v) pf[id] = v;
+      else delete pf[id];
+    });
     this.didNext = null;
     this.popEl = null;
     this.setState({
@@ -809,11 +827,13 @@ export class AppCore extends React.Component<any, any> {
             ? {
                 ...x,
                 did: pick[x.n],
+                ...(like[x.n] === undefined ? {} : { lk: like[x.n] }),
               }
             : x,
         ),
       ),
       dskip: [...was.dskip, ...l.filter((x) => !(pick[x.n] || []).length).map((x) => x.n)],
+      pf,
     });
     if (next) setTimeout(next, 40);
     else
@@ -2061,6 +2081,41 @@ export class AppCore extends React.Component<any, any> {
       i = at > 0 ? at : this.nextC;
     this.openAdd(i, '', '', W[t][1]);
   }
+  // 학교 건물 안내 열기
+  camOpen(n) {
+    this.popBack = typeof document === 'undefined' ? null : document.activeElement;
+    this.setState({
+      camO: n,
+      tip: '',
+    });
+  }
+  // 복학·이름 바뀐 것 안내 열기
+  bkOpen() {
+    this.popBack = typeof document === 'undefined' ? null : document.activeElement;
+    this.setState({
+      bkO: true,
+    });
+  }
+  // 1학년 안내 열기
+  fyOpen() {
+    this.popBack = typeof document === 'undefined' ? null : document.activeElement;
+    this.setState({
+      fyO: true,
+      cgO: null,
+    });
+  }
+  // 1학년인지: 신입생 입학이고 지금 학기가 1학년
+  get fy() {
+    const s = this.state;
+    return s.ut === 'new' && this.ST[Math.min(this.nowI, this.L)].y === 1;
+  }
+  // 코스 안내 열기. i를 주면 그 학기 장부터
+  cgOpen(i?) {
+    this.popBack = typeof document === 'undefined' ? null : document.activeElement;
+    this.setState({
+      cgO: i === undefined ? 0 : 'i' + i,
+    });
+  }
   openAdd(i, cat?, ty?, q?) {
     this.gate(i, () => this.openAdd1(i, cat, ty, q));
   }
@@ -2186,18 +2241,29 @@ export class AppCore extends React.Component<any, any> {
           }),
         30,
       );
-    const { dlg, rows } = this.state,
+    const { dlg, swp } = this.state,
       was = this.dlg0;
+    let rows = this.state.rows;
     this.dlg0 = null;
     this.setState({
       dlg: null,
       nf: null,
       added: [],
+      swp: null,
     });
     if (!was || dlg === null || was === rows) return;
     const a = new Set(was[dlg].map((x) => x.n)),
-      b = new Set(rows[dlg].map((x) => x.n)),
-      ad = [...b].filter((n) => !a.has(n)).length,
+      nw = rows[dlg].filter((x) => !a.has(x.n)).map((x) => x.n);
+    // 코스 안내의 '다른 것으로 바꾸기': 새로 담은 것이 있으면 원래 것을 빼고, 없으면 그대로 둔다
+    if (swp && swp.i === dlg && nw.length && rows[dlg].some((x) => x.n === swp.n)) {
+      rows = rows.map((r, i) => (i === dlg ? r.filter((x) => x.n !== swp.n) : r));
+      this.setState({
+        rows,
+      });
+      return this.done(was, rows, `${swp.n} 대신 ${nw.join(', ')}${josa(nw[nw.length - 1], '을', '를')} 담았어요`);
+    }
+    const b = new Set(rows[dlg].map((x) => x.n)),
+      ad = nw.length,
       rm = [...a].filter((n) => !b.has(n)).length;
     this.done(
       was,
@@ -2627,7 +2693,8 @@ export class AppCore extends React.Component<any, any> {
           c.c &&
           this.catT(c) === '전공필수' &&
           !own.has(c.n) &&
-          ((!s.tr1 && !s.tr2) || [s.tr1, s.tr2].includes(this.trk(c))),
+          // 트랙을 아직 안 정했으면 코스를 깔 때 쓴 길(trTry)로만 본다. 그것도 없으면 챙길 전공필수가 없다
+          ([s.tr1, s.tr2].some(Boolean) ? [s.tr1, s.tr2] : s.trTry || []).includes(this.trk(c)),
       ),
       blank = this.dueDid(),
       noPlan = G.filter(
@@ -2752,7 +2819,36 @@ export class AppCore extends React.Component<any, any> {
       ],
       ...(last9 ? rqs : []),
     ].filter(Boolean);
+    const rnM = rnMine([s.dept, collOf(s.dept), s.tr1, s.tr2]);
     const soon = [
+      s.bk9 && s.bk9.on
+        ? [
+            'back',
+            0,
+            '복학',
+            '쉬는 동안 바뀐 것이 있어요',
+            rnM.length ? `${rnM[0][1]} → ${rnM[0][2]}` : '바뀐 이름, 내 학번의 졸업 기준, 돌아와서 할 일',
+            '확인하기',
+            () => this.bkOpen(),
+          ]
+        : rnM.length > 0 && [
+            'rename',
+            0,
+            '이름 바뀜',
+            `2027학년도부터 ${rnM[0][1]} 이름이 바뀌어요`,
+            `${rnM[0][2]}${rnM[0][3] ? ' · ' + rnM[0][3] : ''}`,
+            '자세히 보기',
+            () => this.bkOpen(),
+          ],
+      this.fy && [
+        'first',
+        0,
+        '1학년',
+        '1학년에 꼭 듣는 수업이 있어요',
+        '교양필수 5과목, 전공기초, 선택필수교양 규칙',
+        '무엇인지 보기',
+        () => this.fyOpen(),
+      ],
       !raw.length && [
         'new',
         1,
@@ -3128,7 +3224,7 @@ export class AppCore extends React.Component<any, any> {
           .filter((y) => this.isDual(y.n))
           .map((y) => ({
             n: y.n,
-            m: `${y.c.cr}학점 · ${past0(y.i) ? '들음' : this.ST[y.i].s + (till ? '에 들을 예정' : ' 예정이라 아직 학점에 없어요')}`,
+            m: `${y.c.cr}학점 · ${past0(y.i) ? '수강 완료' : this.ST[y.i].s + (till ? '에 들을 예정' : ' 예정이라 아직 학점에 없어요')}`,
             sg: this.dual(y.n),
           })),
         duT:
@@ -3381,12 +3477,12 @@ export class AppCore extends React.Component<any, any> {
             ? ''
             : past0(y.i)
               ? y.c.c
-                ? '들음'
-                : '해 봄'
+                ? '수강 완료'
+                : '참여 완료'
               : y.i === this.nowI
                 ? y.c.c
-                  ? '듣는 중'
-                  : '하는 중'
+                  ? '수강 중'
+                  : '참여 중'
                 : this.ST[y.i].s + ' 계획';
         };
       // 자료에 없는 선배 과목은 그 트랙의 과목으로 만들어 담는다
@@ -3732,7 +3828,7 @@ export class AppCore extends React.Component<any, any> {
               ? '맡은 일로 기록함'
               : w
                 ? `${this.ST[w.i].s} '${w.n}'에서 ${w.i === this.nowI ? '하는 중' : '할 예정'}`
-                : '아직 안 해 봄',
+                : '아직 경험 없음',
           w:
             l
               .map((y) => y.n)
@@ -3754,7 +3850,7 @@ export class AppCore extends React.Component<any, any> {
         sumP = {
           isS: true,
           k: '한눈에 보기',
-          t: '이 직무에 필요한 일을 이렇게 해 봤습니다',
+          t: '이 직무에 필요한 일을 이렇게 경험했습니다',
           rows: jobRows,
         };
       const years = [1, 2, 3, 4]
@@ -3827,13 +3923,13 @@ export class AppCore extends React.Component<any, any> {
               (lvs.length ? ` (휴학 ${lvs.join(', ')})` : ''),
           },
           {
-            k: '해 본 일',
+            k: '경험한 일',
             v: names([...did]),
           },
           ...(goal
             ? [
                 {
-                  k: '아직 안 해 본 일',
+                  k: '아직 경험하지 않은 일',
                   v: names(G.filter((t) => !did.has(t))) || '없음',
                 },
               ]
@@ -3957,7 +4053,7 @@ export class AppCore extends React.Component<any, any> {
           !ed && lack
             ? {
                 k: goal + '에게 필요한 일',
-                t: W[lack][1] + ', 아직 안 해 봄',
+                t: W[lack][1] + ', 아직 경험 없음',
                 s: lw
                   ? `${this.ST[lw.i].f} '${lw.n}'에서 ${lw.i === this.nowI ? '하는 중' : '할 예정'}`
                   : '아직 계획에 없어요',
@@ -4082,8 +4178,8 @@ export class AppCore extends React.Component<any, any> {
           ['학년', this.ST[this.nowI].f, '', null],
           ['입학 유형', this.RU.nm, '', null],
           ['소속', s.dept, '', null],
-          ['1트랙', s.tr1 || '아직 안 정함', '바꿔 보기', () => this.ifOpen()],
-          ['2트랙', s.tr2 || '아직 안 정함', '바꿔 보기', () => this.ifOpen()],
+          ['1트랙', s.tr1 || '아직 안 정함', '바꾸기', () => this.ifOpen()],
+          ['2트랙', s.tr2 || '아직 안 정함', '바꾸기', () => this.ifOpen()],
           [
             '목적지',
             goal || '아직 모르겠어요',
@@ -4215,7 +4311,9 @@ export class AppCore extends React.Component<any, any> {
       all6 = cnt(rec),
       seen = KS.filter((k) => all6[k]).length,
       sd9 = (this.sd9 = this.seed9()),
-      sdA = Math.max(0, 1 - rec.length / 6);
+      sdA = seedA(rec.length),
+      // 흥미 모양: 또 해 보고 싶은지로 무게를 달리하고 처음 검사 결과를 출발점으로 섞는다. 횟수(all6)와 따로 둔다
+      int6 = int6Of(rec, sd9);
     const did = new Set(rec.flatMap((x) => x.did)),
       planned = new Set(raw.filter((x) => x.i >= this.nowI && !x.did.length).flatMap((x) => x.c.ts));
     // 추천. 목적지가 있으면 그 직업의 일, 없으면 가장 덜 해 본 색부터
@@ -4229,9 +4327,15 @@ export class AppCore extends React.Component<any, any> {
       score = (c) =>
         -away1(c) +
         (goal
-          ? c.ts.filter((t) => G.includes(t)).length * 3 +
-            c.ts.filter((t) => G.includes(t) && !did.has(t)).length * 2 +
-            (c.cat === '전공필수' ? 2 : 0)
+          ? // 목적지의 중심 일(앞쪽)일수록, 아직 안 해 본 일일수록 높게
+            c.ts.reduce((q, t) => {
+              const gi = G.indexOf(t);
+              if (gi < 0) return q;
+              const w = coreW(gi);
+              return q + w * 3 + (did.has(t) ? 0 : w * 2);
+            }, 0) +
+            (c.cat === '전공필수' ? 2 : 0) +
+            ((this.state.tr1 || this.state.tr2) && DUAL.includes(c.n) ? 1 : 0)
           : c.ts.reduce((q, t) => q + (tk(t) === least[0] ? 5 : tk(t) === least[1] ? 3 : 0), 0) +
             (/체험|워크숍|공모전/.test(c.n) ? 1 : 0));
     const recs = [];
@@ -4366,8 +4470,8 @@ export class AppCore extends React.Component<any, any> {
                 x.n +
                 ', ' +
                 {
-                  done: GRP[k] + ' 해 봄',
-                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? '듣는 중' : '하는 중') : '담은 계획',
+                  done: x.c.c ? '수강 완료' : '참여 완료',
+                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? (this.state.reg === false ? '신청할 수업' : '수강 중') : '참여 중') : '담은 계획',
                   rec: '추천',
                   wait: '맡은 일 안 적음',
                 }[s],
@@ -4395,8 +4499,8 @@ export class AppCore extends React.Component<any, any> {
                 this.ST[i].f +
                 ' · ' +
                 {
-                  done: '해 봄',
-                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? '듣는 중' : '하는 중') : '담은 계획',
+                  done: x.c.c ? '수강 완료' : '참여 완료',
+                  plan: x.i === this.nowI && PHN === 'in' ? (x.c.c ? (this.state.reg === false ? '신청할 수업' : '수강 중') : '참여 중') : '담은 계획',
                   rec: '추천',
                   wait: '맡은 일 안 적음',
                 }[s],
@@ -4502,6 +4606,40 @@ export class AppCore extends React.Component<any, any> {
       });
       pins.sort((a, b) => (a.z || 9999) - (b.z || 9999));
     }
+    // 학교 건물: 누르면 건물 안내와 예약 링크, 올리면 한 줄 설명
+    if (this.city)
+      this.city.H.forEach((o) => {
+        const c = o.n && campOf(o.n);
+        if (!c) return;
+        const t = this.pj(o.x, o.h * 1.3 + 14, o.z),
+          b = this.pj(o.x, 0, o.z);
+        if (t[0] < -9000 || b[0] < -9000 || t[0] < -40 || t[0] > MW + 40) return;
+        if (fp && (-t[2] < 170 || -t[2] > 900)) return;
+        const w = Math.max(64, o.w * b[3]),
+          top = t[1] - 16;
+        hit.push({
+          x: t[0] - w / 2,
+          y: top,
+          w,
+          h: Math.max(40, b[1] - top),
+          d: t[2] - 5000,
+          aria: `${o.n}, 건물 안내와 예약 링크`,
+          tn: o.n,
+          hov: () => this.setState({ tip: '@' + o.n }),
+          out: () => this.state.tip === '@' + o.n && this.setState({ tip: '' }),
+          go: () => {
+            if (!this.moved) this.camOpen(o.n);
+          },
+        });
+        if (tip === '@' + o.n)
+          tp = {
+            x: Math.max(132, Math.min(MW - 132, t[0])),
+            y: Math.max(112, t[1] - 16),
+            n: o.n,
+            m: c.d + (c.links.length > 1 ? ' · 눌러서 예약 링크 보기' : ' · 눌러서 자세히 보기'),
+            chips: [],
+          };
+      });
     if (goal) {
       const [wx, wz, a] = [this.EX + 30, RZ(this.EX) - 6, RA(this.EX)];
       B.push({
@@ -4964,12 +5102,15 @@ export class AppCore extends React.Component<any, any> {
           n,
           v: J[n].split(' ').filter((t) => did.has(t)).length,
           f: tk(J[n].split(' ')[0]) === k ? 1 : 0,
+          // 중심 일을 해 봤는지, 흥미 모양이 닮았는지로 같은 개수끼리 순서를 가른다
+          rd: readyOf(did, J[n]),
+          ft: fitOf(int6, J[n]),
         }))
-        .sort((a, b) => b.f - a.f || b.v - a.v)
+        .sort((a, b) => b.f - a.f || b.v - a.v || b.rd - a.rd || (b.ft.r ?? 0) - (a.ft.r ?? 0))
         .slice(0, 3)
         .map((x) => ({
           n: x.n,
-          s: `4개 중 ${x.v}개 해 봄`,
+          s: `하는 일 4개 중 ${x.v}개 경험함` + (x.ft.lv >= 2 ? ' · ' + x.ft.band : ''),
           p: T[tk(J[x.n].split(' ')[0])][7],
           k: T[tk(J[x.n].split(' ')[0])][dk ? 4 : 2],
           go: () => this.popOpen(x.n),
@@ -5077,7 +5218,7 @@ export class AppCore extends React.Component<any, any> {
               }
             : {
                 fog: l.length ? 1 : 0,
-                sixT: '이때 해 본 일',
+                sixT: '이때 경험한 일',
                 sixS: '',
                 six: lit(l.filter((x) => x.did.length)),
               }),
@@ -5111,7 +5252,7 @@ export class AppCore extends React.Component<any, any> {
             ? '휴학 때 해 보면 좋은 활동'
             : goal
               ? '방학에 해 보면 좋은 활동'
-              : '덜 해 본 일을 만나는 활동',
+              : '덜 경험한 일을 만나는 활동',
           acts: ac,
           jobT: ce.length ? (v.lv ? '휴학 때' : '방학에') + ' 준비하기 좋은 자격증' : '',
           jobs: ce.slice(0, 2).map((n) => ({
@@ -5135,7 +5276,7 @@ export class AppCore extends React.Component<any, any> {
           t: '이런 걸 추천해요',
           s: goal
             ? goal + josa(goal, '으로', '로') + ' 가는 데 도움이 되는 것부터 골랐어요'
-            : '아직 적게 해 본 일부터 골랐어요',
+            : '아직 적게 경험한 일부터 골랐어요',
           why: '',
           actT: '이번 학기에 할 수 있는 활동',
           acts: like(
@@ -5252,7 +5393,7 @@ export class AppCore extends React.Component<any, any> {
           return {
             n: W[t][1],
             s: past
-              ? '해 봄'
+              ? '경험함'
               : w
                 ? this.ST[w.i].f.replace('학년 ', '-').replace('학기', '') + ' 예정'
                 : '해 볼 곳 찾기',
@@ -5266,7 +5407,7 @@ export class AppCore extends React.Component<any, any> {
                   : this.openAdd(Math.max(this.nowI, nxt), '', tk(t)),
           };
         }),
-        act2T: G.some((t) => !did.has(t)) ? '아직 안 해 본 일을 만나는 길' : '',
+        act2T: G.some((t) => !did.has(t)) ? '아직 경험하지 않은 일을 만나는 길' : '',
         acts2: G.some((t) => !did.has(t))
           ? [
               ...like(
@@ -5284,7 +5425,7 @@ export class AppCore extends React.Component<any, any> {
         main: '',
         op: this.state.af.some((q) => q.trim()) ? '졸업 후 5년 보기' : '졸업 후 5년 적기',
         opGo: () => this.toSem(this.LZ),
-        note: '해 본 일의 기록이에요. 직업이 맞는지 알려 주는 점수는 아니에요',
+        note: '경험한 일의 기록이에요. 직업이 맞는지 알려 주는 점수는 아니에요',
       };
     } else if (show) {
       const x = show,
@@ -5346,7 +5487,7 @@ export class AppCore extends React.Component<any, any> {
           ? [
               {
                 k: '이어짐',
-                v: before[0] + '에서 해 본 일',
+                v: before[0] + '에서 경험한 일',
               },
             ]
           : []),
@@ -5370,11 +5511,13 @@ export class AppCore extends React.Component<any, any> {
               ? '추천'
               : now
                 ? c.c
-                  ? '듣는 중'
-                  : '하는 중'
+                  ? '수강 중'
+                  : '참여 중'
                 : past
                   ? x.did.length
-                    ? '해 봄'
+                    ? c.c
+                      ? '수강 완료'
+                      : '참여 완료'
                     : '맡은 일 안 적음'
                   : '계획에 있음',
             now,
@@ -5430,8 +5573,12 @@ export class AppCore extends React.Component<any, any> {
         pn = {
           ...base,
           ...upd,
-          whyT: '',
-          why: '',
+          ...(x.rec
+            ? { whyT: '', why: '' }
+            : ((w) => ({
+                whyT: w.src === 'auto' ? '왜 여기 있나요 · 자동으로 넣음' : '왜 여기 있나요 · 내가 담음',
+                why: [w.t, ...w.more].join('. '),
+              }))(whyOf(this, this.state.rows[x.i].find((y) => y.n === x.n) || x, x.i))),
           facts,
           chipT: c.c ? '이 수업에서 해 볼 일' : '이 활동에서 해 볼 일',
           chips: c.ts.map((t) => chip(t, true, false, () => {})),
@@ -5490,7 +5637,7 @@ export class AppCore extends React.Component<any, any> {
             ? '활동을 담으면 이 길에서 만날 직업이 보여요'
             : '궁금한 일을 누르면 어떤 직업으로 이어지는지 볼 수 있어요',
         fog: 1,
-        sixT: '해 본 유형',
+        sixT: '경험한 유형',
         sixS: `6개 중 ${seen}개`,
         six,
         alt: '',
@@ -5605,13 +5752,13 @@ export class AppCore extends React.Component<any, any> {
             p: 'M6 21V4h12l-2.500 4 2.500 4H6',
             v: goal
               ? nw.length
-                ? `아직 안 해 본 ‘${W[nw[0]][1]}’ 일을 해 봐요`
+                ? `아직 경험하지 않은 ‘${W[nw[0]][1]}’ 일을 해 봐요`
                 : od.length
                   ? `‘${W[od[0]][1]}’ 일을 한 번 더 해 봐요`
                   : `${goal}와 바로 이어지는 일은 없어요`
               : nc.length
                 ? `처음 만나는 색: ${nc.map((k) => GRP[k as any]).join(', ')}`
-                : '이미 해 본 색을 더 진하게 해요',
+                : '이미 경험한 색을 더 진하게 해요',
           },
           {
             k: '졸업',
@@ -5906,18 +6053,20 @@ export class AppCore extends React.Component<any, any> {
           f(x).map((t) => ({
             k: tk(t),
             n: x.n + t,
-            a,
+            a: typeof a === 'function' ? a(x) : a,
           })),
         ),
+      // 해 봤지만 별로였던 일은 색을 옅게 칠한다
+      likeA = (x) => (x.lk === -1 ? 0.45 : 1),
       dn = rec.filter((x) => x.i <= till),
       pl = till > this.nowI ? raw.filter((x) => x.i >= this.nowI && !x.did.length) : [];
-    const sdT = Math.max(0, 1 - dn.length / 6),
+    const sdT = seedA(dn.length),
       DF = [
         ...seedD(sd9, sdT),
         ...dropl(
           dn.filter((x) => x.c.c),
           (x) => x.did,
-          1,
+          likeA,
         ),
         ...dropl(
           pl.filter((x) => x.c.c),
@@ -5930,7 +6079,7 @@ export class AppCore extends React.Component<any, any> {
         ...dropl(
           dn.filter((x) => !x.c.c),
           (x) => x.did,
-          1,
+          likeA,
         ),
         ...dropl(
           pl.filter((x) => !x.c.c),
@@ -5983,8 +6132,9 @@ export class AppCore extends React.Component<any, any> {
         fg: on ? 'var(--ink)' : 'var(--sub)',
       }),
       nameOf = (c) => {
-        const q = kOf6(c);
-        return q.length ? GRP[q[0]] + ' 유형' : sd9.length ? GRP[sd9[0]] + ' 유형' : '아직 하얀 날개';
+        // 1·2위가 비슷하면 두 색을 함께 부른다 (예: 기록·정리 + 표현·창작 유형)
+        const nm = nameOf6(c);
+        return nm || (sd9.length ? GRP[sd9[0]] + ' 유형' : '아직 하얀 날개');
       };
     // 날개 옆 이름표: 색이 가장 모인 자리에서 선을 뽑는다
     const tags = [];
@@ -6059,6 +6209,15 @@ export class AppCore extends React.Component<any, any> {
             })),
           };
         });
+    // 직업 창에 붙이는 흥미 한 줄. 해 본 개수와 따로 말한다
+    const fitTx = (lv) =>
+      [
+        '',
+        '지금까지 경험한 일과는 색이 달라요. 새로 해 볼 일이 많아요',
+        '내가 경험한 일의 색과 조금 닮았어요',
+        '내가 경험한 일의 색과 잘 맞아요',
+        '내가 경험한 일의 색과 아주 잘 맞아요',
+      ][lv] || '';
     const jt = (j) =>
       tm(J[j]).map((t) => {
         const on = did.has(t),
@@ -6069,7 +6228,7 @@ export class AppCore extends React.Component<any, any> {
           n: W[t][1],
           p: T[k][7],
           on,
-          s: on ? '해 봄' : w ? this.ST[w.i].s + ' 예정' : '아직',
+          s: on ? '경험함' : w ? this.ST[w.i].s + ' 예정' : '아직',
           bg: on ? (dk ? DT[k] : T[k][3]) : 'transparent',
           fg: on ? T[k][dk ? 4 : 2] : 'var(--sub)',
           bd: on ? 'transparent' : 'var(--bd)',
@@ -6096,7 +6255,11 @@ export class AppCore extends React.Component<any, any> {
         .filter((j) => !inR.includes(j))
         .map((j) => ({
           j,
-          v: tm(J[j]).filter((t) => did.has(t)).length + (all6[tk(tm(J[j])[0])] || 0) / 100,
+          // 해 본 일 개수가 먼저, 같으면 중심 일을 해 봤는지, 그다음 흥미 모양이 닮았는지
+          v:
+            tm(J[j]).filter((t) => did.has(t)).length +
+            readyOf(did, J[j]) / 2 +
+            ((fitOf(int6, J[j]).r ?? 0) + 1) / 100,
         }))
         .sort((a, b) => b.v - a.v)[0].j;
     const nextI = this.ST.findIndex((v, i) => i > this.nowI && !v.vac && this.cr(i) < 16),
@@ -6184,7 +6347,7 @@ export class AppCore extends React.Component<any, any> {
             ? `검사에서 ${sd9.indexOf(bc) + 1}번째로 관심이 높았던 유형이에요. 이 일을 해 보고 적으면 색이 짙어져요`
             : `아직 ${HUE[bc]}이 없어요. 해 보면 날개에 번져요`
         : isS
-          ? '흥미와 관심 분야 답변으로 먼저 칠한 색이에요. 맡은 일을 적으면 실제로 해 본 일의 색으로 바뀌어요'
+          ? '흥미와 관심 분야 답변으로 먼저 칠한 색이에요. 맡은 일을 적으면 실제로 경험한 일의 색으로 바뀌어요'
           : tops.length
             ? `${GRP[tops[0]]} 경험이 가장 많아 ${HUE[tops[0]]}이 날개를 채웠어요` +
               (tops[1]
@@ -6193,11 +6356,14 @@ export class AppCore extends React.Component<any, any> {
                     .map((k) => GRP[k])
                     .join(', ')}도 섞여 있어요`
                 : '') +
-              (pl.length ? '. 옅은 색은 계획이에요' : '')
-            : '해 본 일을 적으면 색이 번지기 시작해요',
+              (pl.length ? '. 옅은 색은 계획이에요' : '') +
+              (sd9.length && sdT >= 0.15 ? '. 처음 검사 결과도 옅게 섞여 있어요' : '') +
+              (KS.reduce((q, k) => q + six6[k], 0) < 6 ? '. 기록이 더 쌓이면 색이 달라질 수 있어요' : '')
+            : '경험한 일을 적으면 색이 번지기 시작해요',
       six: [...tops, ...KS.filter((k) => !tops.includes(k))].map((k) => ({
         nn: GRP[k],
         g: KIND6[k],
+        mean: `${HUE[k]} · ${MEAN[k]}`,
         p: T[k][7],
         x: T[k][dk ? 4 : 2],
         ib: dk ? DT[k] : T[k][3],
@@ -6205,7 +6371,7 @@ export class AppCore extends React.Component<any, any> {
           ? six6[k] + '번'
           : isS && sd9.includes(k)
             ? '관심 ' + (sd9.indexOf(k) + 1) + '순위'
-            : '아직',
+            : '아직 탐색 전',
         w: isS ? [70, 48, 30][sd9.indexOf(k)] || 0 : (six6[k] / (six6[tops[0]] || 1)) * 100,
         f: T[k][1],
         go: () =>
@@ -6214,6 +6380,55 @@ export class AppCore extends React.Component<any, any> {
             hk: '',
           }),
       })),
+      // 발견 → 인정 → 출발: 나비 설명이 맞는지 묻고, 다음 할 일 하나로 잇는다. 기록이 3개 늘면 다시 묻는다
+      ask: (() => {
+        if (bc || isS || !tops.length || till !== this.nowI) return null;
+        const fq = this.state.fq && rec.length - (this.state.fq.n || 0) < 3 ? this.state.fq : null,
+          to = nextI < 0 ? Math.min(this.L, this.nowI + 2) : nextI,
+          put = (o) =>
+            this.setState({
+              fq: {
+                ...o,
+                n: rec.length,
+              },
+            }),
+          goAdd = (k?) => {
+            this.setState({
+              sub: 'navi',
+            });
+            this.openAdd(to, '', k || '');
+          };
+        return {
+          a: fq ? fq.a : '',
+          yes: () => put({ a: 'yes' }),
+          no: () => put({ a: 'no' }),
+          re: () =>
+            this.setState({
+              fq: null,
+            }),
+          six: KS.filter((k) => k !== tops[0]).map((k) => ({
+            n: GRP[k],
+            on: !!fq && fq.k === k,
+            bg: dk ? DT[k] : T[k][3],
+            fg: T[k][dk ? 4 : 2],
+            go: () => put({ a: 'no', k }),
+          })),
+          pick: fq && fq.k ? fq.k : '',
+          msg:
+            fq && fq.a === 'no' && fq.k
+              ? `${GRP[fq.k]} 일을 해 보고 기록하면 나비에 그 색이 번져요. 기록 없이 색을 바로 바꾸지는 않아요`
+              : fq && fq.a === 'yes'
+                ? '좋아요. 이 흐름을 이어 갈 다음 할 일 하나를 골라 보세요'
+                : '',
+          addT:
+            fq && fq.a === 'no' && fq.k
+              ? `${GRP[fq.k]} 경험 담기`
+              : fq && fq.a === 'yes'
+                ? '다음 할 일 고르기'
+                : '',
+          addGo: () => goAdd(fq && fq.a === 'no' ? fq.k : ''),
+        };
+      })(),
       nct: bc ? '역량 ' + NCS[bc].length + '개' : '',
       ncs: bc ? ncs(bc) : [],
       its: bi.slice(0, 3).map((x) => ({
@@ -6328,7 +6543,7 @@ export class AppCore extends React.Component<any, any> {
             .filter((t) => nt.includes(t))
             .map((t) => ({
               ...tag(t),
-              s: did.has(t) ? '해 봄' : '',
+              s: did.has(t) ? '경험함' : '',
             })),
           hasOld: old.length > 0,
           none: old.length > 0 && !old.some((t) => nt.includes(t)),
@@ -6358,12 +6573,13 @@ export class AppCore extends React.Component<any, any> {
               ? goal + ' → ' + bj
               : bj + ((bj.charCodeAt(bj.length - 1) - 44032) % 28 ? '을' : '를') + ' 목적지로 정할까요?',
         d: bj ? JD[bj] : '',
-        c: `이 직업이 하는 일 4가지 중 ${bjN}가지를 해 봤어요`,
+        c: `이 직업이 하는 일 4가지 중 ${bjN}가지를 경험했어요`,
+        fit: bj ? fitTx(fitOf(int6, J[bj]).lv) : '',
         ts: bjT,
         note: cur1
           ? ''
           : goal
-            ? '바꿔도 해 본 일, 담은 계획, 졸업 학점은 그대로예요'
+            ? '바꿔도 경험한 일, 담은 계획, 졸업 학점은 그대로예요'
             : '정한 뒤에도 언제든 바꿀 수 있어요',
         ok: cur1 ? '내비에서 길 보기' : '목적지로 정하기',
         go: () => this.toGoal(bj),
@@ -6560,7 +6776,7 @@ export class AppCore extends React.Component<any, any> {
         ? '자격이 있어야 지원할 수 있는 곳이 많아요. 조건부터 확인하세요'
         : (kit as any).none
           ? ''
-          : '꼭 있어야 하는 건 아니지만, 해 본 일을 보여 주기 좋아요';
+          : '꼭 있어야 하는 건 아니지만, 경험한 일을 보여 주기 좋아요';
     }
     if (kOn && KT === 'site') {
       kit.sites = SITE.map(([n, d, u]) => ({
@@ -7503,6 +7719,15 @@ export class AppCore extends React.Component<any, any> {
                 ? '목적지'
                 : '',
         fs: Math.round(14 + 6 * near9),
+        // 올리거나 포커스하면 직업 설명과 하는 일 4가지
+        tip: goal
+          ? {
+              d: JD[goal] || '',
+              ts: G.map((t) => ({ n: W[t][1], on: !lastNeed.includes(t) })),
+            }
+          : null,
+        hov: () => !this.state.dtip && this.setState({ dtip: true }),
+        out: () => this.state.dtip && this.setState({ dtip: false }),
         go: () => {
           if (!this.moved)
             this.setState({
@@ -7532,7 +7757,7 @@ export class AppCore extends React.Component<any, any> {
           view: '',
           card: false,
         });
-        this.say('목적지를 비움. 해 본 일로 불빛을 켬');
+        this.say('목적지를 비움. 경험한 일로 불빛을 켬');
       },
       ways: [
         ['best', '골고루'],
@@ -7643,7 +7868,7 @@ export class AppCore extends React.Component<any, any> {
         goal
           ? {
               k: '하는 일',
-              v: `4개 중 ${4 - lastNeed.length}개 해 봄`,
+              v: `4개 중 ${4 - lastNeed.length}개 경험함`,
               a: goal + '가 하는 일 보기',
               go: () =>
                 this.setState({

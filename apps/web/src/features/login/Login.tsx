@@ -197,9 +197,6 @@ export const Login = ({ app }: any) => {
               예시 학생으로 둘러보기
             </button>
           )}
-          <p className="lo-n">
-            지금은 체험판이라 학번과 비밀번호를 묻지 않아요. 실제 서비스에서는 학교 로그인과 이어질 예정이에요
-          </p>
         </div>
       </main>
     </div>

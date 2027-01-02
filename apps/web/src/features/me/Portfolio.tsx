@@ -1,6 +1,7 @@
 import * as React from 'react';
 import { collOf, t1Of } from '../../lib/terms';
 import { C, DEPT, F7, FME, JD, josa, putC } from '../../mock/data';
+import { AdminBox } from '../../components/AdminBox';
 import { FLD } from '../../mock/start-data';
 import { ifCalc, ifCur, ifSame, ifSay, ifWhy } from '../compare/Compare';
 import { svg9 } from '../map/MapHome';
@@ -590,6 +591,13 @@ export const SetPage = ({ app, me, dk }: any) => {
               d="진로, 성향, 관심 분야에 다시 답하고 로드맵을 새로 만들어요"
               go={me.restart}
             />,
+            <SetRow
+              key={5}
+              p="M4 7h13l-3-3M20 17H7l3 3"
+              t="복학 안내와 바뀐 이름"
+              d="휴학 뒤 돌아왔거나, 학과·트랙 이름이 바뀌었는지 볼 때"
+              go={() => app.bkOpen()}
+            />,
           )}
           {box(
             '학업 기록',
@@ -712,6 +720,7 @@ export const SetPage = ({ app, me, dk }: any) => {
               모두 지우고 처음 예시로 되돌리기
             </button>,
           )}
+          {box('학교 담당자용', <AdminBox key={1} Row={SetRow} />)}
         </div>
       </div>
       <p className="ft2">

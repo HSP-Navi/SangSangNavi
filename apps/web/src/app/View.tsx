@@ -1,5 +1,6 @@
 import { GradeBox } from '../components/Ask';
 import { BackBar } from '../components/Back';
+import { ColorGuide } from '../components/ColorGuide';
 import { IfRoute } from '../features/compare/Compare';
 import { ReqBox } from '../features/graduation/Requirements';
 import { HomeHud, MustDo, NoteBar, PlanBtn, PrepBar } from '../features/map/MapHome';
@@ -7,7 +8,11 @@ import { FolioEdit, FolioPager, FolioTabs, SetPage, foCur } from '../features/me
 import { MobActs, MobGrip, MobMenu, MobMore, MobTabs, MobTop } from '../features/mobile/Mobile';
 import { CmpBtn, GrowBar, JobCol } from '../features/nabi/Look';
 import { AddBox } from '../features/plan/AddDialog';
+import { BackBox } from '../features/plan/BackGuide';
+import { CampusBox } from '../features/map/Campus';
+import { CourseBox } from '../features/plan/Course';
 import { DidBox } from '../features/plan/Did';
+import { FirstBox } from '../features/plan/FirstYear';
 import { Over } from '../features/plan/Overview';
 import { CourseInfo, SemCard } from '../features/plan/SemesterCard';
 import { Friends, ProfBox } from '../features/together/Friend';
@@ -481,6 +486,11 @@ export function View({ v }: any) {
                         <>
                           <button
                             onClick={v.dest?.go}
+                            onMouseEnter={v.dest?.hov}
+                            onMouseLeave={v.dest?.out}
+                            onFocus={v.dest?.hov}
+                            onBlur={v.dest?.out}
+                            aria-describedby={v.app9.state.dtip ? 'dst-tip' : undefined}
                             style={{
                               position: 'absolute',
                               left: `${v.dest?.x}px`,
@@ -518,6 +528,50 @@ export function View({ v }: any) {
                               {v.goal}
                             </span>
                           </button>
+                          {v.app9.state.dtip && v.dest?.tip ? (
+                            <div
+                              id="dst-tip"
+                              role="tooltip"
+                              style={{
+                                position: 'absolute',
+                                left: `${Math.max(140, Math.min((v.app9.state.W || 999) - 140, v.dest?.x))}px`,
+                                top: `${v.dest?.y + 8}px`,
+                                zIndex: '6',
+                                transform: 'translateX(-50%)',
+                                width: 'max-content',
+                                maxWidth: '272px',
+                                padding: '10px 14px 12px',
+                                border: '1px solid var(--ln)',
+                                borderRadius: '14px',
+                                background: 'var(--pl)',
+                                boxShadow: 'var(--sh)',
+                                pointerEvents: 'none',
+                              }}
+                            >
+                              <div style={{ fontSize: '16px', lineHeight: '22px', fontWeight: '750' }}>{v.goal}</div>
+                              {v.dest.tip.d ? (
+                                <div style={{ fontSize: '13px', lineHeight: '19px', color: 'var(--sub)', marginTop: '2px' }}>
+                                  {v.dest.tip.d}
+                                </div>
+                              ) : null}
+                              <div style={{ fontSize: '13px', fontWeight: '700', margin: '8px 0 4px' }}>하는 일</div>
+                              <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'grid', gap: '3px' }}>
+                                {v.dest.tip.ts.map((q) => (
+                                  <li
+                                    key={q.n}
+                                    style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '14px', lineHeight: '20px' }}
+                                  >
+                                    <span aria-hidden="true" style={{ color: q.on ? 'var(--rt)' : 'var(--sub)', fontWeight: 800 }}>
+                                      {q.on ? '✔' : '◯'}
+                                    </span>
+                                    {q.n}
+                                    <span style={{ color: 'var(--sub)', fontSize: '12px' }}>{q.on ? '경험함' : '아직'}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                              <div style={{ fontSize: '12px', color: 'var(--sub)', marginTop: '6px' }}>눌러서 목적지 자세히 보기</div>
+                            </div>
+                          ) : null}
                         </>
                       ) : null}
                       <Pals app={v.app9} b={v.mini} body={v.body} k={v.me.k} go={v.meGo} />
@@ -844,7 +898,10 @@ export function View({ v }: any) {
                                 fontWeight: '700',
                               }}
                             >
-                              <span>{v.pn?.sixT}</span>
+                              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                                {v.pn?.sixT}
+                                <ColorGuide align="left" />
+                              </span>
                               <span>{v.pn?.sixS}</span>
                             </div>
                             <div
@@ -1342,6 +1399,9 @@ export function View({ v }: any) {
                     학기 계획
                   </h2>
                   <span className="up">
+                    <button className="bt" onClick={() => v.app9.cgOpen()} aria-haspopup="dialog">
+                      코스 안내
+                    </button>
                     <button className="bt" onClick={v.lvOpen} aria-haspopup="dialog">
                       + 휴학
                     </button>
@@ -1369,6 +1429,10 @@ export function View({ v }: any) {
                     n="더 보기"
                     l={[
                       {
+                        t: '코스 안내',
+                        go: () => v.app9.cgOpen(),
+                      },
+                      {
                         t: v.ovO ? '한눈에 보기 접기' : '한눈에 보기',
                         go: v.ovGo,
                       },
@@ -1377,7 +1441,7 @@ export function View({ v }: any) {
                         go: v.lvOpen,
                       },
                       {
-                        g: '시기 바꿔 보기 (체험용)',
+                        g: '지금 시기',
                       },
                       ...(v.phs || []).map((q) => ({
                         t: q.n,
@@ -1826,19 +1890,9 @@ export function View({ v }: any) {
                   ) : null}
                 </div>
                 <div className="pf">
-                  <p
-                    style={{
-                      margin: '0',
-                      fontSize: '13px',
-                      lineHeight: '18px',
-                      color: 'var(--sub)',
-                    }}
-                  >
-                    예시 화면. 학생, 활동, 과목별 하는 일과 수업 시간은 지어낸 예시
-                  </p>
                   <div
                     role="group"
-                    aria-label="시기 바꿔 보기"
+                    aria-label="지금 시기"
                     style={{
                       display: 'flex',
                       flexWrap: 'wrap',
@@ -1853,7 +1907,7 @@ export function View({ v }: any) {
                         marginRight: '4px',
                       }}
                     >
-                      시기 바꿔 보기 (체험용)
+                      지금 시기
                     </span>
                     {v.phs?.map((h, i0) => (
                       <button
@@ -2266,9 +2320,14 @@ export function View({ v }: any) {
                             lineHeight: '20px',
                             color: 'var(--sub)',
                             fontWeight: '600',
+                            display: 'flex',
+                            alignItems: 'center',
+                            justifyContent: 'space-between',
+                            gap: '8px',
                           }}
                         >
-                          {v.bfy?.k}
+                          <span>{v.bfy?.k}</span>
+                          <ColorGuide />
                         </div>
                         <h2
                           style={{
@@ -2290,6 +2349,56 @@ export function View({ v }: any) {
                         >
                           {v.bfy?.x}
                         </p>
+                        {v.bfy?.ask ? (
+                          <div className="rq-s" style={{ marginTop: '12px' }} aria-live="polite">
+                            {!v.bfy.ask.a ? (
+                              <>
+                                <span>이 설명이 나와 맞나요?</span>
+                                <button type="button" onClick={v.bfy.ask.yes}>
+                                  맞아요
+                                </button>
+                                <button type="button" onClick={v.bfy.ask.no}>
+                                  나와 달라요
+                                </button>
+                              </>
+                            ) : v.bfy.ask.a === 'no' && !v.bfy.ask.pick ? (
+                              <>
+                                <span>나와 더 가까운 색을 골라 주세요</span>
+                                {v.bfy.ask.six.map((q) => (
+                                  <button
+                                    type="button"
+                                    key={q.n}
+                                    onClick={q.go}
+                                    style={{ background: q.bg, color: q.fg, borderColor: 'transparent' }}
+                                  >
+                                    {q.n}
+                                  </button>
+                                ))}
+                                <button type="button" onClick={v.bfy.ask.re}>
+                                  다시 고르기
+                                </button>
+                              </>
+                            ) : (
+                              <>
+                                <span>{v.bfy.ask.msg}</span>
+                                <button
+                                  type="button"
+                                  onClick={v.bfy.ask.addGo}
+                                  style={{
+                                    background: 'var(--rt)',
+                                    color: 'var(--on)',
+                                    borderColor: 'transparent',
+                                  }}
+                                >
+                                  {v.bfy.ask.addT}
+                                </button>
+                                <button type="button" onClick={v.bfy.ask.re}>
+                                  다시 답하기
+                                </button>
+                              </>
+                            )}
+                          </div>
+                        ) : null}
                       </div>
                       {v.bfy?.all ? <MobMore app={v.app9} k="six" a="유형별로 자세히 보기" b="접기" /> : null}
                       {v.bfy?.all ? (
@@ -2306,6 +2415,7 @@ export function View({ v }: any) {
                               <button
                                 key={i0}
                                 onClick={k?.go}
+                                title={k?.mean}
                                 style={{
                                   display: 'flex',
                                   alignItems: 'center',
@@ -2637,7 +2747,7 @@ export function View({ v }: any) {
                       이 역량들이 어떤 직업으로 이어질까요?
                     </h2>
                     <p className="rdp">
-                      내가 해 본 일과 직업이 하는 일을 견줬어요. 위에 있을수록 지금 나와 가까워요
+                      내가 경험한 일과 직업이 하는 일을 견줬어요. 위에 있을수록 지금 나와 가까워요
                     </p>
                     <MobTabs app={v.app9} k="jb" n="트랙 고르기" l={['1트랙', '두 트랙 모두', '2트랙']} />
                     <div
@@ -2653,16 +2763,6 @@ export function View({ v }: any) {
                       ))}
                     </div>
                   </div>
-                  <p
-                    style={{
-                      margin: '0',
-                      fontSize: '13px',
-                      lineHeight: '18px',
-                      color: 'var(--sub)',
-                    }}
-                  >
-                    예시 화면. 학생, 활동, 과목별 하는 일과 역량 단계는 지어낸 예시
-                  </p>
                 </section>
               </>
             ) : null}
@@ -3174,7 +3274,7 @@ export function View({ v }: any) {
                         >
                           아직 모르겠어요
                         </b>
-                        <span className="sm">해 본 일이 쌓이면 가까운 직업을 보여 드려요</span>
+                        <span className="sm">경험한 일이 쌓이면 가까운 직업을 보여 드려요</span>
                       </button>
                       <label
                         className="fld"
@@ -3622,6 +3722,13 @@ export function View({ v }: any) {
                         <div className="bx">
                           <div className="ph">
                             <h2 className="h2">교양필수</h2>
+                            <button
+                              className="dd-m"
+                              style={{ color: 'var(--rt)', fontSize: '14px', marginRight: 'auto' }}
+                              onClick={() => v.app9.fyOpen()}
+                            >
+                              무슨 과목인가요?
+                            </button>
                             <span className="nb">
                               <b>{v.pg?.gr?.rq}</b>
                               {' / '}
@@ -3866,7 +3973,6 @@ export function View({ v }: any) {
                     필요한 학점은 학교 홈페이지 기준이고 교양은 학번마다 달라요. 마지막 판정은 종합정보시스템
                     졸업가사정에서 확인하세요
                   </p>
-                  <p className="ft2">예시 화면. 학생, 선배, 활동, 과목별 하는 일은 지어낸 예시</p>
                 </section>
               </>
             ) : null}
@@ -4497,7 +4603,6 @@ export function View({ v }: any) {
                       </div>
                     </div>
                   </div>
-                  <p className="ft2">예시 화면. 학생, 활동, 적은 글은 지어낸 예시</p>
                 </section>
               </>
             ) : null}
@@ -5651,6 +5756,19 @@ export function View({ v }: any) {
                   >
                     {v.pop?.d}
                   </p>
+                  {v.pop?.fit ? (
+                    <p
+                      style={{
+                        margin: '2px 0 0',
+                        fontSize: '14px',
+                        lineHeight: '21px',
+                        color: 'var(--ink)',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {v.pop.fit}
+                    </p>
+                  ) : null}
                   <div
                     style={{
                       display: 'grid',
@@ -5931,7 +6049,7 @@ export function View({ v }: any) {
                       fontWeight: '800',
                     }}
                   >
-                    이미 해 본 일
+                    이미 경험한 일
                   </h3>
                   {v.pop?.ov?.noKeep ? (
                     <>
@@ -5994,7 +6112,7 @@ export function View({ v }: any) {
                           margin: '0',
                         }}
                       >
-                        없어요. 하는 일을 모두 해 봤어요
+                        없어요. 하는 일을 모두 경험했어요
                       </p>
                     </>
                   ) : null}
@@ -6987,6 +7105,10 @@ export function View({ v }: any) {
           </>
         ) : null}
         {v.app9.state.didO ? <DidBox app={v.app9} fix={v.fix} /> : null}
+        {v.app9.state.cgO !== null && v.app9.state.cgO !== undefined ? <CourseBox app={v.app9} fix={v.fix} /> : null}
+        {v.app9.state.fyO ? <FirstBox app={v.app9} fix={v.fix} /> : null}
+        {v.app9.state.bkO ? <BackBox app={v.app9} fix={v.fix} /> : null}
+        {v.app9.state.camO ? <CampusBox app={v.app9} fix={v.fix} /> : null}
         {v.fn?.on ? <GradeBox app={v.app9} fn={v.fn} fix={v.fix} /> : null}
         {v.app9.state.prf ? <ProfBox app={v.app9} fix={v.fix} /> : null}
         {v.rv?.on ? (

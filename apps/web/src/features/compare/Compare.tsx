@@ -1440,7 +1440,7 @@ export const IfRoute = ({ v }: any) => {
     ['전공에서 빠지는 수업', (q) => q.x.off.length + '개', (q) => q.x.off.length],
     ['정체 구간 (18학점 학기)', (q) => q.x.hard + '번', (q) => q.x.hard],
     [
-      '목적지의 일, 해 본 것',
+      '목적지의 일, 경험한 것',
       (q) => (q.x.G.length ? `${q.x.G.length}개 중 ${q.x.did.length}개` : '목적지 없음'),
       (q) => -q.x.did.length,
     ],
@@ -1815,7 +1815,7 @@ export const IfRoute = ({ v }: any) => {
               수업은 빼요. 빠진 수업도 졸업 학점에는 들어가요
             </li>
             <li>
-              활동으로 해 볼 일: 목적지의 일 가운데 해 본 적 없고 트랙 수업에서도 못 해 보는 일의 수. 한
+              활동으로 해 볼 일: 목적지의 일 가운데 경험한 적 없고 트랙 수업에서도 못 해 보는 일의 수. 한
               활동에서 여러 가지를 해 볼 수도 있어요
             </li>
             <li>이어지는 트랙: 두 트랙이 모두 목적지와 이어지지 않으면 2를 더해요</li>
@@ -1844,7 +1844,6 @@ export const IfRoute = ({ v }: any) => {
           <p className="sm">친구가 가는 길을 지금 내 학기와 들은 수업에 맞춰 다시 계산해요</p>
         </form>
       </div>
-      <p className="ft2">예시 화면. 직업이 하는 일, 이어지는 트랙, 활동은 확인 전 예시예요</p>
       {shr && (
         <div
           className="if-o"

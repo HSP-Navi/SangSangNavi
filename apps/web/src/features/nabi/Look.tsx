@@ -107,7 +107,7 @@ const nextOf = (j) => {
   const m = j.ts.filter((t) => !t.on),
     w = m.find((t) => /예정/.test(t.s));
   return !m.length
-    ? '하는 일을 모두 해 봤어요'
+    ? '하는 일을 모두 경험했어요'
     : w
       ? `${w.n}${josa(w.n, '은', '는')} ${w.s.replace(' 예정', '에')} 해 볼 예정이에요`
       : m.length === 1
@@ -123,7 +123,7 @@ const JobBox = ({ j, dk, big }: any) => {
       <button
         onClick={j.go}
         aria-haspopup="dialog"
-        aria-label={`${j.n}, 하는 일 4개 중 ${n}개 해 봄. ${j.ts.map((q) => q.n + ' ' + q.s).join(', ')}`}
+        aria-label={`${j.n}, 하는 일 4개 중 ${n}개 경험함. ${j.ts.map((q) => q.n + ' ' + q.s).join(', ')}`}
         style={
           big
             ? {

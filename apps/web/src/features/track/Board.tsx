@@ -3,6 +3,8 @@ import { DP } from '../../mock/data';
 import { NTC_ALL, NTC_AT, NTC_B, NTC_D } from '../../mock/notices';
 import { FLD } from '../../mock/start-data';
 import { mobOn } from '../mobile/Mobile';
+import { spanOf, winTx } from '../../lib/trackTime';
+import { TrackCmp } from './TrackCmp';
 
 // 트랙 게시판: 공지를 내 소속, 목적지, 학년, 관심에 맞춰 고른다
 const dayOf = (s) => {
@@ -162,6 +164,14 @@ export const Board = ({ v }: any) => {
       </div>
       <div className="nbd">
         <div className="nb-m">
+          {/* 휴대폰에서는 옆 칸(내 트랙)이 숨으므로, 트랙 변경 기간과 비교표 입구를 위에 둔다 */}
+          <button className={'tc-m' + (v.tw && (v.tw.on || v.tw.left <= 7) ? ' hot' : '')} aria-expanded={v.tcOn} onClick={() => v.tcSet(!v.tcOn)}>
+            <span>
+              <b>{v.tw ? winTx(v.tw) : '트랙 비교표'}</b>
+              <small>{v.tw ? `${spanOf(v.tw)}${v.tw.ex ? ' · 예시 일정' : ''}` : '트랙을 나란히 놓고 비교해 봐요'}</small>
+            </span>
+            <em>{v.tcOn ? '비교표 접기' : '비교표 보기'}</em>
+          </button>
           <section className="nb-r" aria-labelledby="nb-h">
             <h2 id="nb-h" className="h2">{`${v.nm}님에게 맞는 공지`}</h2>
             {rec.length ? (
@@ -310,12 +320,23 @@ export const Board = ({ v }: any) => {
               )}
             </div>
           ))}
-          <p className="sm">트랙 변경은 여름방학, 겨울방학에 신청해요. 날짜는 학사 공지를 확인하세요</p>
+          {v.tw ? (
+            <div className={'tc-w' + (v.tw.on || v.tw.left <= 7 ? ' hot' : '')}>
+              <b>{winTx(v.tw)}</b>
+              <span>{`${spanOf(v.tw)}${v.tw.ex ? ' · 예시 일정' : ''}`}</span>
+            </div>
+          ) : (
+            <p className="sm">트랙 변경은 여름방학, 겨울방학에 신청해요. 날짜는 학사 공지를 확인하세요</p>
+          )}
+          <button className="bt b2" aria-expanded={v.tcOn} onClick={() => v.tcSet(!v.tcOn)}>
+            {v.tcOn ? '트랙 비교표 접기' : '트랙 비교표 보기'}
+          </button>
           <button className="bt" onClick={v.sw}>
             2트랙을 바꾸면 어떻게 될까요?
           </button>
         </aside>
       </div>
+      {v.tcOn && <TrackCmp v={v} />}
     </section>
   );
 };

@@ -27,14 +27,7 @@ export const day = (d: string, add = 0) => {
   t.setUTCDate(t.getUTCDate() + add);
   return t.toISOString().slice(0, 10);
 };
-export const SCHED0: Sched[] = [
-  { id: 'e1', title: '2026-2학기 중간고사', from: '2026-10-19', to: '2026-10-25', ex: true },
-  { id: 'e2', title: '2027-1학기 수강 꾸러미 담기', from: '2026-11-16', to: '2026-11-20', ex: true },
-  { id: 'e3', title: '2026-2학기 기말고사', from: '2026-12-14', to: '2026-12-20', ex: true },
-  { id: 'e4', title: '트랙 변경 신청', from: '2027-01-05', to: '2027-01-09', ex: true },
-  { id: 'e5', title: '2027-1학기 수강신청', from: '2027-02-08', to: '2027-02-12', ex: true },
-  { id: 'e6', title: '2027-1학기 개강', from: '2027-03-02', to: '2027-03-02', ex: true },
-];
+export { SCHED0 } from '../../lib/adminOps';
 
 const TRN: string[] = TRACK.map((t) => t[0]);
 const JOBS = Object.keys(J);

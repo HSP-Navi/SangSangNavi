@@ -19,8 +19,9 @@ import { DMR } from '../features/together/Friend';
 import { roomN } from '../features/together/Together';
 import { boardsOf, noticeOf } from '../features/track/Board';
 import { seedD, seedOf, seqOf } from '../lib/roadmap';
-import { SEASON, catIn, collOf, keyOf, openTx, shutAt } from '../lib/terms';
+import { SEASON, catIn, collOf, keyOf, openTx, shutAt, t1Of } from '../lib/terms';
 import { rnMine } from '../lib/back';
+import { spanOf, trackWin, winTx } from '../lib/trackTime';
 import { campOf } from '../lib/campus';
 import { whyOf } from '../lib/course';
 import { MEAN, coreW, fitOf, int6Of, nameOf6, readyOf, seedA } from '../lib/fit';
@@ -90,7 +91,7 @@ import {
   whenOf,
 } from '../mock/data';
 import { NTC, NTC_B } from '../mock/notices';
-import { SNC } from '../mock/people-data';
+import { SNC, SNR } from '../mock/people-data';
 import { View } from './View';
 import {
   ANT,
@@ -1038,6 +1039,13 @@ export class AppCore extends React.Component<any, any> {
     };
   }
   // 다른 길 비교를 연다. q는 미리 바꿔 둘 목적지나 트랙
+  // 트랙 게시판의 비교표를 펼쳐서 연다
+  tcGo() {
+    this.setState({
+      tcOn: true,
+    });
+    this.visit('track');
+  }
   ifOpen(q?) {
     this.popEl = null;
     this.setState({
@@ -2820,6 +2828,7 @@ export class AppCore extends React.Component<any, any> {
       ...(last9 ? rqs : []),
     ].filter(Boolean);
     const rnM = rnMine([s.dept, collOf(s.dept), s.tr1, s.tr2]);
+    const tw = trackWin();
     const soon = [
       s.bk9 && s.bk9.on
         ? [
@@ -2840,6 +2849,19 @@ export class AppCore extends React.Component<any, any> {
             '자세히 보기',
             () => this.bkOpen(),
           ],
+      // 트랙 변경 신청 기간: 30일 전부터 알리고, 7일 안으로 오거나 기간 중이면 먼저 보여 준다
+      tw &&
+        tw.left <= 30 && [
+          'trchg' + tw.id + (tw.on ? 'on' : tw.left <= 7 ? 'wk' : ''),
+          tw.on || tw.left <= 7 ? 1 : 0,
+          '트랙 변경',
+          winTx(tw),
+          `${spanOf(tw)}${tw.ex ? ' (예시 일정)' : ''} · ${
+            s.tr1 || s.tr2 ? '지금 ' + [s.tr1, s.tr2].filter(Boolean).join(' + ') : '아직 트랙을 정하지 않았어요'
+          }`,
+          '트랙 비교표 보기',
+          () => this.tcGo(),
+        ],
       this.fy && [
         'first',
         0,
@@ -3467,6 +3489,45 @@ export class AppCore extends React.Component<any, any> {
             };
           }),
           sw: () => this.ifOpen(),
+          // 트랙 비교표
+          tw: trackWin(),
+          tcOn: !!s.tcOn,
+          tcSet: (on) =>
+            this.setState({
+              tcOn: on,
+            }),
+          goal: G.length > 0,
+          trs: TRACK.map((r) => ({ n: r[0], col: r[1] || '그 밖의 트랙' })),
+          def: (() => {
+            const my = mine.filter(Boolean),
+              sc = (r) => r[2].split(' ').filter((t) => G.includes(t)).length,
+              more = TRACK.filter((r) => !my.includes(r[0]) && (G.length ? sc(r) > 0 : r[1] === collOf(s.dept)))
+                .sort((a, b) => sc(b) - sc(a))
+                .map((r) => r[0]);
+            return [...my, ...more].slice(0, my.length > 1 ? 3 : 3);
+          })(),
+          info: (n) => {
+            const r = TRACK.find((q) => q[0] === n);
+            if (!r) return null;
+            const ws = r[2].split(' '),
+              t1 = t1Of(s.dept);
+            return {
+              n,
+              col: r[1] || '',
+              k: n === s.tr1 ? '지금 1트랙' : n === s.tr2 ? '지금 2트랙' : '',
+              ws: ws.map((t) => W[t][1]),
+              goal: G.length ? ws.filter((t) => G.includes(t)).map((t) => W[t][1]) : null,
+              did: hit(r).map((t) => W[t][1]),
+              jobs: jobs(r),
+              t1: t1.includes(n),
+              snr: SNR.filter((x) => !x.c && x.tr.includes(n)).length,
+              cs: Object.values(C)
+                .filter((c) => c.c && /^전공/.test(c.cat) && !c.ph && !c.my && trOf(c) === n)
+                .sort((a, b) => (ryOf(a) || 9) - (ryOf(b) || 9))
+                .slice(0, 4)
+                .map((c) => c.n),
+            };
+          },
         });
     }
     if (o.se.on || o.bo.on) {
